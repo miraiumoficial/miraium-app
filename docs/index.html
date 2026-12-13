@@ -405,6 +405,44 @@
     .vcard:hover .thumb, .poster-card:hover .poster, .ep-row:hover { outline:2px solid #8b5cf6; outline-offset:-2px; }
     .vcard, .poster-card, .ep-row { cursor:pointer; }
   }
+
+  /* Conta + sincronizacao + comentarios (4.0, Firebase) */
+  .auth-card .auth-head { display:flex; gap:12px; align-items:center; }
+  .avatar { flex:0 0 54px; width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; color:#fff; background:linear-gradient(135deg,#8b5cf6,#d946ef); }
+  .auth-input { width:100%; font-size:17px; padding:14px 16px; border-radius:10px; border:1px solid #3a3a45; background:#100a1e; color:#fff; outline:none; margin-top:10px; }
+  .auth-input:focus { border-color:#8b5cf6; }
+  .auth-msg { margin-top:10px; font-size:15px; line-height:1.45; color:#c4b5fd; }
+  .auth-msg:empty { display:none; }
+  .auth-msg.erro { color:#fda4af; }
+  .auth-links { display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; }
+  .auth-links button { background:none; border:none; color:#c4b5fd; font-size:15px; font-weight:800; padding:6px 0; }
+  .sync-status { font-size:14px; color:#a9a9b5; margin-top:6px; }
+  .comments-box { margin-top:22px; }
+  .comments-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .comments-head h3 { flex:1; color:#fff; font-size:20px; }
+  .sort-btn { background:#1c122e; color:#c4b5fd; border:1px solid #8b5cf6; border-radius:999px; padding:8px 14px; font-size:14px; font-weight:800; }
+  .sort-btn.on { background:linear-gradient(135deg,#8b5cf6,#d946ef); color:#fff; }
+  .comment-form { background:#17171e; border:1px solid #2a2a33; border-radius:12px; padding:14px; margin:12px 0; }
+  .comment-form textarea { width:100%; min-height:76px; resize:vertical; font-size:16px; font-family:inherit; padding:12px; border-radius:10px; border:1px solid #3a3a45; background:#100a1e; color:#fff; outline:none; }
+  .comment-form textarea:focus { border-color:#8b5cf6; }
+  .comment-tools { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:10px; color:#cfcfd8; font-size:15px; }
+  .comment-tools label { display:flex; gap:7px; align-items:center; }
+  .comment-tools .count { margin-left:auto; color:#a9a9b5; font-size:13px; }
+  .replying { display:flex; gap:10px; align-items:center; background:#241243; border:1px solid #8b5cf6; color:#e9d5ff; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:14.5px; }
+  .replying button { margin-left:auto; background:none; border:none; color:#fff; font-weight:900; font-size:16px; }
+  .comment { display:flex; gap:11px; padding:14px 0; border-bottom:1px solid #2a2a33; }
+  .comment .avatar { flex-basis:42px; width:42px; height:42px; font-size:18px; }
+  .comment-body { flex:1; min-width:0; }
+  .comment-meta { color:#a9a9b5; font-size:13.5px; margin-bottom:4px; }
+  .comment-meta strong { color:#fff; font-size:15px; }
+  .comment-text { color:#e3e3ea; font-size:16px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .spoiler-btn { background:#241243; color:#c4b5fd; border:1px dashed #8b5cf6; border-radius:10px; padding:10px 14px; font-size:15px; font-weight:800; }
+  .comment-actions { display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; }
+  .comment-actions button { background:none; border:none; color:#a9a9b5; font-size:14.5px; font-weight:800; padding:4px 0; }
+  .comment-actions button.liked { color:#f0abfc; }
+  .comment-replies { margin-left:53px; }
+  .comment-replies .comment { border-bottom:none; padding:10px 0 2px; }
+  .comments-empty, .comments-note { color:#a9a9b5; font-size:15.5px; line-height:1.5; padding:14px 0; }
 </style>
 </head>
 <body>
@@ -492,9 +530,11 @@
     <img src="logo.png" alt="Logo da Miraium">
     <div>
       <h2>Miraium</h2>
-      <p>Miraium na web — sem precisar de login</p>
+      <p>Sua conta, seu progresso e os comentários da comunidade</p>
     </div>
   </div>
+
+  <div id="conta-auth"></div>
 
   <div id="conta-perfil"></div>
 
@@ -531,7 +571,7 @@
   <div class="pad" style="padding-top:0">
     <p class="text">A Miraium é um canal de anime feito por fã, com episódios curtos, memes e curiosidades todos os dias.</p>
     <p class="text">Aqui você acompanha <strong>Naruto Volta ao Passado</strong>, série de fã sem fins lucrativos, e o <strong>Protocolo Obsidiana</strong>, anime original da Miraium.</p>
-    <p class="text">Os episódios tocam aqui pelo player oficial do YouTube. Seu progresso, Minha Lista, avaliações e medalhas ficam salvos neste navegador, sem conta e sem login.</p>
+    <p class="text">Os episódios tocam aqui pelo player oficial do YouTube. Com a conta Miraium, seu progresso, Minha Lista, avaliações e medalhas sincronizam com o app e você comenta nos episódios. Sem conta, ficam salvos só neste navegador.</p>
   </div>
   <div class="card">
     <h3>Versão web</h3>
@@ -579,6 +619,7 @@
       <p id="player-synopsis"></p>
       <h3 style="color:#c4b5fd;margin-top:18px">Avalie este episódio</h3>
       <div class="stars" id="player-stars"></div>
+      <div class="miraium-comments comments-box" id="player-comments-miraium"></div>
       <div class="btn-row" style="margin-top:18px;flex-wrap:wrap">
         <button class="btn" id="player-next">▶ Próximo episódio</button>
         <a class="btn ghost" id="player-download" href="#" target="_blank" rel="noopener">⬇ Baixar MP4</a>
@@ -597,6 +638,9 @@
   <a href="#conta" data-nav="conta"><span class="ico">◎</span>Conta</a>
 </nav>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
@@ -1135,6 +1179,8 @@
     var watchUrl = 'https://www.youtube.com/watch?v=' + meta.id;
     document.getElementById('player-like').href = watchUrl;
     document.getElementById('player-comments').href = watchUrl;
+    var mc = document.getElementById('player-comments-miraium');
+    if (mc) { mc.setAttribute('data-episode', meta.id); mountComments(meta.id, meta.title); }
     var dlBtn = document.getElementById('player-download');
     if (meta.download) {
       dlBtn.style.display = '';
@@ -2187,6 +2233,736 @@
     document.addEventListener('touchcancel', endTouch, { passive: true });
   })();
 
+
+  // ---------- Conta + sincronizacao + comentarios (4.0) ----------
+  // Firebase (projeto miraium, plano Spark) via SDK oficial CDN.
+  // Sem internet ou sem o SDK: tudo continua local, sem travar.
+  var FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyAbkDzKEvkeglgMa_Bb21TNAgMOyRVMcBM',
+    authDomain: 'miraium.firebaseapp.com',
+    projectId: 'miraium',
+    storageBucket: 'miraium.firebasestorage.app',
+    messagingSenderId: '95065842320',
+    appId: '1:95065842320:web:e7ebee11577b74fc4f6e15',
+    measurementId: 'G-1QPCE2WYZL'
+  };
+  var IS_ANDROID_APP = !!(window.AndroidPlayer);
+  var fbAuth = null, fbDb = null, fbUser = null, fbReady = false;
+  var authMode = 'entrar'; // 'entrar' | 'criar'
+  var syncTimer = null, applyingCloud = false, syncStatusText = '';
+  var commentsEpisodeId = '', commentsTitle = '', commentsUnsub = null;
+  var commentsCache = [], commentsSort = 'recentes', replyTo = null;
+  var commentsError = '', lastCommentAt = 0, revealedSpoilers = {};
+
+  function fbErrorText(err) {
+    var code = (err && err.code) || '';
+    var map = {
+      'auth/invalid-email': 'Esse e-mail não parece válido. Confira e tente de novo.',
+      'auth/missing-password': 'Digite sua senha.',
+      'auth/weak-password': 'Senha muito fraca: use pelo menos 6 caracteres.',
+      'auth/email-already-in-use': 'Já existe uma conta com esse e-mail. Toque em "Já tenho conta" para entrar.',
+      'auth/user-not-found': 'Não achamos conta com esse e-mail. Crie uma conta ou confira o endereço.',
+      'auth/wrong-password': 'Senha incorreta. Tente de novo ou use "Esqueci minha senha".',
+      'auth/invalid-credential': 'E-mail ou senha incorretos. Confira e tente de novo.',
+      'auth/invalid-login-credentials': 'E-mail ou senha incorretos. Confira e tente de novo.',
+      'auth/too-many-requests': 'Muitas tentativas seguidas. Espere um pouquinho e tente de novo.',
+      'auth/network-request-failed': 'Sem conexão com a internet. Verifique e tente de novo.',
+      'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de concluir.',
+      'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Libere pop-ups para este site e tente de novo.',
+      'auth/unauthorized-domain': 'Este endereço ainda não foi autorizado no Firebase para login com Google.',
+      'auth/operation-not-allowed': 'Esse tipo de login ainda não foi ativado no Firebase.',
+      'permission-denied': 'O servidor recusou (regras do Firestore ainda não publicadas?).',
+      'unavailable': 'Servidor indisponível agora. Tente de novo em instantes.'
+    };
+    return map[code] || 'Algo deu errado. Tente de novo em instantes.';
+  }
+  function setAuthMsg(text, isError) {
+    var m = document.getElementById('auth-msg');
+    if (!m) return;
+    m.textContent = text || '';
+    m.className = 'auth-msg' + (isError ? ' erro' : '');
+  }
+  function fanName() {
+    if (fbUser && fbUser.displayName) return fbUser.displayName;
+    var local = storeGet('miraium_profile_name', '');
+    if (local) return local;
+    if (fbUser && fbUser.email) return fbUser.email.split('@')[0];
+    return 'Fã da Miraium';
+  }
+  function initialOf(name) {
+    var s = String(name || '?').trim();
+    return s ? s.charAt(0).toUpperCase() : '?';
+  }
+
+  // ----- Dados locais <-> nuvem (users/{uid}) -----
+  function downloadedNums() {
+    var nums = {};
+    try {
+      listDownloaded().forEach(function (d) {
+        var n = parseInt(String(d.file || '').replace(/\D/g, ''), 10);
+        if (n) nums[n] = true;
+      });
+    } catch (e) {}
+    (storeGet('miraium_web_downloads', []) || []).forEach(function (n) {
+      if (n) nums[n] = true;
+    });
+    return Object.keys(nums).map(function (n) { return parseInt(n, 10); });
+  }
+  function collectLocalData() {
+    return {
+      profileName: storeGet('miraium_profile_name', '') || fanName(),
+      email: fbUser ? (fbUser.email || '') : '',
+      prefs: getPrefs(),
+      ratings: getRatings(),
+      favs: getFavs(),
+      continue: continueList(),
+      obsidianaVisit: !!storeGet('miraium_obsidiana_visit', false),
+      downloadedNums: downloadedNums()
+    };
+  }
+  function mergeContinue(local, cloud) {
+    var byId = {};
+    (cloud || []).concat(local || []).forEach(function (v) {
+      if (!v || !v.id) return;
+      var old = byId[v.id];
+      if (!old) { byId[v.id] = v; return; }
+      // Uniao: fica o progresso mais avancado; ts mais recente.
+      var posOld = typeof old.position === 'number' ? old.position : -1;
+      var posNew = typeof v.position === 'number' ? v.position : -1;
+      var best = posNew > posOld ? v : old;
+      var merged = {
+        id: v.id,
+        title: best.title || old.title || v.title || 'Episódio',
+        ts: Math.max(old.ts || 0, v.ts || 0)
+      };
+      if (typeof best.position === 'number') merged.position = best.position;
+      var dur = Math.max(old.duration || 0, v.duration || 0);
+      if (dur) merged.duration = dur;
+      if (old.finished || v.finished ||
+          (dur && merged.position / dur >= 0.95)) merged.finished = true;
+      byId[v.id] = merged;
+    });
+    return Object.keys(byId).map(function (k) { return byId[k]; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); })
+      .slice(0, 10);
+  }
+  function mergeCloudData(cloud) {
+    cloud = cloud || {};
+    var local = collectLocalData();
+    var favByKey = {};
+    (cloud.favs || []).concat(local.favs || []).forEach(function (f) {
+      if (f && f.key) favByKey[f.key] = f;
+    });
+    var ratings = {};
+    [cloud.ratings || {}, local.ratings || {}].forEach(function (r) {
+      Object.keys(r).forEach(function (k) {
+        ratings[k] = Math.max(ratings[k] || 0, r[k] || 0);
+      });
+    });
+    var prefs = local.prefs;
+    if (cloud.prefs && typeof cloud.prefs === 'object') {
+      prefs = {
+        speed: SPEED_OPTIONS.indexOf(cloud.prefs.speed) !== -1
+          ? cloud.prefs.speed : local.prefs.speed,
+        skipIntroAuto: !!cloud.prefs.skipIntroAuto,
+        marathon: !!cloud.prefs.marathon
+      };
+    }
+    var nums = {};
+    (cloud.downloadedNums || []).concat(local.downloadedNums || [])
+      .forEach(function (n) { if (n) nums[n] = true; });
+    return {
+      profileName: cloud.profileName || local.profileName,
+      email: fbUser ? (fbUser.email || '') : (cloud.email || ''),
+      prefs: prefs,
+      ratings: ratings,
+      favs: Object.keys(favByKey).map(function (k) { return favByKey[k]; }),
+      continue: mergeContinue(local.continue, cloud.continue),
+      obsidianaVisit: !!(cloud.obsidianaVisit || local.obsidianaVisit),
+      downloadedNums: Object.keys(nums).map(function (n) {
+        return parseInt(n, 10);
+      })
+    };
+  }
+  function applyDataLocally(data) {
+    applyingCloud = true;
+    try {
+      if (data.profileName) storeSet('miraium_profile_name', data.profileName);
+      storeSet('miraium_prefs', data.prefs || {});
+      storeSet('miraium_ratings', data.ratings || {});
+      storeSet('miraium_favs', data.favs || []);
+      storeSet('miraium_continue', data.continue || []);
+      storeSet('miraium_obsidiana_visit', !!data.obsidianaVisit);
+      storeSet('miraium_web_downloads', data.downloadedNums || []);
+    } finally { applyingCloud = false; }
+  }
+  function pushToCloud() {
+    if (!fbReady || !fbUser || !fbDb) return Promise.resolve(false);
+    var data = collectLocalData();
+    data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+    syncStatusText = 'Salvando na sua conta…';
+    renderSyncStatus();
+    return fbDb.collection('users').doc(fbUser.uid).set(data, { merge: true })
+      .then(function () {
+        syncStatusText = 'Progresso salvo na sua conta ✓';
+        renderSyncStatus();
+        return true;
+      })
+      .catch(function () {
+        syncStatusText = 'Não deu para salvar na nuvem agora; fica salvo neste aparelho.';
+        renderSyncStatus();
+        return false;
+      });
+  }
+  function scheduleSync() {
+    if (!fbUser || applyingCloud) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(pushToCloud, 1500);
+  }
+  function syncFromCloud() {
+    if (!fbReady || !fbUser || !fbDb) return;
+    syncStatusText = 'Buscando seu progresso salvo…';
+    renderSyncStatus();
+    fbDb.collection('users').doc(fbUser.uid).get()
+      .then(function (doc) {
+        var merged = mergeCloudData(doc.exists ? doc.data() : {});
+        applyDataLocally(merged);
+        renderAll();
+        renderAuth();
+        return pushToCloud();
+      })
+      .catch(function () {
+        syncStatusText = 'Não deu para buscar da nuvem agora; usando o que está neste aparelho.';
+        renderSyncStatus();
+      });
+  }
+  // Qualquer mudanca local relevante agenda salvamento na nuvem.
+  var _origStoreSet = storeSet;
+  storeSet = function (key, value) {
+    _origStoreSet(key, value);
+    if (['miraium_prefs', 'miraium_ratings', 'miraium_favs',
+         'miraium_continue', 'miraium_profile_name',
+         'miraium_obsidiana_visit', 'miraium_web_downloads']
+        .indexOf(key) !== -1) scheduleSync();
+  };
+  function renderSyncStatus() {
+    var s = document.getElementById('sync-status');
+    if (s) s.textContent = syncStatusText || '';
+  }
+
+  // ----- Tela de conta (aba Conta) -----
+  function authInput(id, type, placeholder, autocomplete) {
+    var i = el('input', 'auth-input');
+    i.id = id; i.type = type; i.placeholder = placeholder;
+    i.autocomplete = autocomplete || 'off';
+    return i;
+  }
+  function renderAuth() {
+    var box = document.getElementById('conta-auth');
+    if (!box) return;
+    box.innerHTML = '';
+    box.appendChild(el('h2', 'section-title', '👤 Sua conta Miraium'));
+    var card = el('div', 'card auth-card');
+    if (fbUser) {
+      var head = el('div', 'auth-head');
+      head.appendChild(el('div', 'avatar', initialOf(fanName())));
+      var info = el('div');
+      info.appendChild(el('h3', null, 'Olá, ' + fanName() + '!'));
+      info.appendChild(el('p', null, fbUser.email || ''));
+      head.appendChild(info);
+      card.appendChild(head);
+      card.appendChild(el('p', null,
+        'Seu progresso, Minha Lista, estrelas e medalhas ficam salvos ' +
+        'na conta: trocou de celular ou abriu no computador, é só ' +
+        'entrar que volta tudo.'));
+      var st = el('p', 'sync-status'); st.id = 'sync-status';
+      st.textContent = syncStatusText;
+      card.appendChild(st);
+      var out = el('button', 'btn block ghost', 'Sair da conta');
+      out.onclick = function () {
+        if (fbAuth) fbAuth.signOut();
+        showToast('Você saiu. Seu progresso continua neste aparelho.');
+      };
+      card.appendChild(out);
+    } else {
+      card.appendChild(el('p', null,
+        'Crie sua conta grátis para não perder o progresso ao trocar ' +
+        'de celular, sincronizar com o computador e comentar nos episódios.'));
+      if (authMode === 'criar') {
+        card.appendChild(authInput('auth-name', 'text',
+          'Seu nome de fã', 'nickname'));
+      }
+      card.appendChild(authInput('auth-email', 'email',
+        'Seu e-mail', 'email'));
+      card.appendChild(authInput('auth-pass', 'password',
+        authMode === 'criar' ? 'Crie uma senha (6+ caracteres)' : 'Sua senha',
+        authMode === 'criar' ? 'new-password' : 'current-password'));
+      var msg = el('p', 'auth-msg'); msg.id = 'auth-msg';
+      card.appendChild(msg);
+      var main = el('button', 'btn block',
+        authMode === 'criar' ? 'Criar minha conta' : 'Entrar');
+      main.onclick = function () { submitAuth(main); };
+      card.appendChild(main);
+      if (!IS_ANDROID_APP) {
+        var google = el('button', 'btn block ghost',
+          'Entrar com Google');
+        google.onclick = function () { loginGoogle(google); };
+        card.appendChild(google);
+      } else {
+        card.appendChild(el('p', 'sync-status',
+          'No app, entre com e-mail e senha (o Google bloqueia login ' +
+          'dentro de apps assim). No site, o botão do Google funciona.'));
+      }
+      var links = el('div', 'auth-links');
+      var toggle = el('button', null, authMode === 'criar'
+        ? 'Já tenho conta' : 'Ainda não tenho conta');
+      toggle.onclick = function () {
+        authMode = authMode === 'criar' ? 'entrar' : 'criar';
+        renderAuth();
+      };
+      links.appendChild(toggle);
+      if (authMode === 'entrar') {
+        var forgot = el('button', null, 'Esqueci minha senha');
+        forgot.onclick = resetPassword;
+        links.appendChild(forgot);
+      }
+      card.appendChild(links);
+      if (!fbReady) {
+        card.appendChild(el('p', 'sync-status',
+          'Conectando ao servidor de contas… sem internet, o app ' +
+          'continua funcionando normal neste aparelho.'));
+      }
+    }
+    box.appendChild(card);
+  }
+  function authField(id) {
+    var i = document.getElementById(id);
+    return i ? i.value.trim() : '';
+  }
+  function submitAuth(btn) {
+    if (!fbReady || !fbAuth) {
+      setAuthMsg('Servidor de contas indisponível agora. Verifique a internet e tente de novo.', true);
+      return;
+    }
+    var email = authField('auth-email');
+    var pass = authField('auth-pass');
+    var name = authField('auth-name');
+    if (!email || !pass) {
+      setAuthMsg('Preencha e-mail e senha.', true); return;
+    }
+    if (authMode === 'criar' && name.length < 2) {
+      setAuthMsg('Escolha um nome de fã com pelo menos 2 letras.', true);
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = authMode === 'criar' ? 'Criando conta…' : 'Entrando…';
+    var done = function () { btn.disabled = false; renderAuth(); };
+    if (authMode === 'criar') {
+      fbAuth.createUserWithEmailAndPassword(email, pass)
+        .then(function (cred) {
+          storeSet('miraium_profile_name', name);
+          return cred.user.updateProfile({ displayName: name });
+        })
+        .then(function () {
+          showToast('Conta criada! Bem-vindo(a) à Miraium 💜');
+          done();
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Criar minha conta';
+          setAuthMsg(fbErrorText(err), true);
+        });
+    } else {
+      fbAuth.signInWithEmailAndPassword(email, pass)
+        .then(function () { showToast('Bem-vindo(a) de volta! 💜'); done(); })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Entrar';
+          setAuthMsg(fbErrorText(err), true);
+        });
+    }
+  }
+  function loginGoogle(btn) {
+    if (!fbReady || !fbAuth) {
+      setAuthMsg('Servidor de contas indisponível agora.', true); return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Abrindo o Google…';
+    var provider = new firebase.auth.GoogleAuthProvider();
+    fbAuth.signInWithPopup(provider)
+      .then(function () { showToast('Bem-vindo(a) à Miraium! 💜'); })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = 'Entrar com Google';
+        setAuthMsg(fbErrorText(err), true);
+      });
+  }
+  function resetPassword() {
+    var email = authField('auth-email');
+    if (!email) {
+      setAuthMsg('Digite seu e-mail acima e toque de novo em "Esqueci minha senha".', true);
+      return;
+    }
+    if (!fbReady || !fbAuth) {
+      setAuthMsg('Servidor de contas indisponível agora.', true); return;
+    }
+    fbAuth.sendPasswordResetEmail(email)
+      .then(function () {
+        setAuthMsg('Enviamos um e-mail para você criar uma senha nova. Confira também o spam.');
+      })
+      .catch(function (err) { setAuthMsg(fbErrorText(err), true); });
+  }
+
+  // ----- Comentarios por episodio -----
+  function relativeTime(ts) {
+    if (!ts) return 'agora';
+    var d = ts.toDate ? ts.toDate() : new Date(ts.seconds ? ts.seconds * 1000 : ts);
+    var diff = Math.max(0, (Date.now() - d.getTime()) / 1000);
+    if (diff < 60) return 'agora';
+    if (diff < 3600) return 'há ' + Math.floor(diff / 60) + ' min';
+    if (diff < 86400) return 'há ' + Math.floor(diff / 3600) + ' h';
+    if (diff < 86400 * 30) return 'há ' + Math.floor(diff / 86400) + ' d';
+    return d.toLocaleDateString('pt-BR');
+  }
+  function mountComments(episodeId, title) {
+    commentsEpisodeId = episodeId || '';
+    commentsTitle = title || '';
+    replyTo = null;
+    commentsCache = [];
+    commentsError = '';
+    if (commentsUnsub) { commentsUnsub(); commentsUnsub = null; }
+    renderComments();
+    if (!fbReady || !fbDb || !commentsEpisodeId) return;
+    commentsUnsub = fbDb.collection('comments')
+      .where('episodeId', '==', commentsEpisodeId)
+      .limit(200)
+      .onSnapshot(function (snap) {
+        commentsCache = [];
+        snap.forEach(function (doc) {
+          var c = doc.data(); c.id = doc.id;
+          commentsCache.push(c);
+        });
+        commentsError = '';
+        renderComments();
+      }, function (err) {
+        commentsError = fbErrorText(err);
+        renderComments();
+      });
+  }
+  function commentTime(c) {
+    if (!c.createdAt) return Date.now();
+    if (c.createdAt.toMillis) return c.createdAt.toMillis();
+    if (c.createdAt.seconds) return c.createdAt.seconds * 1000;
+    return 0;
+  }
+  function sortedComments(list) {
+    return list.slice().sort(function (a, b) {
+      if (commentsSort === 'melhores') {
+        var d = (b.likes || []).length - (a.likes || []).length;
+        if (d) return d;
+      }
+      return commentTime(b) - commentTime(a);
+    });
+  }
+  function renderComments() {
+    document.querySelectorAll('.miraium-comments').forEach(function (box) {
+      if (box.getAttribute('data-episode') !== commentsEpisodeId) return;
+      paintComments(box);
+    });
+  }
+  function paintComments(box) {
+    // Nao apaga o que a pessoa esta digitando ao atualizar a lista.
+    var oldText = box.querySelector('.comment-textarea');
+    var typed = oldText ? oldText.value : '';
+    var oldSpoiler = box.querySelector('.comment-spoiler-check');
+    var spoilerChecked = oldSpoiler ? oldSpoiler.checked : false;
+    var hadFocus = oldText && document.activeElement === oldText;
+    var cursor = hadFocus ? oldText.selectionStart : null;
+    box.innerHTML = '';
+    var head = el('div', 'comments-head');
+    head.appendChild(el('h3', null,
+      '💬 Comentários' + (commentsCache.length
+        ? ' (' + commentsCache.length + ')' : '')));
+    [['recentes', 'Mais recentes'], ['melhores', 'Melhores']]
+      .forEach(function (pair) {
+        var b = el('button', 'sort-btn' +
+          (commentsSort === pair[0] ? ' on' : ''), pair[1]);
+        b.onclick = function () { commentsSort = pair[0]; renderComments(); };
+        head.appendChild(b);
+      });
+    box.appendChild(head);
+    if (!fbUser) {
+      var invite = el('div', 'comment-form');
+      invite.appendChild(el('p', null,
+        'Entre na sua conta Miraium para comentar e curtir. ' +
+        'É grátis e seu progresso fica salvo.'));
+      var go = el('button', 'btn block', 'Criar conta / Entrar');
+      go.onclick = function () {
+        if (typeof closeWebPlayer === 'function' &&
+            document.getElementById('player-wrap') &&
+            document.getElementById('player-wrap').classList.contains('open')) {
+          closeWebPlayer();
+        }
+        location.hash = 'conta';
+      };
+      invite.appendChild(go);
+      box.appendChild(invite);
+    } else {
+      box.appendChild(commentForm(typed, spoilerChecked));
+    }
+    if (commentsError) {
+      box.appendChild(el('p', 'comments-note',
+        'Não deu para carregar os comentários: ' + commentsError));
+    } else if (!fbReady) {
+      box.appendChild(el('p', 'comments-note',
+        'Conectando aos comentários… precisa de internet.'));
+    } else if (!commentsCache.length) {
+      box.appendChild(el('p', 'comments-empty',
+        'Ninguém comentou ainda. Seja a primeira pessoa! 💜'));
+    }
+    var tops = commentsCache.filter(function (c) { return !c.parentId; });
+    var repliesByParent = {};
+    commentsCache.forEach(function (c) {
+      if (c.parentId) {
+        (repliesByParent[c.parentId] =
+          repliesByParent[c.parentId] || []).push(c);
+      }
+    });
+    // Respostas cujo pai sumiu aparecem como principais.
+    commentsCache.forEach(function (c) {
+      if (c.parentId && !commentsCache.some(function (p) {
+        return p.id === c.parentId;
+      })) tops.push(c);
+    });
+    sortedComments(tops).forEach(function (c) {
+      box.appendChild(commentNode(c, false));
+      var replies = (repliesByParent[c.id] || []).slice()
+        .sort(function (a, b) { return commentTime(a) - commentTime(b); });
+      if (replies.length) {
+        var wrap = el('div', 'comment-replies');
+        replies.forEach(function (r) {
+          wrap.appendChild(commentNode(r, true));
+        });
+        box.appendChild(wrap);
+      }
+    });
+    if (hadFocus) {
+      var newText = box.querySelector('.comment-textarea');
+      if (newText) {
+        newText.focus();
+        try { newText.setSelectionRange(cursor, cursor); } catch (e) {}
+      }
+    }
+  }
+  function commentForm(typed, spoilerChecked) {
+    var form = el('div', 'comment-form');
+    if (replyTo) {
+      var bar = el('div', 'replying');
+      bar.appendChild(el('span', null,
+        'Respondendo a ' + replyTo.nome));
+      var cancel = el('button', null, '✕');
+      cancel.setAttribute('aria-label', 'Cancelar resposta');
+      cancel.onclick = function () { replyTo = null; renderComments(); };
+      bar.appendChild(cancel);
+      form.appendChild(bar);
+    }
+    var area = el('textarea', 'comment-textarea');
+    area.maxLength = 500;
+    area.placeholder = replyTo
+      ? 'Escreva sua resposta…' : 'O que você achou deste episódio?';
+    area.value = typed || '';
+    form.appendChild(area);
+    var tools = el('div', 'comment-tools');
+    var label = el('label');
+    var check = el('input', 'comment-spoiler-check');
+    check.type = 'checkbox';
+    check.checked = !!spoilerChecked;
+    label.appendChild(check);
+    label.appendChild(document.createTextNode('Contém spoiler'));
+    tools.appendChild(label);
+    var count = el('span', 'count', (typed || '').length + '/500');
+    area.oninput = function () {
+      count.textContent = area.value.length + '/500';
+    };
+    tools.appendChild(count);
+    form.appendChild(tools);
+    var send = el('button', 'btn block',
+      replyTo ? 'Responder' : 'Comentar');
+    send.onclick = function () {
+      submitComment(area, check, send);
+    };
+    form.appendChild(send);
+    return form;
+  }
+  function submitComment(area, check, btn) {
+    var texto = area.value.trim();
+    if (!texto) { showToast('Escreva um comentário primeiro.'); return; }
+    if (!fbUser || !fbDb) {
+      showToast('Entre na sua conta para comentar.'); return;
+    }
+    var wait = 10000 - (Date.now() - lastCommentAt);
+    if (wait > 0) {
+      showToast('Espere ' + Math.ceil(wait / 1000) +
+        's para comentar de novo.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    fbDb.collection('comments').add({
+      episodeId: commentsEpisodeId,
+      uid: fbUser.uid,
+      nome: fanName().slice(0, 40),
+      texto: texto.slice(0, 500),
+      spoiler: !!check.checked,
+      likes: [],
+      reports: [],
+      parentId: replyTo ? replyTo.id : '',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function () {
+      lastCommentAt = Date.now();
+      replyTo = null;
+      area.value = '';
+      showToast('Comentário publicado 💜');
+      renderComments();
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = replyTo ? 'Responder' : 'Comentar';
+      showToast(fbErrorText(err));
+    });
+  }
+  function commentNode(c, isReply) {
+    var node = el('div', 'comment');
+    node.appendChild(el('div', 'avatar', initialOf(c.nome)));
+    var body = el('div', 'comment-body');
+    var meta = el('div', 'comment-meta');
+    meta.appendChild(el('strong', null, c.nome || 'Fã da Miraium'));
+    meta.appendChild(document.createTextNode(
+      ' • ' + relativeTime(c.createdAt)));
+    body.appendChild(meta);
+    if (c.spoiler && !revealedSpoilers[c.id]) {
+      var reveal = el('button', 'spoiler-btn',
+        '⚠ Spoiler — toque para revelar');
+      reveal.onclick = function () {
+        revealedSpoilers[c.id] = true;
+        renderComments();
+      };
+      body.appendChild(reveal);
+    } else {
+      body.appendChild(el('div', 'comment-text', c.texto || ''));
+    }
+    var actions = el('div', 'comment-actions');
+    var likes = c.likes || [];
+    var liked = fbUser && likes.indexOf(fbUser.uid) !== -1;
+    var likeBtn = el('button', liked ? 'liked' : null,
+      (liked ? '💜' : '🤍') + ' ' + likes.length);
+    likeBtn.onclick = function () { toggleLike(c); };
+    actions.appendChild(likeBtn);
+    if (!isReply) {
+      var replyBtn = el('button', null, 'Responder');
+      replyBtn.onclick = function () {
+        if (!fbUser) { location.hash = 'conta'; return; }
+        replyTo = { id: c.id, nome: c.nome || 'Fã da Miraium' };
+        renderComments();
+        var area = document.querySelector('.comment-textarea');
+        if (area) area.focus();
+      };
+      actions.appendChild(replyBtn);
+    }
+    var isAdmin = fbUser &&
+      fbUser.email === 'contato.lucianoferreirasilva@gmail.com';
+    if (fbUser && (fbUser.uid === c.uid || isAdmin)) {
+      var del = el('button', null, 'Apagar');
+      del.onclick = function () {
+        if (!confirm('Apagar este comentário?')) return;
+        fbDb.collection('comments').doc(c.id).delete()
+          .then(function () { showToast('Comentário apagado.'); })
+          .catch(function (err) { showToast(fbErrorText(err)); });
+      };
+      actions.appendChild(del);
+    } else if (fbUser) {
+      var reported = (c.reports || []).indexOf(fbUser.uid) !== -1;
+      var report = el('button', null, reported ? 'Denunciado ✓' : 'Denunciar');
+      report.disabled = reported;
+      report.onclick = function () {
+        fbDb.collection('comments').doc(c.id).update({
+          reports: firebase.firestore.FieldValue.arrayUnion(fbUser.uid)
+        }).then(function () {
+          showToast('Denúncia enviada. Obrigado por cuidar da comunidade.');
+        }).catch(function (err) { showToast(fbErrorText(err)); });
+      };
+      actions.appendChild(report);
+    }
+    body.appendChild(actions);
+    node.appendChild(body);
+    return node;
+  }
+  function toggleLike(c) {
+    if (!fbUser) {
+      showToast('Entre na sua conta para curtir.');
+      location.hash = 'conta';
+      return;
+    }
+    var liked = (c.likes || []).indexOf(fbUser.uid) !== -1;
+    fbDb.collection('comments').doc(c.id).update({
+      likes: liked
+        ? firebase.firestore.FieldValue.arrayRemove(fbUser.uid)
+        : firebase.firestore.FieldValue.arrayUnion(fbUser.uid)
+    }).catch(function (err) { showToast(fbErrorText(err)); });
+  }
+  // Pagina de comentarios do app (aberta da tela do episodio nativa).
+  function renderCommentsPage(episodeId) {
+    var box = document.getElementById('comments-page');
+    if (!box) return;
+    var found = findEpisode(episodeId);
+    var title = found
+      ? epFullTitle(found.seriesId, found.ep) : 'Episódio';
+    var heading = document.getElementById('comments-title');
+    if (heading) heading.textContent = title;
+    box.className = 'miraium-comments comments-box pad';
+    box.setAttribute('data-episode', episodeId);
+    mountComments(episodeId, title);
+  }
+  window.openMiraiumComments = function (episodeId) {
+    location.hash = 'comentarios-' + episodeId;
+  };
+
+  function initFirebase() {
+    renderAuth();
+    if (!window.firebase || !firebase.initializeApp) {
+      // SDK nao carregou (sem internet): app segue local.
+      return;
+    }
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      fbReady = true;
+      if (fbAuth.setPersistence && firebase.auth.Auth &&
+          firebase.auth.Auth.Persistence) {
+        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+          .catch(function () {});
+      }
+      fbAuth.onAuthStateChanged(function (user) {
+        fbUser = user || null;
+        renderAuth();
+        if (fbUser) {
+          if (fbUser.displayName &&
+              !storeGet('miraium_profile_name', '')) {
+            storeSet('miraium_profile_name', fbUser.displayName);
+          }
+          syncFromCloud();
+        } else {
+          syncStatusText = '';
+        }
+        if (commentsEpisodeId) mountComments(commentsEpisodeId, commentsTitle);
+        renderConta();
+      });
+    } catch (e) {
+      fbReady = false;
+      renderAuth();
+    }
+  }
+
   // ---------- Roteamento ----------
   var VIEWS = ['inicio', 'explorar', 'serie', 'lista', 'downloads', 'conta'];
   var ALIASES = { series: 'explorar', busca: 'explorar', reels: 'inicio', redes: 'conta',
@@ -2234,6 +3010,7 @@
   }
   renderAll();
   route();
+  initFirebase();
 </script>
 </body>
 </html>
