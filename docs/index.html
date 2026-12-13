@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miraium — assista no computador</title>
+<meta name="description" content="Miraium na web: Naruto Volta ao Passado e Protocolo Obsidiana para assistir no computador e no celular.">
+<link rel="icon" href="logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #0d0618; color: #f5f5f7; font-family: Roboto, Arial, sans-serif; }
+  body { padding-top: 58px; padding-bottom: 84px; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 58px;
+    background: rgba(13,6,24,.96); border-bottom: 1px solid #2e2145;
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+  }
+  .topbar img.logo { width: 38px; height: 38px; object-fit: contain; }
+  .topbar .brand { font-size: 22px; font-weight: 900; letter-spacing: 4px; color: #fff; flex: 1; }
+  .topbar .brand span { color: #a78bfa; }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid #33333d;
+    background: #17171e; color: #fff; font-size: 21px; line-height: 1;
+  }
+
+  section.view { display: none; }
+  section.view.active { display: block; }
+  .pad { padding: 16px; }
+  h2.section-title { font-size: 21px; font-weight: 800; margin: 22px 16px 10px; color: #fff; }
+  h3.group-title { font-size: 15px; font-weight: 800; color: #c4b5fd; margin: 14px 16px 4px; letter-spacing: .5px; }
+  p.text { font-size: 16px; line-height: 1.55; color: #cfcfd8; margin-bottom: 12px; }
+
+  /* Hero / banner girando */
+  .hero { position: relative; aspect-ratio: 16 / 11; background: linear-gradient(135deg, #3b1470, #17171e); overflow: hidden; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,6,24,.97) 8%, rgba(13,6,24,.45) 48%, rgba(13,6,24,0) 78%);
+  }
+  .hero .content { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 30px; }
+  .tag {
+    display: inline-block; background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; font-size: 12px;
+    font-weight: 900; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .tag.roxo { background: #7c3aed; color: #fff; }
+  .hero h1 { font-size: 24px; line-height: 1.25; color: #fff; margin-bottom: 6px; }
+  .hero p { font-size: 15px; color: #e3e3ea; margin-bottom: 14px; }
+  .hero .bars { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; gap: 6px; z-index: 3; }
+  .hero .bars button {
+    flex: 1; height: 22px; border: none; background: transparent; padding: 9px 0;
+  }
+  .hero .bars button i { display: block; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); }
+  .hero .bars button.on i { background: linear-gradient(90deg, #8b5cf6, #d946ef); }
+
+  .btn-row { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; font-size: 17px; font-weight: 800;
+    padding: 14px 20px; border-radius: 999px; border: none;
+  }
+  .btn:active { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+  .btn.ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.45); }
+  .btn.block { display: flex; width: 100%; margin-top: 10px; border-radius: 10px; }
+  .btn.roxo { background: #7c3aed; color: #fff; }
+  .btn.youtube { background: #c81e1e; color: #fff; }
+  .btn.instagram { background: #b83280; color: #fff; }
+  .btn.tiktok { background: #1c1c22; color: #fff; border: 1px solid #44444f; }
+  .btn.facebook { background: #1877f2; color: #fff; }
+  .btn small { display: block; font-size: 13px; font-weight: normal; opacity: .88; }
+  .btn[disabled] { opacity: .55; }
+  #conta-update-status { margin-top: 10px; font-weight: 700; }
+  #conta-update-status:empty { display: none; }
+  .bookmark-btn {
+    flex: 0 0 54px; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(13,6,24,.65); color: #c4b5fd; border: 2px solid #8b5cf6;
+    font-size: 24px; line-height: 1;
+  }
+  .bookmark-btn.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; }
+
+  /* Fileiras horizontais */
+  .row {
+    display: flex; gap: 12px; overflow-x: auto; padding: 2px 16px 14px;
+    scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .row::-webkit-scrollbar { display: none; }
+  .vcard { flex: 0 0 64vw; max-width: 300px; scroll-snap-align: start; }
+  .vcard.wide { flex-basis: 86vw; max-width: 420px; }
+  .thumb {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, #4b1d8f, #1c1c22);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .play {
+    position: absolute; left: 10px; bottom: 10px; width: 42px; height: 42px;
+    border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; border: 2px solid #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 17px; padding-left: 3px;
+  }
+  .thumb .thumb-title {
+    position: absolute; left: 62px; right: 10px; bottom: 12px; color: #fff;
+    font-size: 15px; font-weight: 700; line-height: 1.3;
+    text-shadow: 0 1px 6px rgba(0,0,0,.9);
+  }
+  /* Continue Assistindo: serie + episodio, tempo restante e barrinha */
+  .thumb .continue-info {
+    position: absolute; left: 62px; right: 108px; bottom: 14px; color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,.9); line-height: 1.3;
+  }
+  .thumb .continue-info .serie { font-size: 16px; font-weight: 800; }
+  .thumb .continue-info .ep { font-size: 14px; color: #e3e3ea; }
+  .thumb .remain-badge {
+    position: absolute; right: 10px; bottom: 14px; z-index: 2;
+    background: rgba(0,0,0,.78); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 4px 8px; border-radius: 4px;
+  }
+  .thumb .watch-progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 2;
+    background: rgba(255,255,255,.28);
+  }
+  .thumb .watch-progress i { display: block; height: 100%; background: linear-gradient(90deg, #8b5cf6, #d946ef); }
+  .thumb .day-badge {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    background: rgba(13,6,24,.82); color: #67e8f9; font-size: 12px; font-weight: 900;
+    padding: 4px 8px; border-radius: 4px; letter-spacing: .5px;
+  }
+  .fav-btn {
+    position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,0,0,.65); color: #fff; border: 1px solid rgba(255,255,255,.6);
+    font-size: 22px; line-height: 1; z-index: 2;
+  }
+  .fav-btn.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border-color: #8b5cf6; font-weight: 900; }
+  .dots-btn {
+    position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,0,0,.55); color: #fff; border: none; font-size: 22px; line-height: 1; z-index: 2;
+  }
+  .vcard h3 { font-size: 16px; line-height: 1.35; margin-top: 8px; color: #fff; }
+  .vcard p { font-size: 14px; color: #a9a9b5; margin-top: 2px; }
+
+  /* Posteres em pe (2:3) */
+  .poster-card { flex: 0 0 38vw; max-width: 190px; scroll-snap-align: start; }
+  .poster { position: relative; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, #4b1d8f, #17171e); }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,0) 52%); }
+  .poster .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px; }
+  .poster h3 { font-size: 18px; line-height: 1.3; color: #fff; }
+  .poster-card > h3 { font-size: 16px; line-height: 1.35; margin-top: 8px; color: #fff; }
+  .poster-card > p { font-size: 13.5px; color: #a9a9b5; margin-top: 2px; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 4px 16px 16px; }
+  .grid .poster-card { flex: none; max-width: none; }
+
+  /* Pagina da serie */
+  .series-hero { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #3b1470, #17171e); overflow: hidden; }
+  .series-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .series-hero .shade { position: absolute; inset: 0; background: linear-gradient(to top, #0d0618 4%, rgba(13,6,24,.25) 55%, rgba(13,6,24,0)); }
+  .back-btn {
+    position: absolute; top: 12px; left: 12px; z-index: 3; width: 44px; height: 44px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.6);
+    color: #fff; font-size: 22px;
+  }
+  .divider { height: 3px; background: linear-gradient(90deg, #8b5cf6, #d946ef); border-radius: 2px; margin: 6px 0 10px; }
+  .saber-mais { background: none; border: none; color: #c4b5fd; font-size: 16px; font-weight: 800; padding: 2px 0; }
+  .ep-row {
+    display: flex; gap: 12px; align-items: center; padding: 12px 16px;
+    border-bottom: 1px solid #22222a;
+  }
+  .ep-row .thumb { flex: 0 0 36%; max-width: 170px; }
+  .ep-row .thumb .play { width: 34px; height: 34px; font-size: 14px; left: 8px; bottom: 8px; }
+  .ep-row .info { flex: 1; min-width: 0; }
+  .ep-row .num { font-size: 13px; font-weight: 800; color: #a78bfa; letter-spacing: 1px; }
+  .ep-row h3 { font-size: 16px; line-height: 1.35; color: #fff; margin: 2px 0; }
+  .ep-row p { font-size: 14px; color: #a9a9b5; }
+  .row-btn {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+    background: #17171e; color: #fff; border: 1px solid #3a3a45; font-size: 20px;
+  }
+  .row-btn.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border-color: #8b5cf6; font-weight: 900; }
+  .row-btn.dl { font-size: 15px; font-weight: 800; width: auto; flex-basis: auto; padding: 0 12px; border-radius: 999px; }
+
+  .card { background: #17171e; border: 1px solid #2a2a33; border-radius: 12px; padding: 16px; margin: 0 16px 14px; }
+  .card h3 { font-size: 19px; color: #fff; margin-bottom: 6px; }
+  .card p { font-size: 15px; line-height: 1.5; color: #cfcfd8; }
+  .update-card { border-color: #8b5cf6; margin-top: 14px; }
+  .update-card .btn-row { margin-top: 12px; flex-wrap: wrap; }
+  .update-card .btn { flex: 1; }
+  video.trailer { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; }
+  .char { margin-bottom: 14px; }
+  .char:last-child { margin-bottom: 0; }
+  .char h3 { font-size: 17px; color: #c9a7ff; margin-bottom: 3px; }
+  .char p { font-size: 15px; line-height: 1.5; color: #cfcfd8; }
+  .empty { text-align: center; padding: 36px 28px; color: #a9a9b5; }
+  .empty .big { font-size: 46px; margin-bottom: 12px; }
+  .empty h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+  .empty p { font-size: 15px; line-height: 1.55; }
+  .progress { height: 8px; border-radius: 4px; background: #2a2a33; overflow: hidden; margin-top: 8px; }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg, #8b5cf6, #d946ef); width: 0; }
+
+  /* Explorar: busca + filtros */
+  .search-box { padding: 16px 16px 8px; }
+  .search-box input {
+    width: 100%; font-size: 18px; padding: 15px 16px; border-radius: 10px;
+    border: 1px solid #3a3a45; background: #17171e; color: #fff; outline: none;
+  }
+  .search-box input:focus { border-color: #8b5cf6; }
+  .chips { display: flex; gap: 8px; padding: 8px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 800;
+    background: #17171e; color: #cfcfd8; border: 1px solid #3a3a45;
+  }
+  .chip.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border-color: #8b5cf6; }
+
+  /* Downloads (aba propria) */
+  .downloads-summary { margin: 4px 16px 14px; }
+  .downloads-summary .total { font-size: 22px; font-weight: 900; color: #fff; }
+  .downloads-summary .total span { color: #c4b5fd; }
+
+  /* Conta */
+  .profile { display: flex; gap: 14px; align-items: center; padding: 20px 16px 6px; }
+  .profile img { width: 64px; height: 64px; object-fit: contain; }
+  .profile h2 { font-size: 24px; color: #fff; }
+  .profile p { font-size: 15px; color: #a9a9b5; margin-top: 2px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: #17171e; border: 1px solid #2a2a33; border-radius: 12px;
+    padding: 16px; margin: 0 16px 10px; width: calc(100% - 32px); color: #fff;
+    font-size: 17px; font-weight: 700;
+  }
+  .menu-item .ico { font-size: 24px; }
+  .menu-item small { display: block; font-size: 14px; font-weight: normal; color: #a9a9b5; margin-top: 2px; }
+  .menu-item .grow { flex: 1; }
+
+  /* Menu de opcoes (tres pontinhos) */
+  #sheet-wrap { display: none; position: fixed; inset: 0; z-index: 60; }
+  #sheet-wrap.open { display: block; }
+  #sheet-bg { position: absolute; inset: 0; background: rgba(0,0,0,.65); }
+  #sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; background: #17171e;
+    border-radius: 18px 18px 0 0; padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  #sheet h3 { font-size: 17px; color: #fff; padding: 10px 4px 12px; line-height: 1.35; }
+  #sheet button.opt {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    background: none; border: none; border-top: 1px solid #2a2a33;
+    color: #fff; font-size: 17px; padding: 16px 4px;
+  }
+  #sheet button.opt .ico { font-size: 22px; width: 30px; text-align: center; }
+
+  nav.bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: rgba(13,6,24,.98); border-top: 1px solid #2e2145;
+    display: flex; padding-bottom: env(safe-area-inset-bottom);
+  }
+  nav.bottom a { flex: 1; text-align: center; color: #9a9aa6; font-size: 12px; font-weight: 700; padding: 9px 1px 11px; }
+  nav.bottom a .ico { display: block; font-size: 23px; line-height: 1.25; }
+  nav.bottom a.active { color: #c4b5fd; }
+
+  /* Guia, selos de arco, perfil/medalhas e configuracoes (2.6) */
+  .arc-badge {
+    display: inline-block; background: rgba(139,92,246,.22); color: #c4b5fd;
+    border: 1px solid #8b5cf6; font-size: 12px; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px; margin: 4px 6px 0 0;
+  }
+  .arc-badge.main { background: rgba(103,232,249,.14); color: #67e8f9; border-color: #155e75; }
+  .guide-step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #2a2a33; width: 100%; background: none; border-left: none; border-right: none; border-top: none; text-align: left; color: #fff; }
+  .guide-step:last-child { border-bottom: none; }
+  .guide-num { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+  .guide-step h3 { font-size: 17px; margin-bottom: 3px; }
+  .guide-step p { font-size: 14.5px; color: #a9a9b5; line-height: 1.45; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .stat { background: #1e1433; border: 1px solid #3b2a5e; border-radius: 12px; padding: 14px; }
+  .stat .n { font-size: 26px; font-weight: 900; color: #fff; }
+  .stat .l { font-size: 13.5px; color: #a9a9b5; margin-top: 2px; line-height: 1.35; }
+  .medal { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #2a2a33; }
+  .medal:last-child { border-bottom: none; }
+  .medal .ico { font-size: 34px; flex: 0 0 46px; text-align: center; }
+  .medal.locked { opacity: .45; filter: grayscale(1); }
+  .medal h3 { font-size: 16.5px; color: #fff; margin-bottom: 2px; }
+  .medal p { font-size: 14px; color: #a9a9b5; line-height: 1.4; }
+  .profile-input { width: 100%; font-size: 18px; padding: 14px 16px; border-radius: 10px; border: 1px solid #3a3a45; background: #17171e; color: #fff; outline: none; margin-top: 10px; }
+  .profile-input:focus { border-color: #8b5cf6; }
+  .setting-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #2a2a33; }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-row .grow { flex: 1; }
+  .setting-row h3 { font-size: 16.5px; color: #fff; margin-bottom: 2px; }
+  .setting-row p { font-size: 14px; color: #a9a9b5; line-height: 1.4; }
+  .toggle { flex: 0 0 64px; width: 64px; height: 38px; border-radius: 999px; border: 1px solid #3a3a45; background: #2a2a33; color: #a9a9b5; font-size: 13px; font-weight: 900; }
+  .toggle.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; border-color: #8b5cf6; }
+  /* Seletor compacto de velocidade (3.3): so a atual, toque abre */
+  .speed-picker { position: relative; margin-top: 10px; }
+  .speed-current {
+    padding: 12px 18px; border-radius: 999px; font-size: 16px; font-weight: 800;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff;
+    border: 1px solid #8b5cf6;
+  }
+  .speed-options {
+    display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 40;
+    min-width: 190px; padding: 6px; border-radius: 16px;
+    background: #1c122e; border: 1px solid #8b5cf6;
+    box-shadow: 0 10px 30px rgba(0,0,0,.55);
+  }
+  .speed-options.open { display: block; }
+  .speed-options button {
+    display: block; width: 100%; text-align: left; padding: 12px 14px;
+    border-radius: 999px; font-size: 16px; font-weight: 800; margin: 2px 0;
+    background: #17171e; color: #cfcfd8; border: 1px solid #3a3a45;
+  }
+  .speed-options button.on {
+    background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff;
+    border-color: #8b5cf6;
+  }
+
+  /* Puxar para atualizar (3.0) */
+  #ptr {
+    position: fixed; top: 58px; left: 0; right: 0; z-index: 25;
+    display: flex; justify-content: center; pointer-events: none;
+    transform: translateY(-72px); opacity: 0;
+  }
+  #ptr .ptr-pill {
+    display: flex; align-items: center; gap: 9px;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff;
+    font-size: 15px; font-weight: 800; padding: 11px 18px; border-radius: 999px;
+    box-shadow: 0 6px 22px rgba(139,92,246,.55);
+  }
+  #ptr-icon { display: inline-block; font-size: 19px; line-height: 1; transition: transform .18s; }
+  #ptr.ready #ptr-icon { transform: rotate(180deg); }
+  #ptr.refreshing #ptr-icon { animation: ptr-spin .7s linear infinite; }
+  @keyframes ptr-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  #toast {
+    position: fixed; left: 50%; bottom: 98px; z-index: 70; pointer-events: none;
+    transform: translate(-50%, 16px); opacity: 0; transition: opacity .25s, transform .25s;
+    background: #241243; color: #fff; border: 1px solid #8b5cf6;
+    font-size: 15px; font-weight: 700; padding: 12px 18px; border-radius: 999px;
+    box-shadow: 0 8px 26px rgba(0,0,0,.55); max-width: calc(100vw - 32px); text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== Versao WEB (computador + celular) ===== */
+  #player-wrap { display:none; position:fixed; inset:0; z-index:80; background:rgba(5,2,12,.97); overflow-y:auto; }
+  #player-wrap.open { display:block; }
+  .player-inner { max-width:1100px; margin:0 auto; padding:14px 16px 40px; }
+  .player-head { display:flex; align-items:center; gap:12px; padding:6px 0 12px; }
+  .player-head .ptitle { flex:1; font-size:19px; font-weight:800; color:#fff; line-height:1.3; }
+  .player-close { flex:0 0 46px; width:46px; height:46px; border-radius:50%; border:1px solid #8b5cf6; background:#1c122e; color:#fff; font-size:22px; }
+  .player-frame { position:relative; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; }
+  .player-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  #skip-intro-btn { display:none; position:absolute; right:14px; bottom:52px; z-index:5;
+    background:rgba(10,4,24,.88); color:#fff; border:1.5px solid #a78bfa; border-radius:8px;
+    font-size:16px; font-weight:900; letter-spacing:.5px; padding:12px 18px; }
+  #skip-intro-btn.show { display:block; }
+  #marathon-card { display:none; position:absolute; inset:0; z-index:6; background:rgba(5,2,12,.88);
+    flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:20px; }
+  #marathon-card.show { display:flex; }
+  #marathon-card h3 { color:#fff; font-size:24px; }
+  #marathon-card p { color:#cfcfd8; font-size:16px; }
+  .player-actions { margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+  .player-meta { margin-top:16px; }
+  .player-meta .pseries { color:#a78bfa; font-weight:800; font-size:16px; }
+  .player-meta h2 { color:#fff; font-size:26px; line-height:1.3; margin:4px 0 8px; }
+  .player-meta p { color:#cfcfd8; font-size:16px; line-height:1.55; }
+  .stars { display:flex; gap:6px; margin-top:8px; }
+  .stars button { background:none; border:none; font-size:36px; color:#5b4a7a; line-height:1; padding:2px; }
+  .stars button.on { color:#d946ef; }
+  .footer-note { text-align:center; color:#8f8fa3; font-size:14px; padding:26px 16px 10px; line-height:1.6; }
+  .footer-note a { color:#c4b5fd; font-weight:700; }
+  @media (min-width: 900px) {
+    body { padding-top:126px; padding-bottom:30px; }
+    .topbar { height:68px; padding:0 32px; }
+    .topbar img.logo { width:46px; height:46px; }
+    .topbar .brand { font-size:26px; flex:0 0 auto; margin-right:26px; }
+    .topbar .icon-btn { margin-left:auto; }
+    nav.bottom { top:68px; bottom:auto; border-top:none; border-bottom:1px solid #2e2145;
+      justify-content:center; padding-bottom:0; }
+    nav.bottom a { flex:0 0 auto; font-size:16px; padding:15px 26px; }
+    nav.bottom a .ico { display:inline; font-size:17px; margin-right:8px; }
+    section.view { max-width:1440px; margin:0 auto; }
+    .hero { aspect-ratio:auto; height:min(58vh,560px); }
+    .hero .content { padding:32px 48px 52px; max-width:760px; }
+    .hero h1 { font-size:42px; }
+    .hero p { font-size:18px; }
+    .hero .bars { left:48px; right:auto; width:340px; bottom:20px; }
+    h2.section-title { font-size:26px; margin:34px 48px 14px; }
+    h3.group-title { margin:18px 48px 4px; }
+    .pad { padding:16px 48px; }
+    .row { padding:2px 48px 18px; gap:18px; scrollbar-width:thin; }
+    .row::-webkit-scrollbar { display:block; height:8px; }
+    .row::-webkit-scrollbar-thumb { background:#3b2a5e; border-radius:4px; }
+    .vcard { flex-basis:330px; max-width:330px; }
+    .vcard.wide { flex-basis:430px; max-width:430px; }
+    .poster-card { flex-basis:215px; max-width:215px; }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:22px 18px; padding:4px 48px 20px; }
+    .card { margin:0 48px 16px; }
+    .menu-item { margin:0 48px 10px; width:calc(100% - 96px); }
+    .search-box { padding:24px 48px 8px; }
+    .chips { padding:8px 48px 14px; }
+    .ep-row { padding:14px 48px; }
+    .ep-row .thumb { flex-basis:240px; max-width:240px; }
+    .series-hero { aspect-ratio:auto; height:min(52vh,480px); }
+    .profile { padding:28px 48px 6px; }
+    .downloads-summary { margin:4px 48px 14px; }
+    #sheet { left:50%; right:auto; width:min(560px,100vw); transform:translateX(-50%); }
+    .vcard:hover .thumb, .poster-card:hover .poster, .ep-row:hover { outline:2px solid #8b5cf6; outline-offset:-2px; }
+    .vcard, .poster-card, .ep-row { cursor:pointer; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img class="logo" src="logo.png" alt="Logo da Miraium">
+  <div class="brand">MIRA<span>IUM</span></div>
+  <button class="icon-btn" aria-label="Buscar" onclick="location.hash='explorar'">⌕</button>
+</div>
+
+<!-- INÍCIO -->
+<section class="view" id="view-inicio">
+  <div class="hero" id="hero"></div>
+
+  <div id="row-continuar-wrap" style="display:none">
+    <h2 class="section-title">Continue Assistindo</h2>
+    <div class="row" id="row-continuar"></div>
+  </div>
+
+  <div id="lancamentos-wrap" style="display:none">
+    <h2 class="section-title">Novos Lançamentos</h2>
+    <div class="row" id="lancamentos"></div>
+  </div>
+
+  <h2 class="section-title">🧭 Por onde começar</h2>
+  <div class="card" id="guia-comecar"></div>
+
+  <h2 class="section-title">Comece sua missão</h2>
+  <div class="row" id="row-series"></div>
+
+  <h2 class="section-title">Maratone a temporada</h2>
+  <div class="row" id="row-naruto"></div>
+
+  <h2 class="section-title">Protocolo Obsidiana</h2>
+  <div class="row" id="row-obsidiana"></div>
+
+  <div class="pad" style="padding-top:2px">
+    <button class="btn block roxo" onclick="location.hash='explorar'">▦ Explorar tudo — séries e episódios</button>
+  </div>
+
+  <div id="row-novidades-wrap" style="display:none">
+    <h2 class="section-title">Novidades do canal</h2>
+    <div class="row" id="row-novidades"></div>
+  </div>
+
+  <div class="card">
+    <h3>📱 Miraium no celular</h3>
+    <p>Tem também o app Android da Miraium, com download offline, avisos de episódio novo e tela cheia. No computador, é só assistir por aqui mesmo.</p>
+    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">Baixar o app Android</a>
+  </div>
+  <p class="footer-note">Miraium na web — assista no computador ou no celular.<br>
+  Siga <a href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">@Miraium.oficial no YouTube</a> para não perder episódio novo.</p>
+</section>
+
+<!-- EXPLORAR -->
+<section class="view" id="view-explorar">
+  <div class="search-box">
+    <input id="search-input" type="search" placeholder="Buscar série ou episódio…" autocomplete="off">
+  </div>
+  <div class="chips" id="filter-chips">
+    <button class="chip on" data-filter="todas">Todas</button>
+    <button class="chip" data-filter="naruto">Naruto Volta ao Passado</button>
+    <button class="chip" data-filter="obsidiana">Protocolo Obsidiana</button>
+  </div>
+  <div id="explorar-content"></div>
+</section>
+
+<!-- PÁGINA DA SÉRIE -->
+<section class="view" id="view-serie">
+  <div id="serie-detail"></div>
+</section>
+
+<!-- MINHA LISTA -->
+<section class="view" id="view-lista">
+  <h2 class="section-title">Minha Lista</h2>
+  <div id="lista-content"></div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="view" id="view-downloads">
+  <h2 class="section-title">Downloads</h2>
+  <div id="downloads-content"></div>
+</section>
+
+<!-- CONTA -->
+<section class="view" id="view-conta">
+  <div class="profile">
+    <img src="logo.png" alt="Logo da Miraium">
+    <div>
+      <h2>Miraium</h2>
+      <p>Miraium na web — sem precisar de login</p>
+    </div>
+  </div>
+
+  <div id="conta-perfil"></div>
+  <div id="conta-config"></div>
+
+  <h2 class="section-title">Minha área</h2>
+  <button class="menu-item" onclick="location.hash='lista'">
+    <span class="ico">🔖</span><span class="grow">Minha Lista<small>Séries que você guardou</small></span><span>›</span>
+  </button>
+  <button class="menu-item" onclick="location.hash='downloads'">
+    <span class="ico">⬇</span><span class="grow">Downloads<small>Baixar os MP4 dos episódios</small></span><span>›</span>
+  </button>
+  <a class="menu-item" href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">
+    <span class="ico">🔔</span><span class="grow">Episódio novo<small>Inscreva-se no canal do YouTube e ative o sininho por lá</small></span><span>›</span>
+  </a>
+
+  <h2 class="section-title">Redes oficiais</h2>
+  <div class="pad" style="padding-top:0">
+    <p class="text">Siga a Miraium para não perder nenhum episódio, meme ou curiosidade.</p>
+    <a class="btn block youtube" href="https://www.youtube.com/@Miraium.oficial">YouTube<small>@Miraium.oficial — episódios completos</small></a>
+    <a class="btn block instagram" href="https://www.instagram.com/miraium.oficial/">Instagram<small>@miraium.oficial — vídeos curtos, memes e curiosidades</small></a>
+    <a class="btn block tiktok" href="https://www.tiktok.com/@.miraium">TikTok<small>@.miraium — episódios em vídeo curto</small></a>
+    <a class="btn block facebook" href="https://www.facebook.com/profile.php?id=333370324773644">Facebook<small>Página Miraium — episódios e postagens diárias</small></a>
+  </div>
+  <div class="card">
+    <h3>Kwai</h3>
+    <p>A Miraium também está no Kwai. Procure por “Miraium” dentro do app do Kwai para acompanhar por lá.</p>
+  </div>
+
+  <h2 class="section-title">Sobre</h2>
+  <div class="pad" style="padding-top:0">
+    <p class="text">A Miraium é um canal de anime feito por fã, com episódios curtos, memes e curiosidades todos os dias.</p>
+    <p class="text">Aqui você acompanha <strong>Naruto Volta ao Passado</strong>, série de fã sem fins lucrativos, e o <strong>Protocolo Obsidiana</strong>, anime original da Miraium.</p>
+    <p class="text">Os episódios tocam aqui pelo player oficial do YouTube. Seu progresso, Minha Lista, avaliações e medalhas ficam salvos neste navegador, sem conta e sem login.</p>
+  </div>
+  <div class="card">
+    <h3>Versão web</h3>
+    <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
+    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
+  </div>
+</section>
+
+<div id="ptr" aria-hidden="true">
+  <div class="ptr-pill"><span id="ptr-icon">↓</span><span id="ptr-text">Puxe para atualizar</span></div>
+</div>
+<div id="toast" role="status"></div>
+
+<div id="sheet-wrap">
+  <div id="sheet-bg" onclick="closeSheet()"></div>
+  <div id="sheet"></div>
+</div>
+
+<div id="player-wrap" role="dialog" aria-label="Player de vídeo">
+  <div class="player-inner">
+    <div class="player-head">
+      <div class="ptitle" id="player-title">Episódio</div>
+      <button class="player-close" id="player-close" aria-label="Fechar player">✕</button>
+    </div>
+    <div class="player-frame">
+      <div id="yt-player"></div>
+      <button id="skip-intro-btn">⏭ PULAR ABERTURA</button>
+      <div id="marathon-card">
+        <h3 id="marathon-title">Próximo episódio em 5s</h3>
+        <p id="marathon-next"></p>
+        <div class="btn-row">
+          <button class="btn" id="marathon-now">▶ Assistir agora</button>
+          <button class="btn ghost" id="marathon-cancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+    <div class="player-actions">
+      <a class="btn block" id="player-like" href="#" target="_blank" rel="noopener">👍 Gostei no YouTube — toque para curtir lá</a>
+      <a class="btn block ghost" id="player-comments" href="#" target="_blank" rel="noopener">💬 Comentários no YouTube — toque para comentar lá</a>
+    </div>
+    <div id="player-speed"></div>
+    <div class="player-meta">
+      <div class="pseries" id="player-series"></div>
+      <h2 id="player-ep-title"></h2>
+      <p id="player-synopsis"></p>
+      <h3 style="color:#c4b5fd;margin-top:18px">Avalie este episódio</h3>
+      <div class="stars" id="player-stars"></div>
+      <div class="btn-row" style="margin-top:18px;flex-wrap:wrap">
+        <button class="btn" id="player-next">▶ Próximo episódio</button>
+        <a class="btn ghost" id="player-download" href="#" target="_blank" rel="noopener">⬇ Baixar MP4</a>
+        <button class="btn ghost" id="player-share">↗ Compartilhar</button>
+        <button class="btn ghost" id="player-all">Todos os episódios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom">
+  <a href="#inicio" data-nav="inicio"><span class="ico">⌂</span>Início</a>
+  <a href="#lista" data-nav="lista"><span class="ico">🔖</span>Minha Lista</a>
+  <a href="#downloads" data-nav="downloads"><span class="ico">⬇</span>Downloads</a>
+  <a href="#explorar" data-nav="explorar"><span class="ico">▦</span>Explorar</a>
+  <a href="#conta" data-nav="conta"><span class="ico">◎</span>Conta</a>
+</nav>
+
+<script>
+  // ---------- Versao WEB da Miraium (computador + celular) ----------
+  // Sem aviso de atualizacao de APK e sem notificacao em segundo
+  // plano: isso e do app Android. Aqui tudo roda no navegador.
+
+  // ---------- Download dos MP4 (link direto) ----------
+  // Os arquivos ep*.mp4 ficam na release episodios-v1 do GitHub;
+  // na web o botao baixa o arquivo direto para o computador/celular.
+  var DOWNLOAD_ATIVO = true;
+  var DOWNLOAD_BASE_URL =
+    'https://github.com/miraiumoficial/miraium-app/releases/download/episodios-v1/';
+  // Episodios com arquivo preparado para download (tamanho otimizado).
+  // Todos os 9 episodios publicados na release episodios-v1 do GitHub.
+  var DOWNLOADS = {
+    1: { file: 'ep01.mp4', sizeMB: '11,8' },
+    2: { file: 'ep02.mp4', sizeMB: '10,5' },
+    3: { file: 'ep03.mp4', sizeMB: '14,2' },
+    4: { file: 'ep04.mp4', sizeMB: '14,3' },
+    5: { file: 'ep05.mp4', sizeMB: '13,7' },
+    6: { file: 'ep06.mp4', sizeMB: '13,2' },
+    7: { file: 'ep07.mp4', sizeMB: '17,8' },
+    8: { file: 'ep08.mp4', sizeMB: '14,0' },
+    9: { file: 'ep09.mp4', sizeMB: '14,8' }
+  };
+
+  // ---------- Preferencias locais (2.6) ----------
+  // Tudo salvo no aparelho (localStorage), sem servidor/conta.
+  var SPEED_OPTIONS = [0.75, 1, 1.25, 1.5, 2];
+  function getPrefs() {
+    var p = storeGet('miraium_prefs', {});
+    if (!p || typeof p !== 'object') p = {};
+    if (SPEED_OPTIONS.indexOf(p.speed) === -1) p.speed = 1;
+    p.skipIntroAuto = !!p.skipIntroAuto;
+    p.marathon = !!p.marathon;
+    return p;
+  }
+  function setPref(key, value) {
+    var p = getPrefs();
+    p[key] = value;
+    storeSet('miraium_prefs', p);
+    renderConta();
+  }
+  // Chamado pelo player nativo quando a pessoa muda a velocidade
+  // na tela do episodio: a preferencia vale para os proximos.
+  window.onPrefChange = function (key, value) { setPref(key, value); };
+  function speedLabel(rate) {
+    return String(rate).replace('.', ',') + 'x';
+  }
+  // Fecha o menu de velocidade ao tocar fora dele ou rolar a pagina.
+  document.addEventListener('click', function (ev) {
+    document.querySelectorAll('.speed-options.open').forEach(function (menu) {
+      if (!menu.parentNode.contains(ev.target)) menu.classList.remove('open');
+    });
+  });
+  window.addEventListener('scroll', function () {
+    document.querySelectorAll('.speed-options.open').forEach(function (menu) {
+      menu.classList.remove('open');
+    });
+  }, true);
+  // Fim da abertura por episodio (segundos). Abertura do Goku fica
+  // em torno de 8s nos episodios atuais; ajuste por numero se mudar.
+  var INTRO_END_DEFAULT = 8;
+  var INTRO_END = { 1: 8, 2: 8, 3: 8, 4: 8, 5: 8, 6: 8, 7: 8, 8: 8, 9: 8 };
+  function introEndFor(seriesId, ep) {
+    if (seriesId !== 'naruto' || !ep || !ep.num) return 0;
+    return INTRO_END[ep.num] || INTRO_END_DEFAULT;
+  }
+  // Selos de arco (etapa da historia) por episodio.
+  function arcFor(seriesId, ep) {
+    if (seriesId === 'obsidiana') return 'Anime original';
+    if (!ep || !ep.num) return 'História principal';
+    if (ep.num <= 2) return 'O retorno';
+    if (ep.num <= 5) return 'A ponte e o Sábio';
+    if (ep.num <= 7) return 'O acordo';
+    return 'Exame Chunin';
+  }
+  // Avaliacao com estrelas (so a sua, salva no aparelho).
+  function getRatings() {
+    var r = storeGet('miraium_ratings', {});
+    return (r && typeof r === 'object') ? r : {};
+  }
+  function ratingFor(id) {
+    var v = getRatings()[id];
+    return (typeof v === 'number' && v >= 1 && v <= 5) ? v : 0;
+  }
+  window.onRatingChange = function (id, stars) {
+    if (!id) return;
+    var r = getRatings();
+    if (stars >= 1 && stars <= 5) r[id] = stars; else delete r[id];
+    storeSet('miraium_ratings', r);
+  };
+
+  // ---------- Dados ----------
+  var SERIES = [
+    {
+      id: 'naruto',
+      title: 'Naruto Volta ao Passado',
+      meta: 'Série • Ação • Aventura',
+      genres: 'Ação • Aventura • 9 episódios',
+      poster: 'NGZPkYiIUJY',
+      synopsis: 'Naruto volta ao passado com as memórias do futuro e tenta mudar o destino de quem ele ama.',
+      synopsisLong: 'Naruto volta ao passado com as memórias do futuro e tenta mudar o destino de quem ele ama. Com o poder do Modo Sábio, o Sharingan e tudo o que viveu, ele enfrenta o Exame Chunin sabendo cada armadilha — mas alguém distorceu a linha do tempo, e nem tudo acontece como ele lembra. Série de fã com episódios curtos, sem fins lucrativos.'
+    },
+    {
+      id: 'obsidiana',
+      title: 'Protocolo Obsidiana',
+      meta: 'Série • Fantasia sombria • Steampunk',
+      genres: 'Fantasia sombria • Steampunk • Em breve',
+      poster: 'ecPNY75sWfg',
+      synopsis: 'Anime original da Miraium: fantasia sombria steampunk em um mundo onde as leis estão prestes a quebrar.',
+      synopsisLong: 'Anime original da Miraium: fantasia sombria steampunk em um mundo onde as leis estão prestes a quebrar. Kaelen Vance, estrategista de olhos vermelhos que esconde a força real do seu poder de manipular vetores e densidade, lidera sua célula ao lado de Seraphina, Nyxia e Valeria contra os cartéis que dominam a cidade. Em breve, exclusivo na Miraium.'
+    }
+  ];
+
+  var EPISODES = {
+    naruto: [
+      { num: 1, id: '7rkmwVpvqts', title: 'O Dia em Que Tudo Mudou' },
+      { num: 2, id: '5VxmJsCsSHE', title: 'A Nova Geração Surpreende' },
+      { num: 3, id: '2vnzp48STyY', title: 'Episódio 3' },
+      { num: 4, id: 'ZPKXA4qT7GM', title: 'A Emboscada Fatal' },
+      { num: 5, id: 'u69bcxmZf1M', title: 'O Dia em Que Naruto Mudou Tudo' },
+      { num: 6, id: '1p02XfMLLkc', title: 'O Poder Oculto', synopsis: 'De volta à Vila da Folha antes do Exame Chunin, Naruto usa seus novos sentidos para localizar Orochimaru escondido nas sombras — e o Sannin começa a desvendar a verdade sobre a viagem no tempo.' },
+      { num: 7, id: '7tbM-56fLKI', title: 'O Acordo Proibido', synopsis: 'Orochimaru descobriu que Naruto veio do futuro. Em vez de lutar até a morte na Floresta da Morte, Naruto faz uma proposta que muda toda a história de Konoha.' },
+      { num: 8, id: 'yybGfr1PIVU', title: 'A Traição Mais Cruel', synopsis: 'O Exame Chunin começou e a primeira prova foi feita para eliminar quase todos os ninjas. Mas Naruto já sabe o verdadeiro segredo desse teste — e vai chocar até o examinador.' },
+      { num: 9, id: 'NGZPkYiIUJY', title: 'Naruto Mostra Seu Novo Poder Para Os Sannin', synopsis: 'Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.' }
+    ],
+    obsidiana: [
+      { num: 0, id: 'ecPNY75sWfg', title: 'Trailer oficial', label: 'TRAILER' }
+    ]
+  };
+
+  var knownIds = ['7rkmwVpvqts','5VxmJsCsSHE','2vnzp48STyY','ZPKXA4qT7GM',
+    'u69bcxmZf1M','1p02XfMLLkc','7tbM-56fLKI','yybGfr1PIVU','NGZPkYiIUJY','ecPNY75sWfg'];
+  var dynamicVideos = [];     // sempre vazio na web (sem feed automatico)
+  var channelVideos = [];     // sempre vazio na web (sem feed automatico)
+  var heroVideo = { id: 'NGZPkYiIUJY', title: 'Naruto Volta ao Passado — Episódio 9: Naruto Mostra Seu Novo Poder Para Os Sannin' };
+  var exploreFilter = 'todas';
+
+  function thumbUrl(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+  function seriesById(id) {
+    for (var i = 0; i < SERIES.length; i++) if (SERIES[i].id === id) return SERIES[i];
+    return null;
+  }
+  function epFullTitle(seriesId, ep) {
+    if (ep.label === 'NOVO') return ep.title;
+    if (seriesId === 'naruto') return 'Episódio ' + ep.num + ' — ' + ep.title;
+    return ep.title;
+  }
+  function dynamicFor(seriesId) {
+    return dynamicVideos.filter(function (v) { return v.seriesId === seriesId; })
+      .map(function (v) {
+        return { num: v.num || 0, id: v.id, title: v.title, label: 'NOVO', date: v.date };
+      });
+  }
+  function allEpisodes(seriesId) {
+    return dynamicFor(seriesId).concat(EPISODES[seriesId]);
+  }
+  function findEpisode(videoId) {
+    var found = null;
+    ['naruto', 'obsidiana'].forEach(function (seriesId) {
+      allEpisodes(seriesId).forEach(function (ep) {
+        if (ep.id === videoId) found = { seriesId: seriesId, ep: ep };
+      });
+    });
+    return found;
+  }
+  function seriesIdForVideo(id, title) {
+    var found = findEpisode(id);
+    if (found) return found.seriesId;
+    if (title && /obsidiana/i.test(title)) return 'obsidiana';
+    if (title && /naruto/i.test(title)) return 'naruto';
+    return null;
+  }
+
+  // ---------- Armazenamento local ----------
+  var memoryStore = {};
+  function storeGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return memoryStore.hasOwnProperty(key) ? memoryStore[key] : fallback;
+    }
+  }
+  function storeSet(key, value) {
+    memoryStore[key] = value;
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function getFavs() {
+    var raw = storeGet('miraium_favs', []);
+    var favs = (Array.isArray(raw) ? raw : []).filter(function (f) {
+      return f && f.kind === 'serie' && seriesById(f.id);
+    });
+    if (favs.length !== raw.length) storeSet('miraium_favs', favs);
+    return favs;
+  }
+  function seriesFavItem(seriesId) {
+    var s = seriesById(seriesId);
+    return s ? { key: 'serie:' + s.id, id: s.id, title: s.title, kind: 'serie' } : null;
+  }
+  function isFav(key) {
+    return getFavs().some(function (f) { return f.key === key; });
+  }
+  function toggleFav(item) {
+    if (!item || item.kind !== 'serie') return;
+    var favs = getFavs();
+    if (isFav(item.key)) {
+      favs = favs.filter(function (f) { return f.key !== item.key; });
+    } else {
+      favs.unshift(item);
+    }
+    storeSet('miraium_favs', favs);
+    renderAll();
+  }
+  // Continue Assistindo com progresso REAL: cada item guarda
+  // {id, title, ts, position, duration, finished} (segundos).
+  // position/duration vem dos players (YouTube via postMessage e
+  // player local offline) pela ponte window.onPlaybackProgress.
+  function continueList() {
+    var list = storeGet('miraium_continue', []);
+    return Array.isArray(list) ? list : [];
+  }
+  function progressFraction(v) {
+    if (!v || !v.duration || v.duration <= 0 ||
+        typeof v.position !== 'number') return null;
+    return Math.max(0, Math.min(1, v.position / v.duration));
+  }
+  function resumeStartFor(id) {
+    var found = null;
+    continueList().forEach(function (v) { if (v.id === id) found = v; });
+    var frac = progressFraction(found);
+    if (frac === null || frac < 0.05 || frac >= 0.95) return 0;
+    return Math.floor(found.position);
+  }
+  function recordContinue(id, title) {
+    var old = null;
+    var list = continueList().filter(function (v) {
+      if (v.id === id) { old = v; return false; }
+      return true;
+    });
+    var item = { id: id, title: title, ts: Date.now() };
+    if (old) {
+      // Reabrir nao apaga o progresso ja assistido.
+      if (typeof old.position === 'number') item.position = old.position;
+      if (old.duration) item.duration = old.duration;
+      if (old.finished) item.finished = true;
+    }
+    list.unshift(item);
+    storeSet('miraium_continue', list.slice(0, 10));
+    renderContinue();
+  }
+  window.recordContinue = recordContinue;
+  // Chamado pelo Android durante a reproducao (periodico) e ao
+  // fechar/pausar/terminar (final=true). position/duration em segundos.
+  window.onPlaybackProgress = function (id, title, position, duration, final) {
+    if (!id || typeof position !== 'number' || typeof duration !== 'number') return;
+    if (duration <= 0 || position < 0) return;
+    position = Math.min(position, duration);
+    var list = continueList();
+    var item = null;
+    list.forEach(function (v) { if (v.id === id) item = v; });
+    if (!item) {
+      item = { id: id, title: title || 'Episódio', ts: Date.now() };
+      list.unshift(item);
+    }
+    if (title) item.title = title;
+    item.position = position;
+    item.duration = duration;
+    item.ts = Date.now();
+    // >= 95% = concluido: sai da fileira. Assistir de novo e passar
+    // de 5% (sem chegar a 95%) traz o episodio de volta.
+    item.finished = (position / duration) >= 0.95;
+    if (final) {
+      list = list.filter(function (v) { return v.id !== id; });
+      list.unshift(item);
+    }
+    storeSet('miraium_continue', list.slice(0, 10));
+    if (final) renderContinue();
+  };
+
+  // ---------- Web: sem pontes nativas do Android ----------
+  function shareVideo(title, videoId) {
+    var text = title + ' — assista na Miraium: https://youtu.be/' + videoId;
+    if (navigator.share) {
+      navigator.share({ title: title, text: text });
+    } else {
+      window.open('https://youtu.be/' + videoId, '_blank');
+    }
+  }
+  function downloadInfoFor(seriesId, ep) {
+    if (seriesId !== 'naruto' || !ep.num || !DOWNLOADS[ep.num]) return null;
+    var d = DOWNLOADS[ep.num];
+    return {
+      key: 'ep' + ep.num, num: ep.num, file: d.file,
+      sizeLabel: d.sizeMB + ' MB', active: DOWNLOAD_ATIVO
+    };
+  }
+  // Na web, "baixado" = MP4 que a pessoa ja baixou por aqui
+  // (registro local, so para a medalha Offline e o selo).
+  function webDownloadedNums() {
+    var v = storeGet('miraium_web_downloads', []);
+    return Array.isArray(v) ? v : [];
+  }
+  function isDownloaded(file) {
+    var num = parseInt(String(file).replace(/\D/g, ''), 10);
+    return webDownloadedNums().indexOf(num) !== -1;
+  }
+  function listDownloaded() {
+    return webDownloadedNums().map(function (num) {
+      var d = DOWNLOADS[num];
+      return d ? { file: d.file, size: Math.round(parseFloat(d.sizeMB.replace(',', '.')) * 1048576) } : null;
+    }).filter(Boolean);
+  }
+  function startEpisodeDownload(key) {
+    var num = parseInt(String(key).replace('ep', ''), 10);
+    var d = DOWNLOADS[num];
+    if (!d) return;
+    var nums = webDownloadedNums();
+    if (nums.indexOf(num) === -1) {
+      nums.push(num);
+      storeSet('miraium_web_downloads', nums);
+    }
+    // Link direto do MP4 na release episodios-v1 do GitHub.
+    window.open(DOWNLOAD_BASE_URL + d.file, '_blank');
+    renderAll();
+  }
+  window.startEpisodeDownload = startEpisodeDownload;
+  window.playDownloaded = playDownloaded;
+  function playDownloaded(num) {
+    var ep = null;
+    EPISODES.naruto.forEach(function (e) { if (e.num === num) ep = e; });
+    if (ep) openEpisode('naruto', ep);
+  }
+  function deleteDownloaded(num) {
+    storeSet('miraium_web_downloads',
+      webDownloadedNums().filter(function (n) { return n !== num; }));
+    renderAll();
+  }
+
+  function buildMeta(seriesId, ep) {
+    var s = seriesId ? seriesById(seriesId) : null;
+    var meta = {
+      id: ep.id,
+      title: s ? epFullTitle(seriesId, ep) : ep.title,
+      seriesId: seriesId || '',
+      seriesTitle: s ? s.title : 'Miraium',
+      synopsis: ep.synopsis || (s ? s.synopsisLong : ''),
+      startAt: resumeStartFor(ep.id),
+      isLatest: false,
+      next: null,
+      download: downloadInfoFor(seriesId, ep),
+      speed: getPrefs().speed,
+      skipIntroAuto: getPrefs().skipIntroAuto,
+      marathon: getPrefs().marathon,
+      introEnd: introEndFor(seriesId, ep),
+      rating: ratingFor(ep.id)
+    };
+    if (s && ep.num) {
+      var all = allEpisodes(seriesId)
+        .filter(function (e) { return e.num; })
+        .sort(function (a, b) { return a.num - b.num; });
+      var nextEp = null;
+      all.forEach(function (e) {
+        if (e.num > ep.num && (!nextEp || e.num < nextEp.num)) nextEp = e;
+      });
+      if (nextEp) meta.next = buildMeta(seriesId, nextEp);
+      else meta.isLatest = true;
+    }
+    return meta;
+  }
+  function openMeta(meta) { openWebPlayer(meta); }
+  function openEpisode(seriesId, ep) { openMeta(buildMeta(seriesId, ep)); }
+  function openPlayer(videoId, title) {
+    var found = findEpisode(videoId);
+    if (found) { openEpisode(found.seriesId, found.ep); return; }
+    var seriesId = seriesIdForVideo(videoId, title);
+    openMeta({ id: videoId, title: title, seriesId: seriesId || '',
+      seriesTitle: seriesId ? seriesById(seriesId).title : 'Miraium',
+      synopsis: seriesId ? seriesById(seriesId).synopsisLong : '',
+      startAt: resumeStartFor(videoId),
+      isLatest: false, next: null, download: null,
+      speed: getPrefs().speed, skipIntroAuto: getPrefs().skipIntroAuto,
+      marathon: getPrefs().marathon, introEnd: 0,
+      rating: ratingFor(videoId) });
+  }
+
+
+  // ---------- Player WEB (YouTube oficial embutido) ----------
+  // Usa a IFrame API oficial do YouTube: progresso real, velocidade,
+  // pular abertura e maratona funcionam igual ao app, no navegador.
+  var ytPlayer = null, ytReady = false, ytApiLoading = false;
+  var currentMeta = null, progressTimer = null, marathonTimer = null;
+  var marathonLeft = 0, autoSkipDone = false;
+  function loadYtApi(cb) {
+    if (window.YT && YT.Player) { cb(); return; }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      if (prev) prev();
+      cb();
+    };
+    if (!ytApiLoading) {
+      ytApiLoading = true;
+      var tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+  }
+  function ytCmd(fn) {
+    try { if (ytPlayer && ytReady && ytPlayer[fn]) return ytPlayer[fn].apply(ytPlayer, [].slice.call(arguments, 1)); } catch (e) {}
+    return undefined;
+  }
+  function saveProgress(final) {
+    if (!currentMeta) return;
+    var pos = ytCmd('getCurrentTime');
+    var dur = ytCmd('getDuration');
+    if (typeof pos === 'number' && typeof dur === 'number' && dur > 0) {
+      window.onPlaybackProgress(currentMeta.id, currentMeta.title, pos, dur, !!final);
+    }
+  }
+  function paintStars() {
+    var box = document.getElementById('player-stars');
+    box.innerHTML = '';
+    var mine = currentMeta ? ratingFor(currentMeta.id) : 0;
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = el('button', n <= mine ? 'on' : null, '★');
+        b.setAttribute('aria-label', n + (n === 1 ? ' estrela' : ' estrelas'));
+        b.onclick = function () {
+          window.onRatingChange(currentMeta.id, mine === n ? 0 : n);
+          paintStars();
+          renderRows();
+        };
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function paintPlayerSpeed() {
+    var box = document.getElementById('player-speed');
+    box.innerHTML = '';
+    var picker = el('div', 'speed-picker');
+    var rate = getPrefs().speed;
+    var currentBtn = el('button', 'speed-current',
+      'Velocidade: ' + speedLabel(rate) + '  \u25be');
+    var menu = el('div', 'speed-options');
+    SPEED_OPTIONS.forEach(function (r) {
+      var option = el('button', rate === r ? 'on' : null,
+        speedLabel(r) + (rate === r ? '  \u2713' : ''));
+      option.onclick = function () {
+        menu.classList.remove('open');
+        setPref('speed', r);
+        ytCmd('setPlaybackRate', r);
+        paintPlayerSpeed();
+      };
+      menu.appendChild(option);
+    });
+    currentBtn.onclick = function (ev) {
+      ev.stopPropagation();
+      menu.classList.toggle('open');
+    };
+    picker.appendChild(currentBtn);
+    picker.appendChild(menu);
+    box.appendChild(picker);
+  }
+  function stopMarathon() {
+    if (marathonTimer) { clearInterval(marathonTimer); marathonTimer = null; }
+    document.getElementById('marathon-card').classList.remove('show');
+  }
+  function onVideoEnded() {
+    saveProgress(true);
+    renderContinue();
+    var prefs = getPrefs();
+    if (!currentMeta) return;
+    if (prefs.marathon && currentMeta.next) {
+      marathonLeft = 5;
+      var card = document.getElementById('marathon-card');
+      document.getElementById('marathon-next').textContent =
+        'A seguir: ' + currentMeta.next.title;
+      function paint() {
+        document.getElementById('marathon-title').textContent =
+          '🎬 Próximo episódio em ' + marathonLeft + 's';
+      }
+      paint();
+      card.classList.add('show');
+      marathonTimer = setInterval(function () {
+        marathonLeft--;
+        if (marathonLeft <= 0) {
+          stopMarathon();
+          if (currentMeta && currentMeta.next) openWebPlayer(currentMeta.next);
+        } else paint();
+      }, 1000);
+    } else if (prefs.marathon && currentMeta.isLatest) {
+      showToast('Você chegou ao episódio mais novo 🎬');
+    }
+  }
+  function openWebPlayer(meta) {
+    stopMarathon();
+    currentMeta = meta;
+    autoSkipDone = false;
+    recordContinue(meta.id, meta.title);
+    var wrap = document.getElementById('player-wrap');
+    wrap.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    wrap.scrollTop = 0;
+    document.getElementById('player-title').textContent = meta.title;
+    document.getElementById('player-series').textContent = meta.seriesTitle || 'Miraium';
+    document.getElementById('player-ep-title').textContent = meta.title;
+    document.getElementById('player-synopsis').textContent = meta.synopsis || '';
+    var watchUrl = 'https://www.youtube.com/watch?v=' + meta.id;
+    document.getElementById('player-like').href = watchUrl;
+    document.getElementById('player-comments').href = watchUrl;
+    var dlBtn = document.getElementById('player-download');
+    if (meta.download) {
+      dlBtn.style.display = '';
+      dlBtn.textContent = '⬇ Baixar MP4 (' + meta.download.sizeLabel + ')';
+      dlBtn.href = DOWNLOAD_BASE_URL + meta.download.file;
+      dlBtn.onclick = function () {
+        var nums = webDownloadedNums();
+        if (nums.indexOf(meta.download.num) === -1) {
+          nums.push(meta.download.num);
+          storeSet('miraium_web_downloads', nums);
+        }
+      };
+    } else {
+      dlBtn.style.display = 'none';
+    }
+    var nextBtn = document.getElementById('player-next');
+    if (meta.next) {
+      nextBtn.style.display = '';
+      nextBtn.textContent = '▶ Próximo episódio';
+      nextBtn.onclick = function () { openWebPlayer(meta.next); };
+    } else {
+      nextBtn.style.display = 'none';
+    }
+    document.getElementById('player-share').onclick = function () {
+      shareVideo(meta.title, meta.id);
+    };
+    document.getElementById('player-all').onclick = function () {
+      closeWebPlayer();
+      location.hash = meta.seriesId ? 'serie-' + meta.seriesId : 'explorar';
+    };
+    paintStars();
+    paintPlayerSpeed();
+    document.getElementById('skip-intro-btn').classList.remove('show');
+    loadYtApi(function () {
+      if (!currentMeta || currentMeta.id !== meta.id) return;
+      if (ytPlayer && ytPlayer.loadVideoById) {
+        ytCmd('loadVideoById', { videoId: meta.id, startSeconds: meta.startAt || 0 });
+        applyPlayerPrefs(meta);
+      } else {
+        ytPlayer = new YT.Player('yt-player', {
+          videoId: meta.id,
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1,
+            start: meta.startAt || 0, origin: location.origin },
+          events: {
+            onReady: function () {
+              ytReady = true;
+              applyPlayerPrefs(meta);
+            },
+            onStateChange: function (ev) {
+              if (ev.data === YT.PlayerState.ENDED) onVideoEnded();
+              if (ev.data === YT.PlayerState.PAUSED) saveProgress(false);
+            }
+          }
+        });
+      }
+    });
+    if (progressTimer) clearInterval(progressTimer);
+    progressTimer = setInterval(function () {
+      saveProgress(false);
+      updateSkipButton();
+    }, 1000);
+  }
+  function applyPlayerPrefs(meta) {
+    var prefs = getPrefs();
+    ytCmd('setPlaybackRate', prefs.speed);
+    // Pular abertura automaticamente so comecando do inicio.
+    if (prefs.skipIntroAuto && meta.introEnd > 0 && !meta.startAt && !autoSkipDone) {
+      autoSkipDone = true;
+      setTimeout(function () { ytCmd('seekTo', meta.introEnd, true); }, 600);
+    }
+  }
+  function updateSkipButton() {
+    var btn = document.getElementById('skip-intro-btn');
+    if (!currentMeta || !currentMeta.introEnd) {
+      btn.classList.remove('show');
+      return;
+    }
+    var pos = ytCmd('getCurrentTime');
+    var show = typeof pos === 'number' && pos < currentMeta.introEnd &&
+      !(getPrefs().skipIntroAuto && !currentMeta.startAt);
+    btn.classList.toggle('show', !!show);
+  }
+  function closeWebPlayer() {
+    stopMarathon();
+    saveProgress(true);
+    if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
+    ytCmd('stopVideo');
+    document.getElementById('player-wrap').classList.remove('open');
+    document.body.style.overflow = '';
+    currentMeta = null;
+    renderAll();
+  }
+  document.getElementById('player-close').onclick = closeWebPlayer;
+  document.getElementById('skip-intro-btn').onclick = function () {
+    if (currentMeta && currentMeta.introEnd) {
+      ytCmd('seekTo', currentMeta.introEnd, true);
+      this.classList.remove('show');
+    }
+  };
+  document.getElementById('marathon-cancel').onclick = stopMarathon;
+  document.getElementById('marathon-now').onclick = function () {
+    stopMarathon();
+    if (currentMeta && currentMeta.next) openWebPlayer(currentMeta.next);
+  };
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' &&
+        document.getElementById('player-wrap').classList.contains('open')) {
+      closeWebPlayer();
+    }
+  });
+  window.addEventListener('beforeunload', function () { saveProgress(true); });
+
+  // ---------- Componentes ----------
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function makeThumb(id, showPlay, overlayTitle) {
+    var t = el('div', 'thumb');
+    var img = el('img');
+    img.src = thumbUrl(id);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = function () { img.style.display = 'none'; };
+    t.appendChild(img);
+    if (showPlay) t.appendChild(el('span', 'play', '▶'));
+    if (overlayTitle) t.appendChild(el('span', 'thumb-title', overlayTitle));
+    return t;
+  }
+  function closeSheet() {
+    document.getElementById('sheet-wrap').classList.remove('open');
+  }
+  function openSheet(title, options) {
+    var sheet = document.getElementById('sheet');
+    sheet.innerHTML = '';
+    sheet.appendChild(el('h3', null, title));
+    options.forEach(function (opt) {
+      var b = el('button', 'opt');
+      b.appendChild(el('span', 'ico', opt.icon));
+      b.appendChild(el('span', null, opt.label));
+      b.onclick = function () { closeSheet(); opt.action(); };
+      sheet.appendChild(b);
+    });
+    document.getElementById('sheet-wrap').classList.add('open');
+  }
+  function episodeMenuOptions(seriesId, ep) {
+    var fullTitle = epFullTitle(seriesId, ep);
+    var options = [];
+    var item = seriesId ? seriesFavItem(seriesId) : null;
+    if (item) {
+      options.push({
+        icon: '🔖',
+        label: isFav(item.key) ? 'Remover série da Minha Lista' : 'Adicionar série à Minha Lista',
+        action: function () { toggleFav(item); }
+      });
+    }
+    var dl = downloadInfoFor(seriesId, ep);
+    if (dl) {
+      options.push({
+        icon: '⬇',
+        label: 'Baixar MP4 do episódio (' + dl.sizeLabel + ')',
+        action: function () { startEpisodeDownload(dl.key); }
+      });
+    }
+    options.push({ icon: '↗', label: 'Compartilhar',
+      action: function () { shareVideo(fullTitle, ep.id); } });
+    options.push({ icon: '▶', label: 'Abrir no YouTube',
+      action: function () { window.location.href = 'https://youtu.be/' + ep.id; } });
+    return options;
+  }
+  function dotsButton(title, optionsFn) {
+    var b = el('button', 'dots-btn', '⋮');
+    b.setAttribute('aria-label', 'Opções');
+    b.onclick = function (ev) { ev.stopPropagation(); openSheet(title, optionsFn()); };
+    return b;
+  }
+  function videoCard(video, subtitle, seriesId, ep, wide) {
+    var card = el('div', 'vcard' + (wide ? ' wide' : ''));
+    var thumb = makeThumb(video.id, true, wide ? video.title : null);
+    if (ep) {
+      thumb.appendChild(dotsButton(video.title, function () {
+        return episodeMenuOptions(seriesId, ep);
+      }));
+    }
+    card.appendChild(thumb);
+    if (!wide) card.appendChild(el('h3', null, video.title));
+    if (subtitle) card.appendChild(el('p', null, subtitle));
+    card.onclick = function () {
+      if (ep) openEpisode(seriesId, ep); else openPlayer(video.id, video.title);
+    };
+    return card;
+  }
+  function downloadButton(seriesId, ep) {
+    var dl = downloadInfoFor(seriesId, ep);
+    if (!dl) return null;
+    var b = el('button', 'row-btn dl',
+      (isDownloaded(dl.file) ? '✓ MP4 ' : '⬇ MP4 ') + dl.sizeLabel);
+    b.setAttribute('aria-label', 'Baixar MP4 do episódio');
+    b.title = 'Baixar o arquivo MP4 deste episódio';
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      startEpisodeDownload(dl.key);
+    };
+    return b;
+  }
+  function episodeRow(seriesId, ep, subtitle) {
+    var fullTitle = epFullTitle(seriesId, ep);
+    var row = el('div', 'ep-row');
+    row.appendChild(makeThumb(ep.id, true));
+    var info = el('div', 'info');
+    info.appendChild(el('div', 'num', ep.label || ('EPISÓDIO ' + ep.num)));
+    info.appendChild(el('h3', null, ep.title));
+    if (seriesId && (ep.num || ep.label === 'TRAILER')) {
+      var seals = el('div');
+      seals.appendChild(el('span', 'arc-badge', arcFor(seriesId, ep)));
+      seals.appendChild(el('span', 'arc-badge main', 'História principal'));
+      var myStars = ratingFor(ep.id);
+      if (myStars) seals.appendChild(el('span', 'arc-badge',
+        '★'.repeat(myStars) + ' sua avaliação'));
+      info.appendChild(seals);
+    }
+    if (subtitle) info.appendChild(el('p', null, subtitle));
+    else if (ep.date) info.appendChild(el('p', null, 'Postado em ' + ep.date));
+    row.appendChild(info);
+    var dlBtn = downloadButton(seriesId, ep);
+    if (dlBtn) row.appendChild(dlBtn);
+    var dots = el('button', 'row-btn', '⋮');
+    dots.setAttribute('aria-label', 'Opções');
+    dots.onclick = function (ev) {
+      ev.stopPropagation();
+      openSheet(fullTitle, episodeMenuOptions(seriesId, ep));
+    };
+    row.appendChild(dots);
+    row.onclick = function () {
+      if (seriesId) openEpisode(seriesId, ep); else openPlayer(ep.id, fullTitle);
+    };
+    return row;
+  }
+  function posterCard(s) {
+    var card = el('div', 'poster-card');
+    var poster = el('div', 'poster');
+    var img = el('img');
+    img.src = thumbUrl(s.poster);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.onerror = function () { img.style.display = 'none'; };
+    poster.appendChild(img);
+    poster.appendChild(el('div', 'shade'));
+    var item = seriesFavItem(s.id);
+    var fav = el('button', 'fav-btn' + (isFav(item.key) ? ' on' : ''),
+      isFav(item.key) ? '🔖' : '+');
+    fav.setAttribute('aria-label', 'Minha Lista');
+    fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(item); };
+    poster.appendChild(fav);
+    var info = el('div', 'info');
+    info.appendChild(el('h3', null, s.title));
+    poster.appendChild(info);
+    card.appendChild(poster);
+    card.appendChild(el('h3', null, s.title));
+    card.appendChild(el('p', null, s.genres));
+    card.onclick = function () { location.hash = 'serie-' + s.id; };
+    return card;
+  }
+
+  // ---------- Hero girando ----------
+  var heroIndex = 0;
+  var heroTimer = null;
+  function heroSlides() {
+    var latestSeries = seriesIdForVideo(heroVideo.id, heroVideo.title) || 'naruto';
+    var ep1 = EPISODES.naruto[0];
+    return [
+      { tag: 'EPISÓDIO MAIS NOVO', img: heroVideo.id, title: heroVideo.title,
+        text: 'O episódio mais recente já está no ar. Toque e assista aqui mesmo.',
+        seriesId: latestSeries,
+        play: function () { openPlayer(heroVideo.id, heroVideo.title); } },
+      { tag: 'ANIME ORIGINAL', roxo: true, img: 'ecPNY75sWfg',
+        title: 'Protocolo Obsidiana',
+        text: 'Fantasia sombria steampunk. As leis deste mundo estão prestes a quebrar.',
+        seriesId: 'obsidiana',
+        play: function () { location.hash = 'serie-obsidiana'; } },
+      { tag: 'COMECE DO INÍCIO', img: ep1.id,
+        title: 'Naruto Volta ao Passado — Episódio 1',
+        text: 'Novo por aqui? Comece pelo primeiro episódio da temporada.',
+        seriesId: 'naruto',
+        play: function () { openEpisode('naruto', ep1); } }
+    ];
+  }
+  function renderHero() {
+    var hero = document.getElementById('hero');
+    var slides = heroSlides();
+    if (heroIndex >= slides.length) heroIndex = 0;
+    var slide = slides[heroIndex];
+    hero.innerHTML = '';
+    var img = el('img', 'bg');
+    img.src = thumbUrl(slide.img);
+    img.alt = '';
+    img.onerror = function () { img.style.display = 'none'; };
+    hero.appendChild(img);
+    hero.appendChild(el('div', 'shade'));
+    var content = el('div', 'content');
+    content.appendChild(el('span', 'tag' + (slide.roxo ? ' roxo' : ''), slide.tag));
+    content.appendChild(el('h1', null, slide.title));
+    content.appendChild(el('p', null, slide.text));
+    var row = el('div', 'btn-row');
+    var play = el('button', 'btn', '▶ Assistir Agora');
+    play.onclick = slide.play;
+    row.appendChild(play);
+    var item = seriesFavItem(slide.seriesId);
+    if (item) {
+      var bm = el('button', 'bookmark-btn' + (isFav(item.key) ? ' on' : ''), '🔖');
+      bm.setAttribute('aria-label', 'Minha Lista');
+      bm.title = 'Adicionar a série ' + item.title + ' à Minha Lista';
+      bm.onclick = function () { toggleFav(item); };
+      row.appendChild(bm);
+    }
+    content.appendChild(row);
+    hero.appendChild(content);
+    var bars = el('div', 'bars');
+    slides.forEach(function (s, i) {
+      var b = el('button', i === heroIndex ? 'on' : '');
+      b.appendChild(el('i'));
+      b.setAttribute('aria-label', 'Destaque ' + (i + 1));
+      b.onclick = function () { heroIndex = i; renderHero(); };
+      bars.appendChild(b);
+    });
+    hero.appendChild(bars);
+    // Deslizar para trocar de destaque
+    var startX = null;
+    hero.ontouchstart = function (ev) { startX = ev.touches[0].clientX; };
+    hero.ontouchend = function (ev) {
+      if (startX === null) return;
+      var dx = ev.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 45) return;
+      heroIndex = (heroIndex + (dx < 0 ? 1 : slides.length - 1)) % slides.length;
+      renderHero();
+    };
+    if (heroTimer) clearInterval(heroTimer);
+    heroTimer = setInterval(function () {
+      if (currentRoute() !== 'inicio') return;
+      heroIndex = (heroIndex + 1) % heroSlides().length;
+      renderHero();
+    }, 6000);
+  }
+
+  // ---------- Fileiras do Inicio ----------
+  function remainingLabel(v) {
+    var frac = progressFraction(v);
+    if (frac === null) return null;
+    var remaining = Math.max(0, v.duration - v.position);
+    if (remaining < 60) return Math.ceil(remaining) + 's restantes';
+    return Math.round(remaining / 60) + 'm restantes';
+  }
+  function continueCard(v) {
+    var found = findEpisode(v.id);
+    var seriesTitle = found ? seriesById(found.seriesId).title : 'Miraium';
+    var epLabel = found && found.ep.num
+      ? 'Episódio ' + found.ep.num : v.title;
+    var card = el('div', 'vcard wide');
+    var thumb = makeThumb(v.id, true);
+    var info = el('div', 'continue-info');
+    info.appendChild(el('div', 'serie', seriesTitle));
+    info.appendChild(el('div', 'ep', epLabel));
+    thumb.appendChild(info);
+    var frac = progressFraction(v);
+    if (frac !== null) {
+      var label = remainingLabel(v);
+      if (label) thumb.appendChild(el('span', 'remain-badge', label));
+      var bar = el('div', 'watch-progress');
+      var fill = el('i');
+      fill.style.width = (frac * 100).toFixed(1) + '%';
+      bar.appendChild(fill);
+      thumb.appendChild(bar);
+    }
+    if (found) {
+      thumb.appendChild(dotsButton(v.title, function () {
+        return episodeMenuOptions(found.seriesId, found.ep);
+      }));
+    }
+    card.appendChild(thumb);
+    card.onclick = function () {
+      if (found) openEpisode(found.seriesId, found.ep);
+      else openPlayer(v.id, v.title);
+    };
+    return card;
+  }
+  function renderContinue() {
+    var list = continueList()
+      .filter(function (v) { return v && v.id && !v.finished; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    var wrap = document.getElementById('row-continuar-wrap');
+    var row = document.getElementById('row-continuar');
+    if (!wrap || !row) return;
+    row.innerHTML = '';
+    wrap.style.display = list.length ? 'block' : 'none';
+    list.forEach(function (v) { row.appendChild(continueCard(v)); });
+  }
+  function renderRows() {
+    var rowSeries = document.getElementById('row-series');
+    rowSeries.innerHTML = '';
+    SERIES.forEach(function (s) { rowSeries.appendChild(posterCard(s)); });
+
+    var rowNaruto = document.getElementById('row-naruto');
+    rowNaruto.innerHTML = '';
+    allEpisodes('naruto').forEach(function (ep) {
+      rowNaruto.appendChild(videoCard(
+        { id: ep.id, title: epFullTitle('naruto', ep) },
+        'Naruto Volta ao Passado', 'naruto', ep));
+    });
+    var rowObs = document.getElementById('row-obsidiana');
+    rowObs.innerHTML = '';
+    allEpisodes('obsidiana').forEach(function (ep) {
+      rowObs.appendChild(videoCard(
+        { id: ep.id, title: ep.title }, 'Protocolo Obsidiana', 'obsidiana', ep));
+    });
+    var novos = dynamicVideos.filter(function (v) { return !v.seriesId; });
+    var wrap = document.getElementById('row-novidades-wrap');
+    var rowNov = document.getElementById('row-novidades');
+    rowNov.innerHTML = '';
+    wrap.style.display = novos.length ? 'block' : 'none';
+    novos.forEach(function (v) {
+      rowNov.appendChild(videoCard(v,
+        v.date ? 'Postado em ' + v.date : 'Novo no canal'));
+    });
+  }
+  function dayLabel(d) {
+    var today = new Date();
+    var startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var diff = Math.round((startToday - startDay) / 86400000);
+    if (diff === 0) return 'Hoje';
+    if (diff === 1) return 'Ontem';
+    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) +
+      '/' + d.getFullYear();
+  }
+  function renderLancamentos() {
+    var wrap = document.getElementById('lancamentos-wrap');
+    var box = document.getElementById('lancamentos');
+    box.innerHTML = '';
+    // So entra quem tem data real vinda do feed do canal.
+    var items = [];
+    channelVideos.forEach(function (v) {
+      if (!v.published) return;
+      var d = new Date(v.published);
+      if (isNaN(d)) return;
+      var found = findEpisode(v.id);
+      items.push({ video: v, date: d, found: found });
+    });
+    items.sort(function (a, b) { return b.date - a.date; });
+    items = items.slice(0, 10);
+    wrap.style.display = items.length ? 'block' : 'none';
+    // Fileira horizontal deslizavel (como as outras): cartao largo
+    // 16:9 com selo do dia (Hoje/Ontem/data) e horario no subtitulo.
+    items.forEach(function (item) {
+      var label = dayLabel(item.date);
+      var time = ('0' + item.date.getHours()).slice(-2) + ':' +
+        ('0' + item.date.getMinutes()).slice(-2);
+      var card;
+      if (item.found) {
+        var seriesTitle = seriesById(item.found.seriesId).title;
+        card = videoCard(
+          { id: item.video.id,
+            title: epFullTitle(item.found.seriesId, item.found.ep) },
+          seriesTitle + ' • ' + label + ' às ' + time,
+          item.found.seriesId, item.found.ep, true);
+      } else {
+        card = videoCard(
+          { id: item.video.id, title: item.video.title },
+          'Miraium • ' + label + ' às ' + time, null, null, true);
+      }
+      var thumb = card.querySelector('.thumb');
+      if (thumb) thumb.appendChild(el('span', 'day-badge', label.toUpperCase()));
+      box.appendChild(card);
+    });
+  }
+
+  // ---------- Explorar ----------
+  function renderExplorar() {
+    var box = document.getElementById('explorar-content');
+    box.innerHTML = '';
+    var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+    var seriesList = SERIES.filter(function (s) {
+      if (exploreFilter !== 'todas' && s.id !== exploreFilter) return false;
+      return !q || s.title.toLowerCase().indexOf(q) !== -1;
+    });
+    if (seriesList.length) {
+      box.appendChild(el('h2', 'section-title', 'Séries'));
+      var grid = el('div', 'grid');
+      seriesList.forEach(function (s) { grid.appendChild(posterCard(s)); });
+      box.appendChild(grid);
+    }
+    var found = seriesList.length;
+    ['naruto', 'obsidiana'].forEach(function (seriesId) {
+      if (exploreFilter !== 'todas' && seriesId !== exploreFilter) return;
+      var eps = allEpisodes(seriesId).filter(function (ep) {
+        if (!q) return true;
+        var hay = (epFullTitle(seriesId, ep) + ' ' +
+          seriesById(seriesId).title).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (!eps.length) return;
+      found += eps.length;
+      box.appendChild(el('h2', 'section-title',
+        seriesId === 'naruto' ? 'Episódios' : 'Vídeos da Obsidiana'));
+      eps.forEach(function (ep) { box.appendChild(episodeRow(seriesId, ep)); });
+    });
+    if (exploreFilter === 'todas') {
+      dynamicVideos.filter(function (v) { return !v.seriesId; }).forEach(function (v) {
+        if (q && v.title.toLowerCase().indexOf(q) === -1) return;
+        found++;
+        box.appendChild(episodeRow('', {
+          num: 0, id: v.id, title: v.title, label: 'NOVO NO CANAL', date: v.date
+        }));
+      });
+    }
+    if (!found) {
+      var empty = el('div', 'empty');
+      empty.appendChild(el('div', 'big', '😕'));
+      empty.appendChild(el('h3', null, 'Nada encontrado'));
+      empty.appendChild(el('p', null,
+        'Não achei série ou episódio com esse nome. Tente outra palavra.'));
+      box.appendChild(empty);
+    }
+  }
+
+  // ---------- Pagina da serie ----------
+  function renderSeriesDetail(seriesId) {
+    var s = seriesById(seriesId);
+    var box = document.getElementById('serie-detail');
+    box.innerHTML = '';
+    if (!s) return;
+
+    var hero = el('div', 'series-hero');
+    var img = el('img', 'bg');
+    img.src = thumbUrl(s.poster);
+    img.alt = '';
+    img.onerror = function () { img.style.display = 'none'; };
+    hero.appendChild(img);
+    hero.appendChild(el('div', 'shade'));
+    var back = el('button', 'back-btn', '←');
+    back.setAttribute('aria-label', 'Voltar');
+    back.onclick = function () { history.back(); };
+    hero.appendChild(back);
+    box.appendChild(hero);
+
+    var head = el('div', 'pad');
+    var h1 = el('h1', null, s.title);
+    h1.style.fontSize = '27px';
+    head.appendChild(h1);
+    head.appendChild(el('div', 'divider'));
+    head.appendChild(el('p', 'text', s.meta));
+    var syn = el('p', 'text');
+    var expanded = false;
+    function paintSynopsis() {
+      syn.innerHTML = '';
+      syn.appendChild(document.createTextNode(
+        expanded ? s.synopsisLong : s.synopsis + ' '));
+      var more = el('button', 'saber-mais', expanded ? 'Mostrar menos' : 'Saber mais');
+      more.onclick = function () { expanded = !expanded; paintSynopsis(); };
+      syn.appendChild(more);
+    }
+    paintSynopsis();
+    head.appendChild(syn);
+
+    var eps = EPISODES[s.id];
+    var dyn = dynamicFor(s.id);
+    var btnRow = el('div', 'btn-row');
+    var playBtn;
+    if (s.id === 'obsidiana') {
+      playBtn = el('button', 'btn', '▶ Assistir ao trailer');
+      playBtn.onclick = function () { openEpisode('obsidiana', eps[0]); };
+    } else {
+      var historyList = continueList()
+        .filter(function (v) { return !v.finished; })
+        .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      var resume = null;
+      historyList.forEach(function (v) {
+        if (resume) return;
+        var found = findEpisode(v.id);
+        if (found && found.seriesId === 'naruto' && found.ep.num) resume = found.ep;
+      });
+      if (resume && resume.num > 1) {
+        playBtn = el('button', 'btn', '▶ Continuar E' + resume.num);
+        playBtn.onclick = function () { openEpisode('naruto', resume); };
+      } else {
+        playBtn = el('button', 'btn', '▶ Começar E1');
+        playBtn.onclick = function () { openEpisode('naruto', eps[0]); };
+      }
+    }
+    playBtn.style.flex = '1';
+    btnRow.appendChild(playBtn);
+    var favItem = seriesFavItem(s.id);
+    var bm = el('button', 'bookmark-btn' + (isFav(favItem.key) ? ' on' : ''), '🔖');
+    bm.setAttribute('aria-label', 'Minha Lista');
+    bm.onclick = function () { toggleFav(favItem); };
+    btnRow.appendChild(bm);
+    head.appendChild(btnRow);
+    box.appendChild(head);
+
+    if (s.id === 'obsidiana') {
+      storeSet('miraium_obsidiana_visit', true);
+      box.appendChild(el('h2', 'section-title', 'Trailer oficial'));
+      var trailerCard = el('div', 'card');
+      var tThumb = makeThumb('ecPNY75sWfg', true, 'Trailer oficial');
+      tThumb.style.cursor = 'pointer';
+      tThumb.onclick = function () { openEpisode('obsidiana', eps[0]); };
+      trailerCard.appendChild(tThumb);
+      var p = el('p', null, 'Toque para assistir ao trailer aqui mesmo, pelo player oficial do YouTube.');
+      p.style.marginTop = '10px';
+      trailerCard.appendChild(p);
+      box.appendChild(trailerCard);
+    }
+
+    box.appendChild(el('h2', 'section-title', s.id === 'obsidiana' ? 'Vídeos' : 'Episódios'));
+    var list = el('div');
+    dyn.forEach(function (ep) { list.appendChild(episodeRow(s.id, ep)); });
+    eps.forEach(function (ep) { list.appendChild(episodeRow(s.id, ep)); });
+    box.appendChild(list);
+
+    if (s.id === 'obsidiana') {
+      var status = el('div', 'card');
+      status.style.marginTop = '16px';
+      status.appendChild(el('span', 'tag roxo', 'EM BREVE'));
+      status.appendChild(el('h3', null, 'Episódio 1 — O Erro de Cálculo'));
+      status.appendChild(el('p', null, 'O primeiro episódio do nosso anime original está em produção. Acompanhe as redes da Miraium para saber a data de estreia.'));
+      box.appendChild(status);
+
+      box.appendChild(el('h2', 'section-title', 'Personagens principais'));
+      var chars = el('div', 'card');
+      [
+        ['Kaelen Vance', 'Protagonista de olhos vermelhos e sobretudo vitoriano escuro. Estrategista frio e calculista, esconde a força real do seu poder de manipular vetores e densidade.'],
+        ['Seraphina “Sera” Moreau', 'A Dama das Lâminas de Mercúrio. Ruiva elegante e letal, controla mercúrio líquido para formar lâminas, escudos e névoa paralisante.'],
+        ['Nyxia Thorne', 'A Tecelã de Sombras. Loira de capa preta e olhos violeta, se teletransporta entre sombras e cria ilusões que enganam os cinco sentidos.'],
+        ['Valeria Solis', 'A Alquimista de Combustão Interna. Ruiva de rabo de cavalo alto, explosiva e competitiva, luta na linha de frente com golpes de impacto térmico.']
+      ].forEach(function (c) {
+        var div = el('div', 'char');
+        div.appendChild(el('h3', null, c[0]));
+        div.appendChild(el('p', null, c[1]));
+        chars.appendChild(div);
+      });
+      box.appendChild(chars);
+    }
+    if (s.id === 'naruto') {
+      var note = el('div', 'card');
+      note.style.marginTop = '16px';
+      note.appendChild(el('p', null,
+        'Toque em ⬇ MP4 para baixar o arquivo do episódio e assistir onde quiser. Para episódio novo, acompanhe o canal @Miraium.oficial no YouTube.'));
+      box.appendChild(note);
+    }
+  }
+
+  // ---------- Minha Lista + Downloads ----------
+  function renderLista() {
+    var box = document.getElementById('lista-content');
+    box.innerHTML = '';
+    var favs = getFavs();
+    if (!favs.length) {
+      var empty = el('div', 'empty');
+      empty.appendChild(el('div', 'big', '🔖'));
+      empty.appendChild(el('h3', null, 'Sua lista está vazia'));
+      empty.appendChild(el('p', null, 'Toque no marcador de uma série para guardar aqui e acompanhar os episódios depois.'));
+      var btn = el('button', 'btn', 'Explorar séries');
+      btn.style.marginTop = '16px';
+      btn.onclick = function () { location.hash = 'explorar'; };
+      empty.appendChild(btn);
+      box.appendChild(empty);
+    } else {
+      favs.forEach(function (f) {
+        var s = seriesById(f.id);
+        if (!s) return;
+        var count = EPISODES[s.id].filter(function (e) { return e.num; }).length +
+          dynamicFor(s.id).length;
+        var row = el('div', 'ep-row');
+        row.appendChild(makeThumb(s.poster, false));
+        var info = el('div', 'info');
+        info.appendChild(el('div', 'num', 'SÉRIE'));
+        info.appendChild(el('h3', null, s.title));
+        info.appendChild(el('p', null,
+          s.id === 'obsidiana' ? s.genres
+            : count + (count === 1 ? ' episódio' : ' episódios')));
+        row.appendChild(info);
+        var fav = el('button', 'row-btn on', '🔖');
+        fav.setAttribute('aria-label', 'Remover da Minha Lista');
+        fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(f); };
+        row.appendChild(fav);
+        row.onclick = function () { location.hash = 'serie-' + s.id; };
+        box.appendChild(row);
+      });
+    }
+  }
+  function renderDownloads() {
+    var box = document.getElementById('downloads-content');
+    if (!box) return;
+    box.innerHTML = '';
+    var intro = el('div', 'card downloads-summary');
+    intro.appendChild(el('h3', null, 'Baixar episódios em MP4'));
+    intro.appendChild(el('p', null,
+      'Toque em ⬇ MP4 para baixar o arquivo do episódio direto para o seu computador ou celular e assistir onde quiser, mesmo sem internet. Aqui no site não há player offline: para assistir sem baixar, é só tocar no episódio.'));
+    box.appendChild(intro);
+    EPISODES.naruto.forEach(function (ep) {
+      var d = DOWNLOADS[ep.num];
+      var row = el('div', 'ep-row');
+      row.appendChild(makeThumb(ep.id, true));
+      var info = el('div', 'info');
+      info.appendChild(el('div', 'num', 'EPISÓDIO ' + ep.num));
+      info.appendChild(el('h3', null, ep.title));
+      info.appendChild(el('p', null,
+        (isDownloaded(d.file) ? '✓ Você já baixou este • ' : '') +
+        'Arquivo MP4 • ' + d.sizeMB + ' MB'));
+      row.appendChild(info);
+      var dl = el('a', 'row-btn dl',
+        (isDownloaded(d.file) ? '✓ MP4 ' : '⬇ MP4 ') + d.sizeMB + ' MB');
+      dl.href = DOWNLOAD_BASE_URL + d.file;
+      dl.target = '_blank';
+      dl.rel = 'noopener';
+      dl.style.display = 'inline-flex';
+      dl.style.alignItems = 'center';
+      dl.onclick = function (ev) {
+        ev.stopPropagation();
+        var nums = webDownloadedNums();
+        if (nums.indexOf(ep.num) === -1) {
+          nums.push(ep.num);
+          storeSet('miraium_web_downloads', nums);
+        }
+        setTimeout(renderDownloads, 600);
+      };
+      row.appendChild(dl);
+      row.onclick = function () { openEpisode('naruto', ep); };
+      box.appendChild(row);
+    });
+  }
+  function renderGuia() {
+    var box = document.getElementById('guia-comecar');
+    if (!box) return;
+    box.innerHTML = '';
+    box.appendChild(el('p', null,
+      'Novo na Miraium? Siga esta ordem para não se perder na história:'));
+    var steps = [
+      { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a 9',
+        text: 'A temporada completa, do retorno de Naruto ao passado até o Exame Chunin. Todos são história principal, sem filler.',
+        action: function () { openEpisode('naruto', EPISODES.naruto[0]); } },
+      { n: '2', title: 'Protocolo Obsidiana — trailer oficial',
+        text: 'Nosso anime original de fantasia sombria steampunk. O Episódio 1, “O Erro de Cálculo”, está em produção.',
+        action: function () { location.hash = 'serie-obsidiana'; } },
+      { n: '3', title: 'Baixe os MP4 e maratone',
+        text: 'Na aba Downloads você baixa o arquivo MP4 de cada episódio. Aqui no site, o modo maratona toca um episódio atrás do outro.',
+        action: function () { location.hash = 'downloads'; } }
+    ];
+    steps.forEach(function (step) {
+      var b = el('button', 'guide-step');
+      b.appendChild(el('span', 'guide-num', step.n));
+      var info = el('div');
+      info.appendChild(el('h3', null, step.title));
+      info.appendChild(el('p', null, step.text));
+      b.appendChild(info);
+      b.onclick = step.action;
+      box.appendChild(b);
+    });
+  }
+  function fanStats() {
+    var list = continueList();
+    var done = 0, doing = 0, seconds = 0;
+    var doneIds = {};
+    list.forEach(function (v) {
+      if (!v || !v.id) return;
+      var frac = progressFraction(v);
+      if (v.finished || (frac !== null && frac >= 0.95)) {
+        if (!doneIds[v.id]) { doneIds[v.id] = true; done++; }
+      } else if (frac !== null && frac > 0.02) {
+        doing++;
+      }
+      if (typeof v.position === 'number') {
+        seconds += v.duration ? Math.min(v.position, v.duration) : v.position;
+      }
+    });
+    var downloaded = listDownloaded().length;
+    return { done: done, doing: doing, seconds: Math.round(seconds),
+      downloaded: downloaded,
+      obsidiana: !!storeGet('miraium_obsidiana_visit', false) };
+  }
+  function formatWatchTime(seconds) {
+    if (seconds < 60) return seconds + 's';
+    var min = Math.floor(seconds / 60);
+    if (min < 60) return min + ' min';
+    return Math.floor(min / 60) + 'h ' + (min % 60) + 'min';
+  }
+  function renderConta() {
+    var perfil = document.getElementById('conta-perfil');
+    var config = document.getElementById('conta-config');
+    if (!perfil || !config) return;
+    var stats = fanStats();
+    var name = storeGet('miraium_profile_name', '');
+    perfil.innerHTML = '';
+    perfil.appendChild(el('h2', 'section-title', '🏅 Perfil de fã'));
+    var card = el('div', 'card');
+    card.appendChild(el('h3', null, name ? 'Olá, ' + name + '!' : 'Como podemos te chamar?'));
+    card.appendChild(el('p', null,
+      'Seu perfil fica salvo só neste navegador, sem conta e sem login.'));
+    var input = el('input', 'profile-input');
+    input.type = 'text';
+    input.maxLength = 30;
+    input.placeholder = 'Seu nome de fã';
+    input.value = name || '';
+    card.appendChild(input);
+    var save = el('button', 'btn block', 'Salvar nome');
+    save.onclick = function () {
+      storeSet('miraium_profile_name', input.value.trim());
+      renderConta();
+    };
+    card.appendChild(save);
+    var grid = el('div', 'stat-grid');
+    [[String(stats.done), 'episódios concluídos'],
+     [String(stats.doing), 'em andamento'],
+     [String(stats.downloaded), 'MP4 baixados'],
+     [formatWatchTime(stats.seconds), 'tempo assistido (estimado)']
+    ].forEach(function (pair) {
+      var st = el('div', 'stat');
+      st.appendChild(el('div', 'n', pair[0]));
+      st.appendChild(el('div', 'l', pair[1]));
+      grid.appendChild(st);
+    });
+    card.appendChild(grid);
+    perfil.appendChild(card);
+    var medalsCard = el('div', 'card');
+    medalsCard.appendChild(el('h3', null, 'Medalhas'));
+    var medals = [
+      { ico: '🌱', title: 'Primeiro episódio', req: 'Conclua 1 episódio',
+        ok: stats.done >= 1 },
+      { ico: '🍿', title: 'Maratonista', req: 'Conclua 5 episódios',
+        ok: stats.done >= 5 },
+      { ico: '🏆', title: 'Temporada completa', req: 'Conclua os 9 episódios',
+        ok: stats.done >= 9 },
+      { ico: '⬇', title: 'Offline', req: 'Baixe o MP4 de 3 episódios',
+        ok: stats.downloaded >= 3 },
+      { ico: '💜', title: 'Fã da Obsidiana', req: 'Visite a série Protocolo Obsidiana',
+        ok: stats.obsidiana }
+    ];
+    medals.forEach(function (m) {
+      var row = el('div', 'medal' + (m.ok ? '' : ' locked'));
+      row.appendChild(el('span', 'ico', m.ico));
+      var info = el('div');
+      info.appendChild(el('h3', null, m.title + (m.ok ? ' ✓' : '')));
+      info.appendChild(el('p', null, m.ok ? 'Desbloqueada!' : m.req));
+      row.appendChild(info);
+      medalsCard.appendChild(row);
+    });
+    perfil.appendChild(medalsCard);
+
+    var prefs = getPrefs();
+    config.innerHTML = '';
+    config.appendChild(el('h2', 'section-title', '⚙ Configurações'));
+    var cfg = el('div', 'card');
+    function toggleRow(title, text, key) {
+      var row = el('div', 'setting-row');
+      var grow = el('div', 'grow');
+      grow.appendChild(el('h3', null, title));
+      grow.appendChild(el('p', null, text));
+      row.appendChild(grow);
+      var t = el('button', 'toggle' + (prefs[key] ? ' on' : ''),
+        prefs[key] ? 'Ligado' : 'Desligado');
+      t.onclick = function () { setPref(key, !getPrefs()[key]); };
+      row.appendChild(t);
+      return row;
+    }
+    cfg.appendChild(toggleRow('⏭ Pular abertura automaticamente',
+      'Ao começar um episódio do início, pula a abertura sozinho.', 'skipIntroAuto'));
+    cfg.appendChild(toggleRow('🎬 Modo maratona',
+      'Quando um episódio termina, o próximo começa sozinho após 5 segundos.', 'marathon'));
+    var speedRow = el('div', 'setting-row');
+    var speedGrow = el('div', 'grow');
+    speedGrow.appendChild(el('h3', null, 'Velocidade padrão'));
+    speedGrow.appendChild(el('p', null,
+      'Vale para os próximos episódios que você assistir aqui.'));
+    var picker = el('div', 'speed-picker');
+    var currentBtn = el('button', 'speed-current',
+      'Velocidade: ' + speedLabel(prefs.speed) + '  \u25be');
+    currentBtn.setAttribute('aria-label', 'Velocidade padrao');
+    var menu = el('div', 'speed-options');
+    SPEED_OPTIONS.forEach(function (rate) {
+      var option = el('button', prefs.speed === rate ? 'on' : null,
+        speedLabel(rate) + (prefs.speed === rate ? '  \u2713' : ''));
+      option.onclick = function () {
+        menu.classList.remove('open');
+        setPref('speed', rate);
+      };
+      menu.appendChild(option);
+    });
+    currentBtn.onclick = function () { menu.classList.toggle('open'); };
+    picker.appendChild(currentBtn);
+    picker.appendChild(menu);
+    speedGrow.appendChild(picker);
+    speedRow.appendChild(speedGrow);
+    cfg.appendChild(speedRow);
+    config.appendChild(cfg);
+  }
+  function renderAll() {
+    renderGuia();
+    renderConta();
+    renderHero();
+    renderContinue();
+    renderLancamentos();
+    renderRows();
+    renderExplorar();
+    renderLista();
+    renderDownloads();
+    var route = currentRoute();
+    if (route.indexOf('serie-') === 0) renderSeriesDetail(route.slice(6));
+  }
+
+  // Episodios novos automaticos: na web nao da para ler o feed RSS
+  // do canal direto do navegador (o YouTube nao libera CORS nesse
+  // feed) e nao usamos chave de API no codigo. A lista de episodios
+  // e a embutida acima; episodio novo entra atualizando este arquivo.
+
+  // ---------- Puxar para atualizar (pull-to-refresh) ----------
+  // Puxando para baixo a partir do topo da pagina, mostra o indicador
+  // roxo; soltando apos o limiar, busca de novo o feed do canal (ponte
+  // nativa), confere atualizacao do app e redesenha a tela atual
+  // relendo downloads/progresso/Minha Lista do armazenamento.
+  var toastTimer = null;
+  function showToast(text) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2600);
+  }
+  var ptrRefreshing = false;
+  function refreshContent(done) {
+    // Na web nao ha monitor do canal: o feed RSS do YouTube nao
+    // libera CORS para o navegador, entao a lista de episodios e a
+    // embutida no site. Puxar para atualizar redesenha a tela
+    // relendo progresso/Minha Lista/downloads do navegador.
+    setTimeout(function () {
+      var y = window.scrollY || 0;
+      var nameInput = document.querySelector('.profile-input');
+      var typedName = nameInput ? nameInput.value : null;
+      renderAll();
+      if (typedName !== null) {
+        var newInput = document.querySelector('.profile-input');
+        if (newInput) newInput.value = typedName;
+      }
+      window.scrollTo(0, y);
+      done(true);
+    }, 450);
+  }
+  (function setupPullToRefresh() {
+    var ptr = document.getElementById('ptr');
+    var ptrIcon = document.getElementById('ptr-icon');
+    var ptrText = document.getElementById('ptr-text');
+    if (!ptr) return;
+    var THRESHOLD = 72;   // px de puxada (ja com resistencia) p/ atualizar
+    var MAX_PULL = 110;
+    var startX = 0, startY = 0;
+    var tracking = false;   // dedo no topo, ainda decidindo a direcao
+    var pulling = false;    // gesto vertical confirmado
+    var pull = 0;
+    function setIndicator(px, animate) {
+      ptr.style.transition = animate
+        ? 'transform .28s ease, opacity .28s ease' : 'none';
+      ptr.style.transform = 'translateY(' + (px - 72) + 'px)';
+      ptr.style.opacity = px <= 4 ? '0' : String(Math.min(1, px / 40));
+    }
+    function resetIndicator() {
+      pull = 0;
+      ptr.classList.remove('ready');
+      ptrIcon.textContent = '↓';
+      ptrText.textContent = 'Puxe para atualizar';
+      setIndicator(0, true);
+    }
+    function sheetOpen() {
+      var wrap = document.getElementById('sheet-wrap');
+      return wrap && wrap.classList.contains('open');
+    }
+    document.addEventListener('touchstart', function (ev) {
+      tracking = false;
+      pulling = false;
+      pull = 0;
+      if (ptrRefreshing || ev.touches.length !== 1) return;
+      if ((window.scrollY || 0) > 0) return;
+      if (sheetOpen()) return;
+      var t = ev.target;
+      if (t && t.closest &&
+          t.closest('input, textarea, select, nav.bottom, .topbar')) return;
+      startX = ev.touches[0].clientX;
+      startY = ev.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (ev) {
+      if (!tracking || ptrRefreshing || ev.touches.length !== 1) return;
+      var dx = ev.touches[0].clientX - startX;
+      var dy = ev.touches[0].clientY - startY;
+      if (!pulling) {
+        // Decide a direcao: horizontal (fileiras/carrossel) cancela;
+        // para cima e rolagem normal da pagina.
+        if (Math.abs(dx) > 12 && Math.abs(dx) >= Math.abs(dy)) {
+          tracking = false;
+          return;
+        }
+        if (dy < -6) { tracking = false; return; }
+        if (dy < 10 || dy <= Math.abs(dx)) return;
+        if ((window.scrollY || 0) > 0) { tracking = false; return; }
+        pulling = true;
+      }
+      if (dy <= 0) {
+        pull = 0;
+        setIndicator(0, false);
+        return;
+      }
+      // Segura a rolagem da pagina enquanto puxa.
+      if (ev.cancelable) ev.preventDefault();
+      pull = Math.min(MAX_PULL, dy * 0.55); // resistencia elastica
+      setIndicator(pull, false);
+      var ready = pull >= THRESHOLD;
+      ptr.classList.toggle('ready', ready);
+      ptrText.textContent = ready
+        ? 'Solte para atualizar' : 'Puxe para atualizar';
+    }, { passive: false });
+    function endTouch() {
+      if (!tracking && !pulling) return;
+      var shouldRefresh = pulling && pull >= THRESHOLD && !ptrRefreshing;
+      tracking = false;
+      pulling = false;
+      if (!shouldRefresh) {
+        resetIndicator();
+        return;
+      }
+      ptrRefreshing = true;
+      ptr.classList.remove('ready');
+      ptr.classList.add('refreshing');
+      ptrIcon.textContent = '↻';
+      ptrText.textContent = 'Atualizando…';
+      setIndicator(64, true);
+      refreshContent(function (ok) {
+        ptrRefreshing = false;
+        ptr.classList.remove('refreshing');
+        resetIndicator();
+        showToast('Atualizado ✓');
+      });
+    }
+    document.addEventListener('touchend', endTouch, { passive: true });
+    document.addEventListener('touchcancel', endTouch, { passive: true });
+  })();
+
+  // ---------- Roteamento ----------
+  var VIEWS = ['inicio', 'explorar', 'serie', 'lista', 'downloads', 'conta'];
+  var ALIASES = { series: 'explorar', busca: 'explorar', reels: 'inicio', redes: 'conta',
+    sobre: 'conta' };
+  function currentRoute() {
+    return (location.hash || '#inicio').replace('#', '');
+  }
+  function route() {
+    closeSheet();
+    var r = currentRoute();
+    if (ALIASES[r]) r = ALIASES[r];
+    var view = r;
+    if (r.indexOf('serie-') === 0) view = 'serie';
+    if (VIEWS.indexOf(view) === -1) { view = 'inicio'; r = 'inicio'; }
+    VIEWS.forEach(function (v) {
+      document.getElementById('view-' + v).classList.toggle('active', v === view);
+    });
+    var navKey = (view === 'serie') ? '' : view;
+    document.querySelectorAll('nav.bottom a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
+    });
+    if (view === 'serie') renderSeriesDetail(r.slice(6));
+    if (view === 'lista') renderLista();
+    if (view === 'downloads') renderDownloads();
+    if (view === 'conta') renderConta();
+    if (view === 'explorar') renderExplorar();
+    if (document.getElementById('player-wrap').classList.contains('open')) {
+      closeWebPlayer();
+    }
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('search-input').addEventListener('input', renderExplorar);
+  document.querySelectorAll('#filter-chips .chip').forEach(function (chip) {
+    chip.onclick = function () {
+      exploreFilter = chip.getAttribute('data-filter');
+      document.querySelectorAll('#filter-chips .chip').forEach(function (c) {
+        c.classList.toggle('on', c === chip);
+      });
+      renderExplorar();
+    };
+  });
+  window.addEventListener('hashchange', route);
+  if (!location.hash) {
+    try { history.replaceState(null, '', '#inicio'); } catch (e) { location.hash = 'inicio'; }
+  }
+  renderAll();
+  route();
+</script>
+</body>
+</html>
