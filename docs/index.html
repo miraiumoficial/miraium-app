@@ -150,6 +150,27 @@
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: 4px 16px 16px; }
   .grid .poster-card { flex: none; max-width: none; }
 
+  /* Minha Lista: mesmos cartoes 16:9 das fileiras do Inicio */
+  .lista-sub { margin:-4px 16px 14px; color:#a9a9b5; font-size:15px; line-height:1.45; }
+  .lista-grid { display:grid; grid-template-columns:1fr; gap:22px; padding:2px 16px 20px; }
+  .lista-card { min-width:0; cursor:pointer; }
+  .lista-card .thumb { border-radius:12px; box-shadow:0 10px 26px rgba(0,0,0,.35); }
+  .lista-card .thumb .shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0) 48%); }
+  .lista-card .lista-tag { position:absolute; left:10px; top:10px; z-index:2; background:rgba(13,6,24,.84); color:#c4b5fd; border:1px solid rgba(167,139,250,.65); font-size:12px; font-weight:900; letter-spacing:.7px; padding:5px 9px; border-radius:999px; }
+  .lista-card > h3 { font-size:19px; line-height:1.3; margin-top:11px; color:#fff; }
+  .lista-card > p { font-size:14.5px; color:#a9a9b5; margin-top:3px; line-height:1.45; }
+  .lista-actions { display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .lista-actions .btn { flex:1; padding:13px 16px; font-size:16px; }
+  .lista-remove { flex:0 0 auto; min-height:48px; padding:0 16px; border-radius:999px; background:#17171e; color:#e9d5ff; border:1px solid #4b1d8f; font-size:15px; font-weight:800; }
+  .lista-empty { margin:8px 16px 20px; padding:42px 26px; background:linear-gradient(160deg, rgba(75,29,143,.42), #17171e 62%); border:1px solid #3b2a5e; border-radius:16px; }
+  .lista-empty .big { width:72px; height:72px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:linear-gradient(135deg,#8b5cf6,#d946ef); font-size:34px; }
+  @media (min-width:900px) {
+    .lista-sub { margin-left:48px; margin-right:48px; }
+    .lista-grid { grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:26px 22px; padding:2px 48px 24px; }
+    .lista-empty { margin-left:48px; margin-right:48px; }
+    .lista-card:hover .thumb { outline:2px solid #8b5cf6; outline-offset:-2px; }
+  }
+
   /* Pagina da serie */
   .series-hero { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #3b1470, #17171e); overflow: hidden; }
   .series-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1833,41 +1854,105 @@
   // ---------- Minha Lista + Downloads ----------
   function renderLista() {
     var box = document.getElementById('lista-content');
+    if (!box) return;
     box.innerHTML = '';
     var favs = getFavs();
     if (!favs.length) {
-      var empty = el('div', 'empty');
+      var empty = el('div', 'empty lista-empty');
       empty.appendChild(el('div', 'big', '🔖'));
       empty.appendChild(el('h3', null, 'Sua lista está vazia'));
-      empty.appendChild(el('p', null, 'Toque no marcador de uma série para guardar aqui e acompanhar os episódios depois.'));
+      empty.appendChild(el('p', null,
+        'Guarde suas séries aqui para voltar rápido e continuar de onde parou. ' +
+        'Toque no marcador 🔖 de uma série no Início ou em Explorar.'));
       var btn = el('button', 'btn', 'Explorar séries');
-      btn.style.marginTop = '16px';
+      btn.style.marginTop = '18px';
       btn.onclick = function () { location.hash = 'explorar'; };
       empty.appendChild(btn);
       box.appendChild(empty);
-    } else {
-      favs.forEach(function (f) {
-        var s = seriesById(f.id);
-        if (!s) return;
-        var count = EPISODES[s.id].filter(function (e) { return e.num; }).length +
-          dynamicFor(s.id).length;
-        var row = el('div', 'ep-row');
-        row.appendChild(makeThumb(s.poster, false));
-        var info = el('div', 'info');
-        info.appendChild(el('div', 'num', 'SÉRIE'));
-        info.appendChild(el('h3', null, s.title));
-        info.appendChild(el('p', null,
-          s.id === 'obsidiana' ? s.genres
-            : count + (count === 1 ? ' episódio' : ' episódios')));
-        row.appendChild(info);
-        var fav = el('button', 'row-btn on', '🔖');
-        fav.setAttribute('aria-label', 'Remover da Minha Lista');
-        fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(f); };
-        row.appendChild(fav);
-        row.onclick = function () { location.hash = 'serie-' + s.id; };
-        box.appendChild(row);
-      });
+      return;
     }
+    box.appendChild(el('p', 'lista-sub',
+      favs.length + (favs.length === 1 ? ' série guardada' : ' séries guardadas') +
+      ' • toque num cartão para abrir a série'));
+    var grid = el('div', 'lista-grid');
+    favs.forEach(function (f) {
+      var s = seriesById(f.id);
+      if (!s) return;
+      var count = EPISODES[s.id].filter(function (e) { return e.num; }).length +
+        dynamicFor(s.id).length;
+      // Progresso real mais recente desta serie (sem inventar):
+      // episodio em andamento ou, se concluiu algum, o seguinte.
+      var history = continueList().slice()
+        .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      var resumeEp = null, resumeItem = null, lastFinished = null;
+      history.forEach(function (v) {
+        var found = findEpisode(v.id);
+        if (!found || found.seriesId !== s.id || !found.ep.num) return;
+        if (!resumeEp && !v.finished) { resumeEp = found.ep; resumeItem = v; }
+        if (!lastFinished && v.finished) lastFinished = found.ep;
+      });
+      var nextEp = null;
+      if (!resumeEp && lastFinished) {
+        allEpisodes(s.id).forEach(function (ep) {
+          if (ep.num === lastFinished.num + 1) nextEp = ep;
+        });
+      }
+      var card = el('div', 'lista-card');
+      var thumb = makeThumb(s.poster, false);
+      thumb.appendChild(el('div', 'shade'));
+      thumb.appendChild(el('span', 'lista-tag',
+        s.id === 'obsidiana' ? 'EM BREVE' : 'SÉRIE'));
+      var fav = el('button', 'fav-btn on', '🔖');
+      fav.setAttribute('aria-label', 'Remover ' + s.title + ' da Minha Lista');
+      fav.title = 'Remover da Minha Lista';
+      fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(f); };
+      thumb.appendChild(fav);
+      var frac = progressFraction(resumeItem);
+      if (resumeEp && frac !== null && frac >= 0.05) {
+        var label = remainingLabel(resumeItem);
+        if (label) thumb.appendChild(el('span', 'remain-badge', label));
+        var bar = el('div', 'watch-progress');
+        var fill = el('i');
+        fill.style.width = (frac * 100).toFixed(1) + '%';
+        bar.appendChild(fill);
+        thumb.appendChild(bar);
+      }
+      card.appendChild(thumb);
+      card.appendChild(el('h3', null, s.title));
+      card.appendChild(el('p', null, s.genres +
+        (s.id === 'obsidiana' ? '' :
+          ' • ' + count + (count === 1 ? ' episódio' : ' episódios'))));
+      if (resumeEp) {
+        card.appendChild(el('p', null,
+          'Você parou no Episódio ' + resumeEp.num + ' — ' + resumeEp.title));
+      } else if (nextEp) {
+        card.appendChild(el('p', null,
+          'Próximo: Episódio ' + nextEp.num + ' — ' + nextEp.title));
+      } else if (lastFinished) {
+        card.appendChild(el('p', null,
+          'Você assistiu até o Episódio ' + lastFinished.num + ' ✓'));
+      }
+      var actions = el('div', 'lista-actions');
+      var play = el('button', 'btn',
+        s.id === 'obsidiana' ? '▶ Assistir ao trailer'
+          : resumeEp ? '▶ Continuar E' + resumeEp.num
+          : nextEp ? '▶ Continuar E' + nextEp.num
+          : '▶ Começar E1');
+      play.onclick = function (ev) {
+        ev.stopPropagation();
+        if (s.id === 'obsidiana') openEpisode('obsidiana', EPISODES.obsidiana[0]);
+        else openEpisode(s.id, resumeEp || nextEp || EPISODES[s.id][0]);
+      };
+      actions.appendChild(play);
+      var remove = el('button', 'lista-remove', 'Remover');
+      remove.setAttribute('aria-label', 'Remover ' + s.title + ' da Minha Lista');
+      remove.onclick = function (ev) { ev.stopPropagation(); toggleFav(f); };
+      actions.appendChild(remove);
+      card.appendChild(actions);
+      card.onclick = function () { location.hash = 'serie-' + s.id; };
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
   }
   function renderDownloads() {
     var box = document.getElementById('downloads-content');
