@@ -243,6 +243,9 @@
   .update-card { border-color: #8b5cf6; margin-top: 14px; }
   .update-card .btn-row { margin-top: 12px; flex-wrap: wrap; }
   .update-card .btn { flex: 1; }
+  .update-notes ul { margin: 8px 0 0; padding-left: 20px;
+    font-size: 15px; line-height: 1.55; color: #cfcfd8; }
+  .update-notes li { margin-top: 6px; }
   video.trailer { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; }
   .char { margin-bottom: 14px; }
   .char:last-child { margin-bottom: 0; }
@@ -685,7 +688,7 @@
   <div class="subpage-head">
     <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
     <h2>⚙️ Configurações</h2>
-    <p>Avisos, reprodução, privacidade e exclusão da conta — tudo num lugar só.</p>
+    <p>Avisos, reprodução, privacidade, exclusão da conta e as novidades da última atualização.</p>
   </div>
   <div id="conta-config"></div>
   <h3 class="account-group-title">Conta e privacidade</h3>
@@ -762,6 +765,7 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
+    <p>Última atualização: versão 4.7.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
     <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
   </div>
@@ -841,6 +845,24 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
+  // ---------- Novidades da ultima atualizacao (4.7) ----------
+  // UNICO lugar da descricao da versao atual, mostrada em
+  // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
+  // versao + itens pelos da versao nova (apagar os anteriores,
+  // sem acumular historico). O aviso de atualizacao mostra SO
+  // o numero da versao, sem descricao (pedido do Luciano).
+  var LAST_UPDATE = {
+    version: '4.7',
+    items: [
+      'Conta reorganizada e mais limpa, com as opções agrupadas ' +
+        'em linhas e páginas próprias.',
+      'Nova página de Configurações, reunindo avisos, reprodução, ' +
+        'privacidade e exclusão da conta.',
+      'Aviso de atualização mais profissional: mostra só o número ' +
+        'da versão, e as novidades ficam aqui, em Configurações.'
+    ]
+  };
+
 
   // ---------- Download dos MP4 (link direto) ----------
   // Os arquivos ep*.mp4 ficam na release episodios-v1 do GitHub;
@@ -2545,6 +2567,19 @@
     speedRow.appendChild(speedGrow);
     cfg.appendChild(speedRow);
     config.appendChild(cfg);
+    // Novidades da ultima atualizacao: descricao unica da versao
+    // atual (LAST_UPDATE), substituida a cada versao.
+    config.appendChild(el('h3', 'account-group-title',
+      'Última atualização'));
+    var notesCard = el('div', 'card update-notes');
+    notesCard.appendChild(el('h3', null,
+      'Novidades da versão ' + LAST_UPDATE.version));
+    var notesList = el('ul');
+    LAST_UPDATE.items.forEach(function (item) {
+      notesList.appendChild(el('li', null, item));
+    });
+    notesCard.appendChild(notesList);
+    config.appendChild(notesCard);
   }
   function renderConta() {
     renderContaHero();
