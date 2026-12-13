@@ -528,6 +528,18 @@
   .report-badge { display:inline-block; background:#7f1d2d; color:#fecdd3;
     border:1px solid #e11d48; font-size:12px; font-weight:900;
     padding:3px 8px; border-radius:999px; margin-left:8px; }
+  .admin-row { display:flex; align-items:center; gap:10px; padding:12px 0;
+    border-bottom:1px solid #2a2a33; }
+  .admin-row:last-child { border-bottom:none; }
+  .admin-row .grow { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .admin-badge { flex:0 0 auto; background:#3b0764; color:#e9d5ff;
+    border:1px solid #8b5cf6; border-radius:999px; padding:5px 9px;
+    font-size:12px; font-weight:900; }
+  .admin-remove { flex:0 0 auto; min-height:48px; padding:10px 12px;
+    border-radius:10px; border:1px solid #e11d48; background:#3f0d1c;
+    color:#fecdd3; font-weight:900; }
+  .comment .fan-avatar { flex-basis:42px; width:42px; height:42px;
+    font-size:18px; }
   /* Acessibilidade: alvos de toque minimos ~48px e foco visivel */
   .icon-btn { width:48px; height:48px; }
   .fav-btn, .dots-btn { width:48px; height:48px; }
@@ -843,7 +855,7 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
-    <p>Última atualização: versão 4.8.</p>
+    <p>Última atualização: versão 4.9.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
     <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
   </div>
@@ -853,7 +865,7 @@
   <div class="subpage-head">
     <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
     <h2>🛡 Moderação</h2>
-    <p>Comentários denunciados e recentes de todos os episódios. Só você vê esta área.</p>
+    <p>Área exclusiva dos administradores da Miraium.</p>
   </div>
   <div id="conta-admin"></div>
 
@@ -923,22 +935,21 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
-  // ---------- Novidades da ultima atualizacao (4.8) ----------
+  // ---------- Novidades da ultima atualizacao (4.9) ----------
   // UNICO lugar da descricao da versao atual, mostrada em
   // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
   // versao + itens pelos da versao nova (apagar os anteriores,
   // sem acumular historico). O aviso de atualizacao mostra SO
   // o numero da versao, sem descricao (pedido do Luciano).
   var LAST_UPDATE = {
-    version: '4.8',
+    version: '4.9',
     items: [
-      'Perfil e medalhas virou um ambiente de fã: avatar pronto ' +
-        'da Miraium (sem enviar foto do celular), moldura, capa ' +
-        'do perfil e favoritos.',
-      'Nível de fã com XP e título que evolui, missões, sequência ' +
-        'de dias seguidos e mais medalhas com progresso visível.',
-      'Suas escolhas do perfil sincronizam com a conta, leves, ' +
-        'sem arquivo pesado.'
+      'Moderação exclusiva de administradores: a área só aparece ' +
+        'para contas administradoras autorizadas.',
+      'Administradores raiz podem adicionar ou remover e-mails ' +
+        'de ajudantes na moderação.',
+      'Confirmação de e-mail reforça a segurança da conta e o ' +
+        'avatar escolhido passa a acompanhar comentários novos.'
     ]
   };
 
@@ -2962,13 +2973,15 @@
         IS_ANDROID_APP ? 'Episódios para assistir offline' :
           'Baixar os MP4 dos episódios', goHash('downloads'))
     ];
-    if (typeof isAdminUser === 'function' && isAdminUser()) {
+    if (typeof isAdminCandidate === 'function' && isAdminCandidate()) {
       minhaArea.push(accountRow('🛡', 'Moderação',
-        'Comentários denunciados e recentes', goHash('moderacao')));
+        fbUser && !fbUser.emailVerified
+          ? 'Confirme seu e-mail para liberar a moderação'
+          : 'Comentários e administradores', goHash('moderacao')));
     }
     accountGroup(box, 'Minha área', minhaArea);
     if (fbUser) {
-      accountGroup(box, 'Conta', [
+      var contaRows = [
         accountRow('✏️', 'Editar nome de fã',
           'Como você aparece nos comentários', goHash('perfil')),
         accountRow('🔑', 'Redefinir senha',
@@ -2976,7 +2989,13 @@
           redefinirSenhaConta),
         accountRow('🚪', 'Sair da conta',
           'Seu progresso continua neste aparelho', sairDaConta)
-      ]);
+      ];
+      if (!fbUser.emailVerified) {
+        contaRows.unshift(accountRow('✉️', 'Confirmar e-mail',
+          'Receber o link de confirmação da conta',
+          function () { enviarVerificacaoEmail(); }));
+      }
+      accountGroup(box, 'Conta', contaRows);
     }
     var appRows = [
       accountRow('⚙️', 'Configurações',
@@ -3642,10 +3661,17 @@
       fbAuth.createUserWithEmailAndPassword(email, pass)
         .then(function (cred) {
           storeSet('miraium_profile_name', name);
-          return cred.user.updateProfile({ displayName: name });
+          return cred.user.updateProfile({ displayName: name })
+            .then(function () {
+              // Confirmacao de e-mail: necessaria para administradores
+              // e boa pratica para toda conta. Falhar aqui nao desfaz
+              // o cadastro; da para reenviar na aba Conta.
+              return cred.user.sendEmailVerification()
+                .catch(function () { return null; });
+            });
         })
         .then(function () {
-          showToast('Conta criada! Bem-vindo(a) à Miraium 💜');
+          showToast('Conta criada! Confira seu e-mail para confirmar a conta 💜');
           done();
         })
         .catch(function (err) {
@@ -3889,7 +3915,8 @@
     }
     btn.disabled = true;
     btn.textContent = 'Enviando…';
-    fbDb.collection('comments').add({
+    var profile = getProfileCustom();
+    var payload = {
       episodeId: commentsEpisodeId,
       uid: fbUser.uid,
       nome: fanName().slice(0, 40),
@@ -3898,8 +3925,27 @@
       likes: [],
       reports: [],
       parentId: replyTo ? replyTo.id : '',
+      avatar: profile.avatar,
+      frame: profile.frame,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function () {
+    };
+    fbDb.collection('comments').add(payload)
+    .catch(function (err) {
+      // Compatibilidade: enquanto as regras novas (com avatar/frame)
+      // nao forem publicadas no Firebase, o servidor recusa os campos
+      // novos. Nesse caso, reenvia uma unica vez sem avatar para o
+      // comentario nao se perder. Depois de publicar as regras, o
+      // avatar vai junto normalmente.
+      if (!err || err.code !== 'permission-denied') throw err;
+      var semAvatar = {};
+      Object.keys(payload).forEach(function (k) {
+        if (k !== 'avatar' && k !== 'frame') semAvatar[k] = payload[k];
+      });
+      semAvatar.createdAt =
+        firebase.firestore.FieldValue.serverTimestamp();
+      return fbDb.collection('comments').add(semAvatar);
+    })
+    .then(function () {
       lastCommentAt = Date.now();
       bumpActivity('comments');
       replyTo = null;
@@ -3914,7 +3960,15 @@
   }
   function commentNode(c, isReply) {
     var node = el('div', 'comment');
-    node.appendChild(el('div', 'avatar', initialOf(c.nome)));
+    var avatarId = validId(AVATARS, c.avatar, 'inicial');
+    if (avatarId !== 'inicial') {
+      node.appendChild(fanAvatarEl('comment-avatar', {
+        avatar: avatarId,
+        frame: validId(AVATAR_FRAMES, c.frame, 'roxa')
+      }));
+    } else {
+      node.appendChild(el('div', 'avatar', initialOf(c.nome)));
+    }
     var body = el('div', 'comment-body');
     var meta = el('div', 'comment-meta');
     meta.appendChild(el('strong', null, c.nome || 'Fã da Miraium'));
@@ -3951,8 +4005,7 @@
       };
       actions.appendChild(replyBtn);
     }
-    var isAdmin = fbUser &&
-      fbUser.email === 'contato.lucianoferreirasilva@gmail.com';
+    var isAdmin = typeof isAdminUser === 'function' && isAdminUser();
     if (fbUser && (fbUser.uid === c.uid || isAdmin)) {
       var del = el('button', null, 'Apagar');
       del.onclick = function () {
@@ -4011,12 +4064,328 @@
 
 
   // ---------- Pacote 4.3: boas-vindas, indicar, privacidade, admin ----------
-  var ADMIN_EMAIL = 'contato.lucianoferreirasilva@gmail.com';
   var SITE_URL = 'https://miraiumoficial.github.io/miraium-app/';
   var APP_DOWNLOAD_URL =
     'https://github.com/miraiumoficial/miraium-app/releases/latest';
+
+  // ----- Moderacao exclusiva de administradores (4.9) -----
+  // Raiz fixos: so eles adicionam/removem administradores.
+  // Adicionados ficam em config/admins (Firestore) e podem moderar
+  // comentarios, mas nao alteram a lista. A seguranca de verdade
+  // esta nas regras do Firestore (firestore.rules): esconder a
+  // area aqui e so a primeira camada. Administrador precisa estar
+  // com o e-mail CONFIRMADO (emailVerified): assim ninguem ganha
+  // poder so registrando o e-mail de outra pessoa sem ter acesso
+  // a caixa de entrada dela.
+  var ROOT_ADMIN_EMAILS = [
+    'contato.lucianoferreirasilva@gmail.com',
+    'miraium.oficial@gmail.com'
+  ];
+  var extraAdminEmails = [];
+  var adminListLoaded = false, adminListLoading = false;
+  var adminListError = '', adminListForUid = '', adminListCheckedAt = 0;
+  var authStateKnown = false;
+  function normalizeAdminEmail(email) {
+    return String(email || '').trim().toLowerCase();
+  }
+  function validAdminEmail(email) {
+    return email.length <= 254 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+  function currentUserEmail() {
+    return fbUser ? normalizeAdminEmail(fbUser.email) : '';
+  }
+  function isRootAdminEmail(email) {
+    return ROOT_ADMIN_EMAILS.indexOf(normalizeAdminEmail(email)) !== -1;
+  }
+  function isRootAdminCandidate() {
+    return !!(fbUser && isRootAdminEmail(fbUser.email));
+  }
+  function isListedAdminCandidate() {
+    return !!(fbUser &&
+      extraAdminEmails.indexOf(currentUserEmail()) !== -1);
+  }
+  // Candidato ve a linha/pagina de Moderacao (para poder confirmar
+  // o e-mail); agir como admin exige e-mail confirmado.
+  function isAdminCandidate() {
+    return isRootAdminCandidate() || isListedAdminCandidate();
+  }
   function isAdminUser() {
-    return !!(fbUser && fbUser.email === ADMIN_EMAIL);
+    return !!(isAdminCandidate() && fbUser.emailVerified);
+  }
+  function canManageAdmins() {
+    return !!(isRootAdminCandidate() && fbUser.emailVerified);
+  }
+  function sanitizeAdminEmails(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      var email = normalizeAdminEmail(item);
+      if (validAdminEmail(email) && !isRootAdminEmail(email) &&
+          out.indexOf(email) === -1 && out.length < 20) {
+        out.push(email);
+      }
+    });
+    return out;
+  }
+  function adminListPending() {
+    return !!(fbUser && fbDb && (adminListLoading ||
+      adminListForUid !== fbUser.uid || !adminListCheckedAt));
+  }
+  function loadAdminList(force) {
+    if (!fbUser || !fbDb) return Promise.resolve(false);
+    var uid = fbUser.uid;
+    if (adminListLoading && adminListForUid === uid) {
+      return Promise.resolve(false);
+    }
+    if (!force && adminListForUid === uid && adminListCheckedAt &&
+        Date.now() - adminListCheckedAt < 15000) {
+      return Promise.resolve(adminListLoaded);
+    }
+    adminListLoading = true;
+    adminListForUid = uid;
+    if (isAdminCandidate()) renderAdmin();
+    return fbDb.collection('config').doc('admins').get()
+      .then(function (doc) {
+        if (!fbUser || fbUser.uid !== uid) return false;
+        extraAdminEmails = doc.exists
+          ? sanitizeAdminEmails(doc.data().emails) : [];
+        adminListLoaded = true;
+        adminListError = '';
+        return true;
+      })
+      .catch(function (err) {
+        if (!fbUser || fbUser.uid !== uid) return false;
+        // Usuario comum recebe permission-denied aqui: e o esperado
+        // (a lista nao e publica) e nao mostra erro nenhum. Para a
+        // raiz, negacao quase sempre e regra nova nao publicada.
+        extraAdminEmails = [];
+        adminListLoaded = false;
+        adminListError = isRootAdminCandidate()
+          ? (!fbUser.emailVerified
+            ? 'Confirme seu e-mail para carregar e alterar a ' +
+              'lista de administradores.'
+            : ((err && err.code === 'permission-denied')
+              ? 'A lista de administradores ainda não está liberada ' +
+                'no servidor. Publique as regras novas do Firestore ' +
+                '(arquivo firestore.rules) para adicionar ajudantes. ' +
+                'Sua moderação de raiz continua funcionando.'
+              : 'Não deu para carregar a lista de administradores: ' +
+                fbErrorText(err)))
+          : '';
+        return false;
+      })
+      .then(function (ok) {
+        if (fbUser && fbUser.uid === uid) {
+          adminListLoading = false;
+          adminListCheckedAt = Date.now();
+          renderContaMenu();
+          renderAdmin();
+          if (currentRoute() === 'moderacao') route();
+          if (isAdminUser() && !adminComments.length) {
+            loadAdminComments();
+          }
+        }
+        return ok;
+      });
+  }
+  function enviarVerificacaoEmail(btn) {
+    if (!fbUser) return;
+    if (fbUser.emailVerified) {
+      showToast('Seu e-mail já está confirmado ✓');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    fbUser.sendEmailVerification()
+      .then(function () {
+        showToast('Link de confirmação enviado para ' +
+          fbUser.email + '. Confira também o spam.');
+      })
+      .catch(function (err) { showToast(fbErrorText(err)); })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+  function atualizarVerificacaoEmail(btn) {
+    if (!fbUser) return;
+    if (btn) btn.disabled = true;
+    fbUser.reload()
+      .then(function () { return fbUser.getIdToken(true); })
+      .then(function () { return loadAdminList(true); })
+      .then(function () {
+        renderConta(); renderAdmin();
+        showToast(fbUser.emailVerified
+          ? 'E-mail confirmado ✓'
+          : 'Ainda não aparece confirmado. Toque no link do e-mail e tente de novo.');
+      })
+      .catch(function (err) { showToast(fbErrorText(err)); })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+  function saveAdminEmails(change) {
+    var ref = fbDb.collection('config').doc('admins');
+    return fbDb.runTransaction(function (tx) {
+      return tx.get(ref).then(function (doc) {
+        var emails = sanitizeAdminEmails(
+          doc.exists ? doc.data().emails : []);
+        var next = change(emails.slice());
+        tx.set(ref, {
+          emails: next,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedBy: currentUserEmail()
+        }, { merge: true });
+        return next;
+      });
+    });
+  }
+  function adminSaveError(err) {
+    if (err && err.message === 'duplicado') {
+      return 'Esse e-mail já é administrador.';
+    }
+    if (err && err.message === 'limite') {
+      return 'Limite de 20 administradores adicionados.';
+    }
+    if (err && err.code === 'permission-denied') {
+      return 'O servidor recusou. Confira: e-mail confirmado e ' +
+        'regras novas do Firestore publicadas (firestore.rules).';
+    }
+    return fbErrorText(err);
+  }
+  function adicionarAdmin(input, btn) {
+    if (!canManageAdmins()) {
+      showToast('Só administrador raiz com e-mail confirmado pode adicionar.');
+      return;
+    }
+    var email = normalizeAdminEmail(input.value);
+    if (!validAdminEmail(email)) {
+      showToast('Digite um e-mail válido para adicionar.');
+      input.focus();
+      return;
+    }
+    if (isRootAdminEmail(email) ||
+        extraAdminEmails.indexOf(email) !== -1) {
+      showToast('Esse e-mail já é administrador.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Adicionando…';
+    saveAdminEmails(function (emails) {
+      if (emails.indexOf(email) !== -1) throw new Error('duplicado');
+      if (emails.length >= 20) throw new Error('limite');
+      emails.push(email);
+      return emails;
+    }).then(function (emails) {
+      extraAdminEmails = emails;
+      adminListLoaded = true;
+      adminListError = '';
+      adminListCheckedAt = Date.now();
+      showToast(email + ' agora é administrador da Miraium 🛡');
+      renderAdmin(); renderContaMenu();
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = 'Adicionar administrador';
+      showToast(adminSaveError(err));
+    });
+  }
+  function removerAdmin(email) {
+    if (!canManageAdmins()) {
+      showToast('Só administrador raiz com e-mail confirmado pode remover.');
+      return;
+    }
+    if (!confirm('Remover ' + email + ' dos administradores? ' +
+        'A pessoa perde o acesso à moderação.')) return;
+    saveAdminEmails(function (emails) {
+      return emails.filter(function (item) { return item !== email; });
+    }).then(function (emails) {
+      extraAdminEmails = emails;
+      adminListLoaded = true;
+      adminListError = '';
+      adminListCheckedAt = Date.now();
+      showToast(email + ' não é mais administrador.');
+      renderAdmin(); renderContaMenu();
+    }).catch(function (err) {
+      showToast(adminSaveError(err));
+    });
+  }
+  function adminRow(email, badge, removable) {
+    var row = el('div', 'admin-row');
+    row.appendChild(el('span', 'grow', email));
+    if (removable) {
+      var remove = el('button', 'admin-remove', 'Remover');
+      remove.setAttribute('aria-label',
+        'Remover administrador ' + email);
+      remove.onclick = function () { removerAdmin(email); };
+      row.appendChild(remove);
+    } else {
+      row.appendChild(el('span', 'admin-badge', badge));
+    }
+    return row;
+  }
+  function renderAdminManagement() {
+    var card = el('div', 'card');
+    card.appendChild(el('h3', null, '👑 Administradores'));
+    card.appendChild(el('p', null,
+      'Esta área é exclusiva: só administradores veem a ' +
+      'Moderação. Administradores raiz são fixos e só eles ' +
+      'adicionam ou removem ajudantes. Quem for adicionado pode ' +
+      'moderar comentários ao entrar com aquele e-mail e ' +
+      'confirmar o e-mail da conta.'));
+    if (fbUser && !fbUser.emailVerified) {
+      card.appendChild(el('p', 'comments-note',
+        '⚠ Confirme seu e-mail para liberar as ações de ' +
+        'administrador. Sem confirmação, ninguém modera — é a ' +
+        'proteção contra alguém registrar o e-mail de outra pessoa.'));
+      var verify = el('button', 'btn block',
+        '✉️ Enviar link de confirmação');
+      verify.onclick = function () { enviarVerificacaoEmail(verify); };
+      card.appendChild(verify);
+      var refreshVerify = el('button', 'btn block ghost',
+        'Já confirmei — atualizar');
+      refreshVerify.onclick = function () {
+        atualizarVerificacaoEmail(refreshVerify);
+      };
+      card.appendChild(refreshVerify);
+    }
+    ROOT_ADMIN_EMAILS.forEach(function (email) {
+      card.appendChild(adminRow(email, 'Raiz', false));
+    });
+    if (adminListLoading && !adminListLoaded) {
+      card.appendChild(el('p', 'comments-note',
+        'Carregando administradores adicionados…'));
+    } else if (adminListError) {
+      card.appendChild(el('p', 'comments-note', adminListError));
+      var retry = el('button', 'btn block ghost',
+        '🔄 Tentar carregar de novo');
+      retry.onclick = function () { loadAdminList(true); };
+      card.appendChild(retry);
+    } else if (!extraAdminEmails.length) {
+      card.appendChild(el('p', 'comments-note',
+        'Nenhum ajudante adicionado ainda.'));
+    } else {
+      extraAdminEmails.forEach(function (email) {
+        card.appendChild(adminRow(email, 'Admin', canManageAdmins()));
+      });
+    }
+    if (canManageAdmins()) {
+      var input = el('input', 'auth-input');
+      input.type = 'email';
+      input.placeholder = 'E-mail do novo administrador';
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', 'E-mail do novo administrador');
+      card.appendChild(input);
+      var add = el('button', 'btn block', 'Adicionar administrador');
+      add.onclick = function () { adicionarAdmin(input, add); };
+      input.onkeydown = function (event) {
+        if (event.key === 'Enter') adicionarAdmin(input, add);
+      };
+      card.appendChild(add);
+      card.appendChild(el('p', 'comments-note',
+        'A pessoa precisa criar/entrar na conta Miraium com ' +
+        'exatamente esse e-mail e confirmar o e-mail. Depois ' +
+        'disso, a Moderação aparece para ela na aba Conta.'));
+    } else if (isListedAdminCandidate()) {
+      card.appendChild(el('p', 'comments-note',
+        'Você é administrador adicionado: pode moderar ' +
+        'comentários. Adicionar ou remover administradores é ' +
+        'só com os administradores raiz.'));
+    }
+    return card;
   }
   function dismissWelcome() {
     storeSet('miraium_welcome_seen', true);
@@ -4216,7 +4585,7 @@
   // ----- Moderacao (so admin) -----
   var adminComments = [], adminLoading = false, adminError = '';
   function loadAdminComments() {
-    if (!isAdminUser() || !fbDb || adminLoading) return;
+    if (!isAdminCandidate() || !fbDb || adminLoading) return;
     adminLoading = true; adminError = '';
     renderAdmin();
     // Ordenar por createdAt (campo unico) nao exige indice
@@ -4257,6 +4626,9 @@
       (c.spoiler ? '[spoiler] ' : '') + (c.texto || '')));
     var actions = el('div', 'comment-actions');
     var del = el('button', null, '🗑 Apagar');
+    del.disabled = !isAdminUser();
+    del.title = isAdminUser() ? '' :
+      'Confirme seu e-mail para moderar';
     del.setAttribute('aria-label', 'Apagar comentário de ' +
       (c.nome || 'fã'));
     del.onclick = function () {
@@ -4286,11 +4658,13 @@
     var box = document.getElementById('conta-admin');
     if (!box) return;
     box.innerHTML = '';
-    if (!isAdminUser()) return;
+    if (!isAdminCandidate()) return;
+    box.appendChild(renderAdminManagement());
     var card = el('div', 'card');
+    card.appendChild(el('h3', null, '💬 Comentários'));
     card.appendChild(el('p', null,
       'Comentários denunciados e recentes de todos os episódios ' +
-      '(100 mais recentes). Só você vê esta área.'));
+      '(100 mais recentes). Área exclusiva de administradores.'));
     var refresh = el('button', 'btn block ghost',
       adminLoading ? 'Carregando…' : '🔄 Atualizar comentários');
     refresh.disabled = adminLoading;
@@ -4342,7 +4716,20 @@
           .catch(function () {});
       }
       fbAuth.onAuthStateChanged(function (user) {
+        var previousUid = fbUser ? fbUser.uid : '';
         fbUser = user || null;
+        authStateKnown = true;
+        if ((fbUser ? fbUser.uid : '') !== previousUid) {
+          // Troca de conta/saida: nenhuma informacao de admin da
+          // conta anterior pode vazar para a proxima.
+          extraAdminEmails = [];
+          adminListLoaded = false;
+          adminListError = '';
+          adminListForUid = '';
+          adminListCheckedAt = 0;
+          adminComments = [];
+          adminError = '';
+        }
         renderAuth();
         if (fbUser) {
           if (fbUser.displayName &&
@@ -4350,6 +4737,7 @@
             storeSet('miraium_profile_name', fbUser.displayName);
           }
           syncFromCloud();
+          loadAdminList(true);
         } else {
           syncStatusText = '';
         }
@@ -4357,7 +4745,10 @@
         renderConta();
         renderWelcome();
         renderAdmin();
-        if (isAdminUser() && !adminComments.length) loadAdminComments();
+        if (currentRoute() === 'moderacao') route();
+        if (isAdminCandidate() && !adminComments.length) {
+          loadAdminComments();
+        }
       });
     } catch (e) {
       fbReady = false;
@@ -4380,6 +4771,18 @@
     var view = r;
     if (r.indexOf('serie-') === 0) view = 'serie';
     if (VIEWS.indexOf(view) === -1) { view = 'inicio'; r = 'inicio'; }
+    if (view === 'moderacao' && !isAdminCandidate()) {
+      // Rota direta nao abre a Moderacao para quem nao e admin.
+      // Enquanto a conta/lista de admins ainda carrega, mantem o
+      // endereco e mostra a Conta; ao terminar, loadAdminList
+      // chama route() de novo e libera (admin) ou redireciona.
+      view = 'conta'; r = 'conta';
+      if (authStateKnown && !adminListPending()) {
+        if (location.hash !== '#conta') location.hash = 'conta';
+      } else if (fbUser) {
+        loadAdminList(false);
+      }
+    }
     VIEWS.forEach(function (v) {
       document.getElementById('view-' + v).classList.toggle('active', v === view);
     });
@@ -4393,11 +4796,17 @@
     if (view === 'lista') renderLista();
     if (view === 'downloads') renderDownloads();
     if (view === 'conta' || view === 'perfil' ||
-        view === 'configuracoes') renderConta();
+        view === 'configuracoes') {
+      renderConta();
+      if (fbUser) loadAdminList(false);
+    }
     if (view === 'guia') renderGuia();
     if (view === 'moderacao') {
       renderAdmin();
-      if (isAdminUser() && !adminComments.length) loadAdminComments();
+      if (fbUser) loadAdminList(false);
+      if (isAdminCandidate() && !adminComments.length) {
+        loadAdminComments();
+      }
     }
     if (view === 'explorar') renderExplorar();
     if (document.getElementById('player-wrap').classList.contains('open')) {
