@@ -268,6 +268,8 @@
   .guide-num { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; }
   .guide-step h3 { font-size: 17px; margin-bottom: 3px; }
   .guide-step p { font-size: 14.5px; color: #a9a9b5; line-height: 1.45; }
+  .guide-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border-radius: 10px; display: block; margin-bottom: 10px; background: linear-gradient(135deg, #4b1d8f, #1c1c22); }
+  .hero img.bg, .thumb img, .poster img, .series-hero img.bg { object-position: center; }
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .stat { background: #1e1433; border: 1px solid #3b2a5e; border-radius: 12px; padding: 14px; }
   .stat .n { font-size: 26px; font-weight: 900; color: #fff; }
@@ -498,6 +500,10 @@
   </div>
 
   <div id="conta-perfil"></div>
+
+  <h2 class="section-title">🧭 Por onde começar</h2>
+  <div class="card" id="guia-conta"></div>
+
   <div id="conta-config"></div>
 
   <h2 class="section-title">Minha área</h2>
@@ -732,7 +738,35 @@
   var heroVideo = { id: 'NGZPkYiIUJY', title: 'Naruto Volta ao Passado — Episódio 9: Naruto Mostra Seu Novo Poder Para Os Sannin' };
   var exploreFilter = 'todas';
 
-  function thumbUrl(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+  // Capas proprias 16:9 (frames reais dos episodios + imagem da
+  // Obsidiana), sem as barras pretas da miniatura do YouTube.
+  var COVERS = {
+    '7rkmwVpvqts': 'assets/ep01.jpg',
+    '5VxmJsCsSHE': 'assets/ep02.jpg',
+    '2vnzp48STyY': 'assets/ep03.jpg',
+    'ZPKXA4qT7GM': 'assets/ep04.jpg',
+    'u69bcxmZf1M': 'assets/ep05.jpg',
+    '1p02XfMLLkc': 'assets/ep06.jpg',
+    '7tbM-56fLKI': 'assets/ep07.jpg',
+    'yybGfr1PIVU': 'assets/ep08.jpg',
+    'NGZPkYiIUJY': 'assets/ep09.jpg',
+    'ecPNY75sWfg': 'assets/obsidiana.jpg'
+  };
+  function ytThumbUrl(id) {
+    // mqdefault e 320x180 (16:9, sem barras pretas).
+    return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+  }
+  function thumbUrl(id) { return COVERS[id] || ytThumbUrl(id); }
+  function setCover(img, id) {
+    img.src = thumbUrl(id);
+    img.onerror = function () {
+      if (COVERS[id] && img.src.indexOf('ytimg') === -1) {
+        img.src = ytThumbUrl(id);
+      } else {
+        img.style.display = 'none';
+      }
+    };
+  }
   function seriesById(id) {
     for (var i = 0; i < SERIES.length; i++) if (SERIES[i].id === id) return SERIES[i];
     return null;
@@ -1226,10 +1260,9 @@
   function makeThumb(id, showPlay, overlayTitle) {
     var t = el('div', 'thumb');
     var img = el('img');
-    img.src = thumbUrl(id);
+    setCover(img, id);
     img.alt = '';
     img.loading = 'lazy';
-    img.onerror = function () { img.style.display = 'none'; };
     t.appendChild(img);
     if (showPlay) t.appendChild(el('span', 'play', '▶'));
     if (overlayTitle) t.appendChild(el('span', 'thumb-title', overlayTitle));
@@ -1348,10 +1381,9 @@
     var card = el('div', 'poster-card');
     var poster = el('div', 'poster');
     var img = el('img');
-    img.src = thumbUrl(s.poster);
+    setCover(img, s.poster);
     img.alt = '';
     img.loading = 'lazy';
-    img.onerror = function () { img.style.display = 'none'; };
     poster.appendChild(img);
     poster.appendChild(el('div', 'shade'));
     var item = seriesFavItem(s.id);
@@ -1400,9 +1432,8 @@
     var slide = slides[heroIndex];
     hero.innerHTML = '';
     var img = el('img', 'bg');
-    img.src = thumbUrl(slide.img);
+    setCover(img, slide.img);
     img.alt = '';
-    img.onerror = function () { img.style.display = 'none'; };
     hero.appendChild(img);
     hero.appendChild(el('div', 'shade'));
     var content = el('div', 'content');
@@ -1640,9 +1671,8 @@
 
     var hero = el('div', 'series-hero');
     var img = el('img', 'bg');
-    img.src = thumbUrl(s.poster);
+    setCover(img, s.poster);
     img.alt = '';
-    img.onerror = function () { img.style.display = 'none'; };
     hero.appendChild(img);
     hero.appendChild(el('div', 'shade'));
     var back = el('button', 'back-btn', '←');
@@ -1837,15 +1867,19 @@
       box.appendChild(row);
     });
   }
-  function renderGuia() {
-    var box = document.getElementById('guia-comecar');
+  function fillGuia(box) {
     if (!box) return;
     box.innerHTML = '';
+    var cover = el('img', 'guide-cover');
+    setCover(cover, EPISODES.naruto[0].id);
+    cover.alt = '';
+    cover.loading = 'lazy';
+    box.appendChild(cover);
     box.appendChild(el('p', null,
       'Novo na Miraium? Siga esta ordem para não se perder na história:'));
     var steps = [
       { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a 9',
-        text: 'A temporada completa, do retorno de Naruto ao passado até o Exame Chunin. Todos são história principal, sem filler.',
+        text: 'Assista nesta ordem: E1–E2 O retorno, E3–E5 A ponte e o Sábio, E6–E7 O acordo, E8–E9 Exame Chunin. Todos são história principal, sem filler.',
         action: function () { openEpisode('naruto', EPISODES.naruto[0]); } },
       { n: '2', title: 'Protocolo Obsidiana — trailer oficial',
         text: 'Nosso anime original de fantasia sombria steampunk. O Episódio 1, “O Erro de Cálculo”, está em produção.',
@@ -1864,6 +1898,10 @@
       b.onclick = step.action;
       box.appendChild(b);
     });
+  }
+  function renderGuia() {
+    fillGuia(document.getElementById('guia-comecar'));
+    fillGuia(document.getElementById('guia-conta'));
   }
   function fanStats() {
     var list = continueList();
