@@ -522,6 +522,13 @@
   .comment-replies { margin-left:53px; }
   .comment-replies .comment { border-bottom:none; padding:10px 0 2px; }
   .comments-empty, .comments-note { color:#c9c9d4; font-size:15.5px; line-height:1.5; padding:14px 0; }
+  .visitor-stats { display:flex; gap:10px; margin:6px 0 2px; }
+  .visitor-stat { flex:1; text-align:center; background:#1c122e;
+    border:1px solid #3b2a5e; border-radius:12px; padding:14px 6px; }
+  .visitor-stat-value { font-size:34px; font-weight:900; color:#fff;
+    line-height:1.1; }
+  .visitor-stat-label { font-size:15px; font-weight:700;
+    color:#c4b5fd; margin-top:4px; }
 
   /* ===== Pacote 4.3: boas-vindas, privacidade, admin, acessibilidade ===== */
   .welcome-card { margin:14px 16px 4px; padding:20px; border-radius:16px;
@@ -737,7 +744,7 @@
 <div class="topbar">
   <img class="logo" src="icon.png" alt="Logo da Miraium">
   <div class="brand">MIRA<span>IUM</span></div>
-  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
+  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
   <button class="icon-btn" aria-label="Buscar" onclick="location.hash='explorar'">⌕</button>
 </div>
 
@@ -930,9 +937,9 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
-    <p>Última atualização: versão 5.0.</p>
+    <p>Última atualização: versão 5.1.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
-    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app</a>
+    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk">⬇ Baixar o app</a>
     <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
 
@@ -1011,28 +1018,18 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
-  // ---------- Novidades da ultima atualizacao (5.0) ----------
+  // ---------- Novidades da ultima atualizacao (5.1) ----------
   // UNICO lugar da descricao da versao atual, mostrada em
   // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
   // versao + itens pelos da versao nova (apagar os anteriores,
   // sem acumular historico). O aviso de atualizacao mostra SO
   // o numero da versao, sem descricao (pedido do Luciano).
   var LAST_UPDATE = {
-    version: '5.0',
+    version: '5.1',
     items: [
-      'Níveis de fã rebalanceados para o longo prazo: o XP por ' +
-        'ação ficou menor e cada nível pede mais dedicação.',
-      'Novo código de convite: indique um amigo e ganhe a maior ' +
-        'recompensa (+60 XP no 1º amigo) quando ele entrar e ' +
-        'resgatar seu código; ele ganha +15 XP de boas-vindas.',
-      'Novos avatares originais da Miraium e fundos de perfil ' +
-        'com cenários: toque no lápis sobre sua foto para abrir ' +
-        'a página de edição de avatar, moldura e fundo.',
-      'Toque na estrelinha no topo do fundo do perfil para ' +
-        'ver e escolher seus favoritos.',
-      'Suas medalhas conquistadas continuam suas. O XP é ' +
-        'recalculado pelas suas ações reais na nova tabela, então ' +
-        'o nível pode mudar nesta atualização.'
+      'Melhorias internas de estabilidade.',
+      'Contador de visitantes para administradores na página ' +
+        'de Moderação, separado entre app e site.'
     ]
   };
 
@@ -3227,7 +3224,7 @@
     } else {
       appRows.push(accountRow('📱', 'Baixar o app Android (grátis)',
         'Baixa direto: toque no arquivo e aceite a permissão do Android', null,
-        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk'));
+        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk'));
     }
     accountGroup(box, 'App', appRows);
     accountGroup(box, 'Ajuda e sobre', [
@@ -4299,7 +4296,7 @@
   // ATENCAO: a cada nova versao do app, atualizar este link e os botoes
   // de download do HTML para a nova release (vX.Y/Miraium-X.Y.apk).
   var APP_DOWNLOAD_URL =
-    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk';
+    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk';
 
   // ----- Moderacao exclusiva de administradores (4.9) -----
   // Raiz fixos: so eles adicionam/removem administradores.
@@ -4549,6 +4546,128 @@
       row.appendChild(el('span', 'admin-badge', badge));
     }
     return row;
+  }
+  // ----- Contador de visitantes (5.1) -----
+  // 1 visita por aparelho/navegador por dia, separada por
+  // fonte (app/site). Documento unico stats/visitors no
+  // Firestore; leitura so de administrador (regras em
+  // firestore.rules). Contar nao exige login e e silencioso
+  // para o visitante: se a escrita falhar (ex.: regras novas
+  // ainda nao publicadas), o dia NAO e marcado no aparelho e
+  // tenta de novo na proxima abertura. A escrita e increment
+  // com merge, sem leitura previa (visitante nao le o
+  // documento); increment(0) na outra fonte faz o documento
+  // nascer completo (total/app/site/updatedAt).
+  var VISITOR_SOURCE = 'site';
+  var visitorCountStarted = false;
+  var visitorStats = { total: null, app: null, site: null,
+    loading: false, loaded: false, error: '', checkedAt: 0,
+    forUid: '' };
+  function visitorDayKey() {
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return 'miraium_visitor_' + VISITOR_SOURCE + '_' +
+      d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' +
+      (day < 10 ? '0' : '') + day;
+  }
+  function countVisitorOnce() {
+    if (visitorCountStarted || !fbDb) return;
+    visitorCountStarted = true;
+    var key = visitorDayKey();
+    if (storeGet(key, false)) return;
+    var inc = firebase.firestore.FieldValue.increment;
+    var data = {
+      total: inc(1),
+      app: inc(VISITOR_SOURCE === 'app' ? 1 : 0),
+      site: inc(VISITOR_SOURCE === 'site' ? 1 : 0),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    fbDb.collection('stats').doc('visitors')
+      .set(data, { merge: true })
+      .then(function () { storeSet(key, true); })
+      .catch(function () {
+        // Silencioso: sem marcar o dia, tenta na proxima abertura.
+      });
+  }
+  function loadVisitorStats(force) {
+    if (!fbDb || !isAdminUser()) return;
+    var uid = fbUser.uid;
+    if (visitorStats.loading && visitorStats.forUid === uid) return;
+    if (!force && visitorStats.forUid === uid &&
+        visitorStats.checkedAt &&
+        Date.now() - visitorStats.checkedAt < 15000) return;
+    visitorStats.loading = true;
+    visitorStats.forUid = uid;
+    fbDb.collection('stats').doc('visitors').get()
+      .then(function (doc) {
+        if (!fbUser || fbUser.uid !== uid) return;
+        var d = doc.exists ? (doc.data() || {}) : {};
+        visitorStats.total = Number(d.total) || 0;
+        visitorStats.app = Number(d.app) || 0;
+        visitorStats.site = Number(d.site) || 0;
+        visitorStats.loaded = true;
+        visitorStats.error = '';
+      })
+      .catch(function (err) {
+        if (!fbUser || fbUser.uid !== uid) return;
+        visitorStats.loaded = false;
+        visitorStats.error =
+          (err && err.code === 'permission-denied')
+          ? 'O servidor ainda não liberou o contador. Pode ' +
+            'faltar publicar as regras novas do Firestore ' +
+            '(arquivo firestore.rules) no Firebase Console. ' +
+            'Depois de publicar, toque em atualizar.'
+          : 'Não deu para carregar os visitantes: ' +
+            fbErrorText(err);
+      })
+      .then(function () {
+        if (fbUser && fbUser.uid === uid) {
+          visitorStats.loading = false;
+          visitorStats.checkedAt = Date.now();
+          renderAdmin();
+        }
+      });
+  }
+  function visitorStatNode(label, value) {
+    var box = el('div', 'visitor-stat');
+    box.appendChild(el('div', 'visitor-stat-value',
+      (value === null || value === undefined)
+        ? '—' : String(value)));
+    box.appendChild(el('div', 'visitor-stat-label', label));
+    return box;
+  }
+  function renderVisitorCard() {
+    var card = el('div', 'card');
+    card.appendChild(el('h3', null, '👁 Visitantes'));
+    if (!isAdminUser()) {
+      card.appendChild(el('p', 'comments-note',
+        '⚠ Confirme seu e-mail para ver o contador de ' +
+        'visitantes. Só administradores com e-mail confirmado ' +
+        'veem os números.'));
+      return card;
+    }
+    loadVisitorStats(false);
+    var row = el('div', 'visitor-stats');
+    row.appendChild(visitorStatNode('Total', visitorStats.total));
+    row.appendChild(visitorStatNode('📱 App', visitorStats.app));
+    row.appendChild(visitorStatNode('🌐 Site', visitorStats.site));
+    card.appendChild(row);
+    if (visitorStats.error) {
+      card.appendChild(el('p', 'comments-note',
+        visitorStats.error));
+    } else if (visitorStats.loading && !visitorStats.loaded) {
+      card.appendChild(el('p', 'comments-note', 'Carregando…'));
+    }
+    card.appendChild(el('p', 'comments-note',
+      '1 visita por aparelho por dia, contando desde que o ' +
+      'contador foi ligado.'));
+    var refresh = el('button', 'btn block ghost',
+      visitorStats.loading
+        ? 'Carregando…' : '🔄 Atualizar visitantes');
+    refresh.disabled = visitorStats.loading;
+    refresh.onclick = function () { loadVisitorStats(true); };
+    card.appendChild(refresh);
+    return card;
   }
   function renderAdminManagement() {
     var card = el('div', 'card');
@@ -5232,6 +5351,7 @@
     if (!box) return;
     box.innerHTML = '';
     if (!isAdminCandidate()) return;
+    box.appendChild(renderVisitorCard());
     box.appendChild(renderAdminManagement());
     var card = el('div', 'card');
     card.appendChild(el('h3', null, '💬 Comentários'));
@@ -5283,6 +5403,7 @@
       fbAuth = firebase.auth();
       fbDb = firebase.firestore();
       fbReady = true;
+      countVisitorOnce();
       if (fbAuth.setPersistence && firebase.auth.Auth &&
           firebase.auth.Auth.Persistence) {
         fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
@@ -5302,6 +5423,9 @@
           adminListCheckedAt = 0;
           adminComments = [];
           adminError = '';
+          visitorStats = { total: null, app: null, site: null,
+            loading: false, loaded: false, error: '',
+            checkedAt: 0, forUid: '' };
           inviteState = { uid: '', code: '', redemptions: 0,
             redeemed: false, loaded: false, loading: false,
             error: '' };
