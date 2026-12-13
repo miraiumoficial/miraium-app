@@ -80,6 +80,28 @@
   }
   .bookmark-btn.on { background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff; }
 
+  /* Marcador da Minha Lista: icone SVG proprio (sem emoji) */
+  .bm-ico { display:inline-flex; align-items:center; justify-content:center; line-height:0; color:inherit; }
+  .bm-ico svg { width:24px; height:24px; display:block; }
+  .bm-ico .bm-shape { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; }
+  .bm-ico .bm-mark { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .bm-ico.on .bm-shape { fill:url(#bmGrad); stroke:#e9d5ff; }
+  .bm-ico.on .bm-mark { stroke:#fff; }
+  .bookmark-btn, .fav-btn { display:flex; align-items:center; justify-content:center; }
+  .bookmark-btn .bm-ico svg { width:27px; height:27px; }
+  .fav-btn .bm-ico svg { width:21px; height:21px; }
+  nav.bottom a .ico .bm-ico svg { width:24px; height:24px; margin:0 auto; }
+  nav.bottom a.active .bm-ico .bm-shape { fill:url(#bmGrad); stroke:#e9d5ff; }
+  .menu-item .ico { display:flex; align-items:center; justify-content:center; }
+  .menu-item .bm-ico { color:#c4b5fd; }
+  .menu-item .bm-ico svg { width:26px; height:26px; }
+  #sheet button.opt .ico { display:flex; align-items:center; justify-content:center; }
+  #sheet button.opt .bm-ico { color:#c4b5fd; }
+  .lista-empty .big { color:#fff; }
+  .lista-empty .big .bm-ico svg { width:38px; height:38px; }
+  .lista-empty .big .bm-ico .bm-shape { fill:rgba(255,255,255,.22); stroke:#fff; }
+  .lista-empty .big .bm-ico .bm-mark { stroke:#fff; }
+
   /* Fileiras horizontais */
   .row {
     display: flex; gap: 12px; overflow-x: auto; padding: 2px 16px 14px;
@@ -467,6 +489,7 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs></svg>
 
 <div class="topbar">
   <img class="logo" src="logo.png" alt="Logo da Miraium">
@@ -566,13 +589,13 @@
 
   <h2 class="section-title">Minha área</h2>
   <button class="menu-item" onclick="location.hash='lista'">
-    <span class="ico">🔖</span><span class="grow">Minha Lista<small>Séries que você guardou</small></span><span>›</span>
+    <span class="ico"><span class="bm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bm-shape" d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></span></span><span class="grow">Minha Lista<small>Séries que você guardou</small></span><span>›</span>
   </button>
   <button class="menu-item" onclick="location.hash='downloads'">
     <span class="ico">⬇</span><span class="grow">Downloads<small>Baixar os MP4 dos episódios</small></span><span>›</span>
   </button>
   <a class="menu-item" href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">
-    <span class="ico">🔔</span><span class="grow">Episódio novo<small>Inscreva-se no canal do YouTube e ative o sininho por lá</small></span><span>›</span>
+    <span class="ico"><span class="bm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bm-shape" d="M6 16v-5a6 6 0 1 1 12 0v5l1.6 3.2H4.4z"/><path class="bm-mark" d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span></span><span class="grow">Episódio novo<small>Inscreva-se no canal do YouTube e ative o sininho por lá</small></span><span>›</span>
   </a>
 
   <h2 class="section-title">Redes oficiais</h2>
@@ -653,7 +676,7 @@
 
 <nav class="bottom">
   <a href="#inicio" data-nav="inicio"><span class="ico">⌂</span>Início</a>
-  <a href="#lista" data-nav="lista"><span class="ico">🔖</span>Minha Lista</a>
+  <a href="#lista" data-nav="lista"><span class="ico"><span class="bm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bm-shape" d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></span></span>Minha Lista</a>
   <a href="#downloads" data-nav="downloads"><span class="ico">⬇</span>Downloads</a>
   <a href="#explorar" data-nav="explorar"><span class="ico">▦</span>Explorar</a>
   <a href="#conta" data-nav="conta"><span class="ico">◎</span>Conta</a>
@@ -1321,6 +1344,20 @@
     if (text != null) e.textContent = text;
     return e;
   }
+
+  // Icone de marcador da Minha Lista desenhado em SVG, no padrao
+  // roxo do app: contorno com + fora da lista, gradiente
+  // violeta->magenta com check dentro da lista. Nada de emoji.
+  function bookmarkIcon(on) {
+    var s = el('span', 'bm-ico' + (on ? ' on' : ''));
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24" focusable="false">' +
+      '<path class="bm-shape" d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>' +
+      '<path class="bm-mark" d="' +
+      (on ? 'm9.2 10.4 2 2 3.8-4.4' : 'M12 7.2v5.6M9.2 10h5.6') +
+      '"/></svg>';
+    return s;
+  }
   function makeThumb(id, showPlay, overlayTitle) {
     var t = el('div', 'thumb');
     var img = el('img');
@@ -1341,7 +1378,13 @@
     sheet.appendChild(el('h3', null, title));
     options.forEach(function (opt) {
       var b = el('button', 'opt');
-      b.appendChild(el('span', 'ico', opt.icon));
+      var ico = el('span', 'ico');
+      if (opt.icon === 'bookmark-on' || opt.icon === 'bookmark-off') {
+        ico.appendChild(bookmarkIcon(opt.icon === 'bookmark-on'));
+      } else {
+        ico.textContent = opt.icon;
+      }
+      b.appendChild(ico);
       b.appendChild(el('span', null, opt.label));
       b.onclick = function () { closeSheet(); opt.action(); };
       sheet.appendChild(b);
@@ -1354,7 +1397,7 @@
     var item = seriesId ? seriesFavItem(seriesId) : null;
     if (item) {
       options.push({
-        icon: '🔖',
+        icon: isFav(item.key) ? 'bookmark-on' : 'bookmark-off',
         label: isFav(item.key) ? 'Remover série da Minha Lista' : 'Adicionar série à Minha Lista',
         action: function () { toggleFav(item); }
       });
@@ -1451,8 +1494,8 @@
     poster.appendChild(img);
     poster.appendChild(el('div', 'shade'));
     var item = seriesFavItem(s.id);
-    var fav = el('button', 'fav-btn' + (isFav(item.key) ? ' on' : ''),
-      isFav(item.key) ? '🔖' : '+');
+    var fav = el('button', 'fav-btn' + (isFav(item.key) ? ' on' : ''));
+    fav.appendChild(bookmarkIcon(isFav(item.key)));
     fav.setAttribute('aria-label', 'Minha Lista');
     fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(item); };
     poster.appendChild(fav);
@@ -1510,7 +1553,8 @@
     row.appendChild(play);
     var item = seriesFavItem(slide.seriesId);
     if (item) {
-      var bm = el('button', 'bookmark-btn' + (isFav(item.key) ? ' on' : ''), '🔖');
+      var bm = el('button', 'bookmark-btn' + (isFav(item.key) ? ' on' : ''));
+      bm.appendChild(bookmarkIcon(isFav(item.key)));
       bm.setAttribute('aria-label', 'Minha Lista');
       bm.title = 'Adicionar a série ' + item.title + ' à Minha Lista';
       bm.onclick = function () { toggleFav(item); };
@@ -1792,7 +1836,8 @@
     playBtn.style.flex = '1';
     btnRow.appendChild(playBtn);
     var favItem = seriesFavItem(s.id);
-    var bm = el('button', 'bookmark-btn' + (isFav(favItem.key) ? ' on' : ''), '🔖');
+    var bm = el('button', 'bookmark-btn' + (isFav(favItem.key) ? ' on' : ''));
+    bm.appendChild(bookmarkIcon(isFav(favItem.key)));
     bm.setAttribute('aria-label', 'Minha Lista');
     bm.onclick = function () { toggleFav(favItem); };
     btnRow.appendChild(bm);
@@ -1859,11 +1904,13 @@
     var favs = getFavs();
     if (!favs.length) {
       var empty = el('div', 'empty lista-empty');
-      empty.appendChild(el('div', 'big', '🔖'));
+      var emptyIcon = el('div', 'big');
+      emptyIcon.appendChild(bookmarkIcon(true));
+      empty.appendChild(emptyIcon);
       empty.appendChild(el('h3', null, 'Sua lista está vazia'));
       empty.appendChild(el('p', null,
         'Guarde suas séries aqui para voltar rápido e continuar de onde parou. ' +
-        'Toque no marcador 🔖 de uma série no Início ou em Explorar.'));
+        'Toque no marcador roxo de uma série no Início ou em Explorar.'));
       var btn = el('button', 'btn', 'Explorar séries');
       btn.style.marginTop = '18px';
       btn.onclick = function () { location.hash = 'explorar'; };
@@ -1902,7 +1949,8 @@
       thumb.appendChild(el('div', 'shade'));
       thumb.appendChild(el('span', 'lista-tag',
         s.id === 'obsidiana' ? 'EM BREVE' : 'SÉRIE'));
-      var fav = el('button', 'fav-btn on', '🔖');
+      var fav = el('button', 'fav-btn on');
+      fav.appendChild(bookmarkIcon(true));
       fav.setAttribute('aria-label', 'Remover ' + s.title + ' da Minha Lista');
       fav.title = 'Remover da Minha Lista';
       fav.onclick = function (ev) { ev.stopPropagation(); toggleFav(f); };
