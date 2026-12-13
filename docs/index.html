@@ -546,6 +546,41 @@
   nav.bottom a { min-height:56px; }
   button:focus-visible, a:focus-visible, input:focus-visible,
   textarea:focus-visible { outline:3px solid #67e8f9; outline-offset:2px; }
+
+  /* ===== Conta reorganizada + Configurações (4.6) ===== */
+  .conta-hero { margin:16px 16px 12px; padding:28px 20px 22px; text-align:center;
+    border-radius:20px; border:1px solid #8b5cf6;
+    background:linear-gradient(160deg,#6d28d9 0%,#8b5cf6 42%,#d946ef 100%);
+    box-shadow:0 10px 30px rgba(139,92,246,.35); }
+  .conta-hero .hero-avatar { width:92px; height:92px; margin:0 auto 12px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:42px; font-weight:900; color:#6d28d9; background:#fff;
+    border:3px solid rgba(255,255,255,.75); box-shadow:0 6px 22px rgba(0,0,0,.35); }
+  .conta-hero h2 { color:#fff; font-size:27px; line-height:1.2; overflow-wrap:anywhere; }
+  .conta-hero p { color:#f5e8ff; font-size:15.5px; line-height:1.45; margin-top:5px;
+    overflow-wrap:anywhere; }
+  .conta-hero .sync-status { color:#fff; font-weight:700; }
+  .conta-resumo { display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+    margin:0 16px 6px; }
+  .conta-resumo .resumo-item { background:#17171e; border:1px solid #2e2145;
+    border-radius:14px; padding:12px 4px; text-align:center; min-height:74px; }
+  .conta-resumo .n { color:#fff; font-size:21px; font-weight:900; line-height:1.15; }
+  .conta-resumo .l { color:#c9c9d4; font-size:12px; line-height:1.3; margin-top:3px; }
+  .account-group-title { margin:24px 16px 8px; color:#c4b5fd; font-size:14px;
+    font-weight:900; letter-spacing:1.2px; text-transform:uppercase; }
+  .account-menu .menu-item { min-height:64px; margin-bottom:8px; }
+  .account-menu .menu-item .chev { color:#a78bfa; font-size:26px; font-weight:400; }
+  .account-menu .menu-item .ico { flex:0 0 34px; text-align:center; }
+  .subpage-head { padding:16px 16px 2px; }
+  .subpage-head .btn { min-height:52px; }
+  .subpage-head h2 { color:#fff; font-size:28px; margin-top:14px; }
+  .subpage-head p { color:#c9c9d4; font-size:15.5px; line-height:1.5; margin-top:5px; }
+  @media (min-width:900px) {
+    .conta-hero { margin:24px 48px 14px; }
+    .conta-resumo { margin:0 48px 8px; }
+    .account-group-title { margin:28px 48px 10px; }
+    .subpage-head { padding:22px 48px 2px; }
+  }
 </style>
 </head>
 <body>
@@ -629,45 +664,55 @@
   <div id="downloads-content"></div>
 </section>
 
-<!-- CONTA -->
+<!-- CONTA (reorganizada na 4.6: limpa, com linhas agrupadas) -->
 <section class="view" id="view-conta">
-  <div class="profile">
-    <img src="icon.png" alt="Logo da Miraium">
-    <div>
-      <h2>Miraium</h2>
-      <p>Sua conta, seu progresso e os comentários da comunidade</p>
-    </div>
-  </div>
-
+  <div id="conta-hero"></div>
   <div id="conta-auth"></div>
+  <div id="conta-resumo"></div>
+  <div id="conta-menu"></div>
+</section>
 
-  <div id="conta-admin"></div>
-
+<section class="view" id="view-perfil">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🏅 Perfil e medalhas</h2>
+    <p>Seu nome de fã, suas estatísticas e as medalhas que você já desbloqueou.</p>
+  </div>
   <div id="conta-perfil"></div>
 
-  <h2 class="section-title">🧭 Por onde começar</h2>
+</section>
+<section class="view" id="view-configuracoes">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>⚙️ Configurações</h2>
+    <p>Avisos, reprodução, privacidade e exclusão da conta — tudo num lugar só.</p>
+  </div>
+  <div id="conta-config"></div>
+  <h3 class="account-group-title">Conta e privacidade</h3>
+  <div class="account-menu">
+    <button class="menu-item" onclick="location.hash='privacidade'">
+      <span class="ico" aria-hidden="true">🔒</span><span class="grow">Privacidade e termos<small>O que a Miraium guarda e seus direitos</small></span><span class="chev">›</span>
+    </button>
+  </div>
+  <div id="config-delete"></div>
+
+</section>
+<section class="view" id="view-guia">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🧭 Por onde começar</h2>
+    <p>A ordem certa para assistir sem se perder na história.</p>
+  </div>
   <div class="card" id="guia-conta"></div>
 
-  <div id="conta-config"></div>
-
-  <h2 class="section-title">Minha área</h2>
-  <button class="menu-item" onclick="location.hash='lista'">
-    <span class="ico"><span class="bm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bm-shape" d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></span></span><span class="grow">Minha Lista<small>Séries que você guardou</small></span><span>›</span>
-  </button>
-  <button class="menu-item" onclick="location.hash='downloads'">
-    <span class="ico">⬇</span><span class="grow">Downloads<small>Baixar os MP4 dos episódios</small></span><span>›</span>
-  </button>
-  <a class="menu-item" href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">
-    <span class="ico"><span class="bm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bm-shape" d="M6 16v-5a6 6 0 1 1 12 0v5l1.6 3.2H4.4z"/><path class="bm-mark" d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span></span><span class="grow">Episódio novo<small>Inscreva-se no canal do YouTube e ative o sininho por lá</small></span><span>›</span>
-  </a>
-
-  <button class="menu-item" onclick="indicarMiraium()">
-    <span class="ico" aria-hidden="true">📣</span><span class="grow">Indicar a Miraium<small>Compartilhe o site e o app com um amigo</small></span><span>›</span>
-  </button>
-
-  <h2 class="section-title">Redes oficiais</h2>
+</section>
+<section class="view" id="view-redes">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🌐 Redes oficiais</h2>
+    <p>Siga a Miraium para não perder nenhum episódio, meme ou curiosidade.</p>
+  </div>
   <div class="pad" style="padding-top:0">
-    <p class="text">Siga a Miraium para não perder nenhum episódio, meme ou curiosidade.</p>
     <a class="btn block youtube" href="https://www.youtube.com/@Miraium.oficial">YouTube<small>@Miraium.oficial — episódios completos</small></a>
     <a class="btn block instagram" href="https://www.instagram.com/miraium.oficial/">Instagram<small>@miraium.oficial — vídeos curtos, memes e curiosidades</small></a>
     <a class="btn block tiktok" href="https://www.tiktok.com/@.miraium">TikTok<small>@.miraium — episódios em vídeo curto</small></a>
@@ -679,7 +724,15 @@
   </div>
 
 
-  <h2 class="section-title">Privacidade e termos</h2>
+  
+</section>
+<section class="view" id="view-privacidade">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🔒 Privacidade e termos</h2>
+    <p>O que a Miraium guarda, onde fica e quais são os seus direitos.</p>
+  </div>
+
   <div class="card privacy-card" id="privacidade">
     <h3>O que a Miraium guarda</h3>
     <p>Sem conta, seu progresso, Minha Lista, avaliações e configurações ficam salvos só neste aparelho ou navegador. Com conta, guardamos seu nome de fã, e-mail, progresso, Minha Lista, avaliações, configurações e os comentários que você publica, para sincronizar entre celular e computador. Não vendemos seus dados e não mostramos anúncios próprios.</p>
@@ -688,12 +741,20 @@
     <h3>Comentários são públicos</h3>
     <p>Seu nome de fã e o texto dos comentários aparecem para todo mundo, no app e no site. Não publique dados pessoais, spam, ofensas, links suspeitos nem spoiler sem marcar a opção de spoiler. Comentários podem ser apagados pela moderação.</p>
     <h3>Seus direitos e exclusão</h3>
-    <p>Você pode sair da conta a qualquer momento e, estando logado(a), usar “Excluir minha conta e meus dados” na aba Conta para apagar a conta, os dados sincronizados e seus comentários. Curtidas suas em comentários de outras pessoas podem permanecer apenas como contagem anônima. Para pedir acesso, correção ou exclusão, ou tirar dúvidas, fale com <a href="mailto:miraium.oficial@gmail.com">miraium.oficial@gmail.com</a>.</p>
+    <p>Você pode sair da conta a qualquer momento e, estando logado(a), usar “Excluir minha conta e meus dados” em Conta → Configurações para apagar a conta, os dados sincronizados e seus comentários. Curtidas suas em comentários de outras pessoas podem permanecer apenas como contagem anônima. Para pedir acesso, correção ou exclusão, ou tirar dúvidas, fale com <a href="mailto:miraium.oficial@gmail.com">miraium.oficial@gmail.com</a>.</p>
     <h3>Termos de uso</h3>
     <p>A Miraium é um projeto de fã, sem fins lucrativos. Use a conta só para você, não tente invadir contas nem abusar do serviço e respeite a comunidade. Podemos suspender contas que quebrarem estas regras e alterar estes textos; mudanças importantes serão avisadas no app ou no site.</p>
   </div>
 
-  <h2 class="section-title">Sobre</h2>
+  
+</section>
+<section class="view" id="view-sobre">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>💜 Sobre a Miraium</h2>
+    <p>O projeto, as séries e a versão que você está usando.</p>
+  </div>
+
   <div class="pad" style="padding-top:0">
     <p class="text">A Miraium é um canal de anime feito por fã, com episódios curtos, memes e curiosidades todos os dias.</p>
     <p class="text">Aqui você acompanha <strong>Naruto Volta ao Passado</strong>, série de fã sem fins lucrativos, e o <strong>Protocolo Obsidiana</strong>, anime original da Miraium.</p>
@@ -704,8 +765,17 @@
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
     <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
   </div>
-</section>
 
+</section>
+<section class="view" id="view-moderacao">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🛡 Moderação</h2>
+    <p>Comentários denunciados e recentes de todos os episódios. Só você vê esta área.</p>
+  </div>
+  <div id="conta-admin"></div>
+
+</section>
 <div id="ptr" aria-hidden="true">
   <div class="ptr-pill"><span id="ptr-icon">↓</span><span id="ptr-text">Puxe para atualizar</span></div>
 </div>
@@ -2187,34 +2257,195 @@
     if (min < 60) return min + ' min';
     return Math.floor(min / 60) + 'h ' + (min % 60) + 'min';
   }
-  function renderConta() {
+  // ---------- Conta reorganizada + Configuracoes (4.6) ----------
+  // A aba Conta ficou limpa: topo com avatar/nome, resumo compacto
+  // e linhas agrupadas. Perfil/medalhas, guia, redes, privacidade,
+  // sobre, moderacao e configuracoes moram em paginas proprias.
+  function medalList(stats) {
+    return [
+      { ico: '🌱', title: 'Primeiro episódio', req: 'Conclua 1 episódio',
+        ok: stats.done >= 1 },
+      { ico: '🍿', title: 'Maratonista', req: 'Conclua 5 episódios',
+        ok: stats.done >= 5 },
+      { ico: '🏆', title: 'Temporada completa', req: 'Conclua os 9 episódios',
+        ok: stats.done >= 9 },
+      { ico: '⬇', title: 'Offline', req: 'Baixe 3 episódios para assistir sem internet',
+        ok: stats.downloaded >= 3 },
+      { ico: '💜', title: 'Fã da Obsidiana', req: 'Visite a série Protocolo Obsidiana',
+        ok: stats.obsidiana }
+    ];
+  }
+  function renderContaHero() {
+    var box = document.getElementById('conta-hero');
+    if (!box) return;
+    box.innerHTML = '';
+    var hero = el('div', 'conta-hero');
+    hero.appendChild(el('div', 'hero-avatar', initialOf(fanName())));
+    hero.appendChild(el('h2', null, fbUser ? fanName() :
+      (storeGet('miraium_profile_name', '') || 'Sua conta Miraium')));
+    hero.appendChild(el('p', null, fbUser ? (fbUser.email || '') :
+      'Entre ou crie sua conta para sincronizar o progresso e comentar.'));
+    if (fbUser) {
+      var st = el('p', 'sync-status'); st.id = 'sync-status';
+      st.textContent = syncStatusText ||
+        'Progresso, Minha Lista, estrelas e medalhas salvos na conta ✓';
+      hero.appendChild(st);
+    }
+    box.appendChild(hero);
+  }
+  function renderContaResumo() {
+    var box = document.getElementById('conta-resumo');
+    if (!box) return;
+    var stats = fanStats();
+    var medalsOn = medalList(stats).filter(function (m) { return m.ok; }).length;
+    box.innerHTML = '';
+    var grid = el('div', 'conta-resumo');
+    [[String(stats.done), 'concluídos'],
+     [String(stats.doing), 'em andamento'],
+     [String(stats.downloaded), 'offline'],
+     [medalsOn + '/5', 'medalhas']
+    ].forEach(function (pair) {
+      var item = el('div', 'resumo-item');
+      item.appendChild(el('div', 'n', pair[0]));
+      item.appendChild(el('div', 'l', pair[1]));
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+  }
+  function accountRow(icon, title, sub, action, href) {
+    var row = el(href ? 'a' : 'button', 'menu-item');
+    if (href) { row.href = href; row.target = '_blank'; row.rel = 'noopener'; }
+    var ico = el('span', 'ico');
+    ico.setAttribute('aria-hidden', 'true');
+    if (icon === 'bookmark') {
+      ico.innerHTML = '<span class="bm-ico"><svg viewBox="0 0 24 24" focusable="false">' +
+        '<path class="bm-shape" d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg></span>';
+    } else ico.textContent = icon;
+    row.appendChild(ico);
+    var grow = el('span', 'grow', title);
+    if (sub) grow.appendChild(el('small', null, sub));
+    row.appendChild(grow);
+    row.appendChild(el('span', 'chev', '›'));
+    if (action) row.onclick = action;
+    return row;
+  }
+  function accountGroup(box, title, rows) {
+    if (!rows.length) return;
+    box.appendChild(el('h3', 'account-group-title', title));
+    rows.forEach(function (r) { box.appendChild(r); });
+  }
+  function goHash(hash) { return function () { location.hash = hash; }; }
+  function sairDaConta() {
+    if (fbAuth) fbAuth.signOut();
+    showToast('Você saiu. Seu progresso continua neste aparelho.');
+  }
+  function redefinirSenhaConta() {
+    if (!fbUser || !fbAuth) return;
+    var providers = (fbUser.providerData || []).map(function (p) {
+      return p.providerId;
+    });
+    if (providers.indexOf('password') === -1) {
+      showToast('Sua conta entra com Google: a senha é a da sua conta Google.');
+      return;
+    }
+    if (!confirm('Enviar um e-mail para ' + fbUser.email +
+        ' para você criar uma senha nova?')) return;
+    fbAuth.sendPasswordResetEmail(fbUser.email)
+      .then(function () {
+        showToast('E-mail enviado! Confira também o spam.');
+      })
+      .catch(function (err) { showToast(fbErrorText(err)); });
+  }
+  function renderContaMenu() {
+    var box = document.getElementById('conta-menu');
+    if (!box) return;
+    box.innerHTML = '';
+    box.className = 'account-menu';
+    var minhaArea = [
+      accountRow('🏅', 'Perfil e medalhas',
+        'Nome de fã, estatísticas e conquistas', goHash('perfil')),
+      accountRow('bookmark', 'Minha Lista', 'Séries que você guardou',
+        goHash('lista')),
+      accountRow('⬇', 'Downloads',
+        IS_ANDROID_APP ? 'Episódios para assistir offline' :
+          'Baixar os MP4 dos episódios', goHash('downloads'))
+    ];
+    if (typeof isAdminUser === 'function' && isAdminUser()) {
+      minhaArea.push(accountRow('🛡', 'Moderação',
+        'Comentários denunciados e recentes', goHash('moderacao')));
+    }
+    accountGroup(box, 'Minha área', minhaArea);
+    if (fbUser) {
+      accountGroup(box, 'Conta', [
+        accountRow('✏️', 'Editar nome de fã',
+          'Como você aparece nos comentários', goHash('perfil')),
+        accountRow('🔑', 'Redefinir senha',
+          'Receber e-mail para criar uma senha nova',
+          redefinirSenhaConta),
+        accountRow('🚪', 'Sair da conta',
+          'Seu progresso continua neste aparelho', sairDaConta)
+      ]);
+    }
+    var appRows = [
+      accountRow('⚙️', 'Configurações',
+        'Avisos, reprodução, privacidade e exclusão',
+        goHash('configuracoes')),
+      accountRow('📣', 'Indicar a Miraium',
+        'Compartilhe o site e o app com um amigo', indicarMiraium)
+    ];
+    if (IS_ANDROID_APP) {
+      appRows.push(accountRow('🔄', 'Verificar atualização',
+        'Versão atual do app: ' + APP_VERSION_NAME,
+        function () {
+          location.hash = 'sobre';
+          setTimeout(verificarAtualizacaoManual, 60);
+        }));
+    } else {
+      appRows.push(accountRow('📱', 'Baixar o app Android',
+        'Download offline, avisos e tela cheia no celular', null,
+        'https://github.com/miraiumoficial/miraium-app/releases/latest'));
+    }
+    accountGroup(box, 'App', appRows);
+    accountGroup(box, 'Ajuda e sobre', [
+      accountRow('🧭', 'Por onde começar',
+        'A ordem certa para assistir sem se perder', goHash('guia')),
+      accountRow('🌐', 'Redes oficiais',
+        'YouTube, Instagram, TikTok, Facebook e Kwai', goHash('redes')),
+      accountRow('🔒', 'Privacidade e termos',
+        'O que a Miraium guarda e seus direitos', goHash('privacidade')),
+      accountRow('💜', 'Sobre a Miraium',
+        IS_ANDROID_APP ? 'O projeto e a versão do app' :
+          'O projeto e a versão web', goHash('sobre'))
+    ]);
+  }
+  function renderPerfil() {
     var perfil = document.getElementById('conta-perfil');
-    var config = document.getElementById('conta-config');
-    if (!perfil || !config) return;
+    if (!perfil) return;
     var stats = fanStats();
     var name = storeGet('miraium_profile_name', '');
     perfil.innerHTML = '';
-    perfil.appendChild(el('h2', 'section-title', '🏅 Perfil de fã'));
     var card = el('div', 'card');
     card.appendChild(el('h3', null, name ? 'Olá, ' + name + '!' : 'Como podemos te chamar?'));
     card.appendChild(el('p', null,
-      'Seu perfil fica salvo só neste navegador, sem conta e sem login.'));
+      fbUser ? 'Perfil sincronizado com a sua conta Miraium.' : 'Sem conta, fica salvo só neste aparelho. Com conta, sincroniza e você comenta.'));
     var input = el('input', 'profile-input');
     input.type = 'text';
     input.maxLength = 30;
     input.placeholder = 'Seu nome de fã';
     input.value = name || '';
+    input.setAttribute('aria-label', 'Seu nome de fã');
     card.appendChild(input);
     var save = el('button', 'btn block', 'Salvar nome');
     save.onclick = function () {
       storeSet('miraium_profile_name', input.value.trim());
       renderConta();
+      showToast('Nome salvo 💜');
     };
     card.appendChild(save);
     var grid = el('div', 'stat-grid');
     [[String(stats.done), 'episódios concluídos'],
      [String(stats.doing), 'em andamento'],
-     [String(stats.downloaded), 'MP4 baixados'],
+     [String(stats.downloaded), 'baixados offline'],
      [formatWatchTime(stats.seconds), 'tempo assistido (estimado)']
     ].forEach(function (pair) {
       var st = el('div', 'stat');
@@ -2226,19 +2457,7 @@
     perfil.appendChild(card);
     var medalsCard = el('div', 'card');
     medalsCard.appendChild(el('h3', null, 'Medalhas'));
-    var medals = [
-      { ico: '🌱', title: 'Primeiro episódio', req: 'Conclua 1 episódio',
-        ok: stats.done >= 1 },
-      { ico: '🍿', title: 'Maratonista', req: 'Conclua 5 episódios',
-        ok: stats.done >= 5 },
-      { ico: '🏆', title: 'Temporada completa', req: 'Conclua os 9 episódios',
-        ok: stats.done >= 9 },
-      { ico: '⬇', title: 'Offline', req: 'Baixe o MP4 de 3 episódios',
-        ok: stats.downloaded >= 3 },
-      { ico: '💜', title: 'Fã da Obsidiana', req: 'Visite a série Protocolo Obsidiana',
-        ok: stats.obsidiana }
-    ];
-    medals.forEach(function (m) {
+    medalList(stats).forEach(function (m) {
       var row = el('div', 'medal' + (m.ok ? '' : ' locked'));
       row.appendChild(el('span', 'ico', m.ico));
       var info = el('div');
@@ -2248,10 +2467,40 @@
       medalsCard.appendChild(row);
     });
     perfil.appendChild(medalsCard);
-
+  }
+  function renderConfiguracoes() {
+    var config = document.getElementById('conta-config');
+    if (!config) return;
     var prefs = getPrefs();
     config.innerHTML = '';
-    config.appendChild(el('h2', 'section-title', '⚙ Configurações'));
+    config.appendChild(el('h3', 'account-group-title', 'Avisos'));
+    if (IS_ANDROID_APP) {
+      var avisosCard = el('div', 'card');
+      var avisosRow = el('div', 'setting-row');
+      var avisosGrow = el('div', 'grow');
+      avisosGrow.appendChild(el('h3', null, '🔔 Avisos de episódio novo'));
+      avisosGrow.appendChild(el('p', null,
+        'O app te notifica quando sair episódio novo no canal, mesmo fechado.'));
+      avisosRow.appendChild(avisosGrow);
+      var avisosBtn = el('button', 'btn', 'Ativar');
+      avisosBtn.onclick = ativarAvisos;
+      avisosRow.appendChild(avisosBtn);
+      avisosCard.appendChild(avisosRow);
+      config.appendChild(avisosCard);
+    } else {
+      var canalCard = el('div', 'card');
+      canalCard.appendChild(el('h3', null, '🔔 Episódio novo'));
+      canalCard.appendChild(el('p', null,
+        'No site não há notificação em segundo plano: inscreva-se no ' +
+        'canal do YouTube e ative o sininho por lá. No app Android, ' +
+        'os avisos chegam no celular.'));
+      var canal = el('a', 'btn block ghost', 'Abrir o canal no YouTube');
+      canal.href = 'https://www.youtube.com/@Miraium.oficial';
+      canal.target = '_blank'; canal.rel = 'noopener';
+      canalCard.appendChild(canal);
+      config.appendChild(canalCard);
+    }
+    config.appendChild(el('h3', 'account-group-title', 'Reprodução'));
     var cfg = el('div', 'card');
     function toggleRow(title, text, key) {
       var row = el('div', 'setting-row');
@@ -2261,6 +2510,7 @@
       row.appendChild(grow);
       var t = el('button', 'toggle' + (prefs[key] ? ' on' : ''),
         prefs[key] ? 'Ligado' : 'Desligado');
+      t.setAttribute('aria-label', title);
       t.onclick = function () { setPref(key, !getPrefs()[key]); };
       row.appendChild(t);
       return row;
@@ -2273,7 +2523,7 @@
     var speedGrow = el('div', 'grow');
     speedGrow.appendChild(el('h3', null, 'Velocidade padrão'));
     speedGrow.appendChild(el('p', null,
-      'Vale para os próximos episódios que você assistir aqui.'));
+      'Vale para os próximos episódios, no player e no offline.'));
     var picker = el('div', 'speed-picker');
     var currentBtn = el('button', 'speed-current',
       'Velocidade: ' + speedLabel(prefs.speed) + '  \u25be');
@@ -2295,6 +2545,14 @@
     speedRow.appendChild(speedGrow);
     cfg.appendChild(speedRow);
     config.appendChild(cfg);
+  }
+  function renderConta() {
+    renderContaHero();
+    renderContaResumo();
+    renderContaMenu();
+    renderPerfil();
+    renderConfiguracoes();
+    if (typeof renderDeleteAccount === 'function') renderDeleteAccount();
   }
   function renderAll() {
     renderWelcome();
@@ -2678,39 +2936,9 @@
     var box = document.getElementById('conta-auth');
     if (!box) return;
     box.innerHTML = '';
-    box.appendChild(el('h2', 'section-title', '👤 Sua conta Miraium'));
+    if (fbUser) return; // logado: topo + linhas da Conta cuidam disso (4.6)
+    box.appendChild(el('h2', 'section-title', '👤 Entrar ou criar conta'));
     var card = el('div', 'card auth-card');
-    if (fbUser) {
-      var head = el('div', 'auth-head');
-      head.appendChild(el('div', 'avatar', initialOf(fanName())));
-      var info = el('div');
-      info.appendChild(el('h3', null, 'Olá, ' + fanName() + '!'));
-      info.appendChild(el('p', null, fbUser.email || ''));
-      head.appendChild(info);
-      card.appendChild(head);
-      card.appendChild(el('p', null,
-        'Seu progresso, Minha Lista, estrelas e medalhas ficam salvos ' +
-        'na conta: trocou de celular ou abriu no computador, é só ' +
-        'entrar que volta tudo.'));
-      var st = el('p', 'sync-status'); st.id = 'sync-status';
-      st.textContent = syncStatusText;
-      card.appendChild(st);
-      var out = el('button', 'btn block ghost', 'Sair da conta');
-      out.onclick = function () {
-        if (fbAuth) fbAuth.signOut();
-        showToast('Você saiu. Seu progresso continua neste aparelho.');
-      };
-      card.appendChild(out);
-      var delMsg = el('p', 'auth-msg'); delMsg.id = 'delete-msg';
-      card.appendChild(delMsg);
-      var delAccount = el('button', 'btn block danger',
-        'Excluir minha conta e meus dados');
-      delAccount.onclick = function () { excluirConta(delAccount); };
-      card.appendChild(delAccount);
-      card.appendChild(el('p', 'sync-status',
-        'Excluir apaga a conta, o progresso sincronizado e seus ' +
-        'comentários. Downloads já feitos neste aparelho ficam.'));
-    } else {
       card.appendChild(el('p', null,
         'Crie sua conta grátis para não perder o progresso ao trocar ' +
         'de celular, sincronizar com o computador e comentar nos episódios.'));
@@ -2758,7 +2986,26 @@
           'Conectando ao servidor de contas… sem internet, o app ' +
           'continua funcionando normal neste aparelho.'));
       }
-    }
+    box.appendChild(card);
+  }
+
+  // Excluir conta mora em Configuracoes (4.6), nao mais na Conta.
+  function renderDeleteAccount() {
+    var box = document.getElementById('config-delete');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!fbUser) return;
+    var card = el('div', 'card');
+    card.appendChild(el('h3', null, 'Excluir conta'));
+    card.appendChild(el('p', null,
+      'Apaga a conta, o progresso sincronizado e seus comentários. ' +
+      'Downloads já feitos neste aparelho ficam. Isso não tem volta.'));
+    var delMsg = el('p', 'auth-msg'); delMsg.id = 'delete-msg';
+    card.appendChild(delMsg);
+    var delAccount = el('button', 'btn block danger',
+      'Excluir minha conta e meus dados');
+    delAccount.onclick = function () { excluirConta(delAccount); };
+    card.appendChild(delAccount);
     box.appendChild(card);
   }
   function authField(id) {
@@ -3426,7 +3673,6 @@
     if (!box) return;
     box.innerHTML = '';
     if (!isAdminUser()) return;
-    box.appendChild(el('h2', 'section-title', '🛡 Moderação'));
     var card = el('div', 'card');
     card.appendChild(el('p', null,
       'Comentários denunciados e recentes de todos os episódios ' +
@@ -3506,9 +3752,9 @@
   }
 
   // ---------- Roteamento ----------
-  var VIEWS = ['inicio', 'explorar', 'serie', 'lista', 'downloads', 'conta'];
-  var ALIASES = { series: 'explorar', busca: 'explorar', reels: 'inicio', redes: 'conta',
-    sobre: 'conta' };
+  var VIEWS = ['inicio', 'explorar', 'serie', 'lista', 'downloads', 'conta',
+    'perfil', 'configuracoes', 'guia', 'redes', 'privacidade', 'sobre', 'moderacao'];
+  var ALIASES = { series: 'explorar', busca: 'explorar', reels: 'inicio' };
   function currentRoute() {
     return (location.hash || '#inicio').replace('#', '');
   }
@@ -3522,14 +3768,22 @@
     VIEWS.forEach(function (v) {
       document.getElementById('view-' + v).classList.toggle('active', v === view);
     });
-    var navKey = (view === 'serie') ? '' : view;
+    var navKey = (view === 'serie') ? '' :
+      (['perfil','configuracoes','guia','redes','privacidade','sobre','moderacao']
+        .indexOf(view) !== -1 ? 'conta' : view);
     document.querySelectorAll('nav.bottom a').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
     });
     if (view === 'serie') renderSeriesDetail(r.slice(6));
     if (view === 'lista') renderLista();
     if (view === 'downloads') renderDownloads();
-    if (view === 'conta') renderConta();
+    if (view === 'conta' || view === 'perfil' ||
+        view === 'configuracoes') renderConta();
+    if (view === 'guia') renderGuia();
+    if (view === 'moderacao') {
+      renderAdmin();
+      if (isAdminUser() && !adminComments.length) loadAdminComments();
+    }
     if (view === 'explorar') renderExplorar();
     if (document.getElementById('player-wrap').classList.contains('open')) {
       closeWebPlayer();
