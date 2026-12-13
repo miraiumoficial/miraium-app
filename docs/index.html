@@ -597,6 +597,15 @@
     .subpage-head { padding:22px 48px 2px; }
   }
 
+  .invite-code { font-size:34px; font-weight:900; letter-spacing:3px;
+    text-align:center; color:#fff; background:rgba(139,92,246,.18);
+    border:1.5px dashed #a78bfa; border-radius:14px;
+    padding:14px 8px; margin:8px 0 4px; }
+  .invite-input { text-transform:uppercase; letter-spacing:2px;
+    text-align:center; font-weight:800; }
+  .invite-card .btn-row { display:flex; gap:10px; flex-wrap:wrap;
+    margin-top:12px; }
+  .invite-card .btn-row .btn { flex:1; min-height:48px; }
   /* ===== Perfil vivo: avatar, nivel, missoes e medalhas (4.8) ===== */
   .fan-avatar { position:relative; overflow:hidden; flex:0 0 auto;
     border-radius:50%; display:flex; align-items:center; justify-content:center;
@@ -620,6 +629,19 @@
   .profile-hero.theme-meia-noite { background:linear-gradient(160deg,rgba(49,46,129,.85),#100a1e 72%); }
   .profile-hero.theme-obsidiana { background:linear-gradient(160deg,rgba(36,18,67,.95),#05030d 78%); }
   .profile-hero .fan-avatar { width:112px; height:112px; margin:2px auto 12px; font-size:48px; }
+  .avatar-edit-wrap { position:relative; display:block; margin:0 auto;
+    padding:0; border:none; background:none; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; }
+  .avatar-edit-wrap .fan-avatar { margin:0 auto; }
+  .conta-hero .avatar-edit-wrap { width:104px; margin-bottom:12px; }
+  .profile-hero .avatar-edit-wrap { width:124px; margin:2px auto 12px; }
+  .avatar-edit-badge { position:absolute; right:0; bottom:0; z-index:2;
+    width:38px; height:38px; border-radius:50%; display:flex;
+    align-items:center; justify-content:center; font-size:18px;
+    background:linear-gradient(135deg,#8b5cf6,#d946ef); color:#fff;
+    border:2.5px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .avatar-edit-wrap:focus-visible { outline:3px solid #f0abfc;
+    outline-offset:3px; border-radius:50%; }
   .profile-hero h3 { font-size:25px !important; overflow-wrap:anywhere; }
   .profile-title { color:#e9d5ff; font-size:16px; font-weight:900; margin-top:4px; }
   .xp-head { display:flex; justify-content:space-between; gap:12px;
@@ -673,6 +695,21 @@
   .fav-ep-grid .choice-chip { padding:11px 6px; }
   .fav-cover { width:100%; aspect-ratio:16/9; object-fit:cover; display:block;
     border-radius:14px; margin-top:14px; border:1px solid #8b5cf6; }
+  .profile-hero, .conta-hero { position:relative; }
+  .fav-star { position:absolute; top:14px; right:14px; z-index:3;
+    width:52px; height:52px; border-radius:50%; border:2px solid rgba(255,255,255,.75);
+    background:rgba(13,6,24,.72); color:#fde68a; font-size:27px; line-height:1;
+    box-shadow:0 6px 18px rgba(0,0,0,.45); cursor:pointer; }
+  .fav-star:focus-visible { outline:3px solid #f0abfc; outline-offset:3px; }
+  .theme-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr));
+    gap:11px; margin-top:12px; }
+  .theme-choice { min-height:96px; padding:6px; border-radius:16px;
+    background:#1e1433; border:2px solid #3b2a5e; color:#e3e3ea;
+    font-size:12.5px; font-weight:800; line-height:1.25; }
+  .theme-choice.on { border-color:#f0abfc; background:#2b174d; color:#fff;
+    box-shadow:0 0 0 2px rgba(217,70,239,.35); }
+  .theme-preview { height:52px; border-radius:11px; margin-bottom:7px;
+    background-size:cover; background-position:center; border:1px solid rgba(255,255,255,.25); }
   .profile-note { color:#c9c9d4; font-size:14.5px; line-height:1.55; margin-top:10px; }
 </style>
 </head>
@@ -769,10 +806,34 @@
   <div class="subpage-head">
     <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
     <h2>🏅 Perfil e medalhas</h2>
-    <p>Seu avatar, nível de fã, missões, favoritos e medalhas.</p>
+    <p>Seu nível de fã, missões e medalhas. Toque no lápis para editar a foto e na ⭐ para os favoritos.</p>
   </div>
   <div id="conta-perfil"></div>
 
+</section>
+<section class="view" id="view-editar-perfil">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='perfil'">← Voltar para o Perfil</button>
+    <h2>✏️ Editar foto e fundo</h2>
+    <p>Escolha avatar, moldura e capa/fundo do seu perfil.</p>
+  </div>
+  <div id="conta-editar-perfil"></div>
+</section>
+<section class="view" id="view-favoritos">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='perfil'">← Voltar para o Perfil</button>
+    <h2>⭐ Seus favoritos</h2>
+    <p>Escolha seu personagem e episódio favoritos.</p>
+  </div>
+  <div id="conta-favoritos"></div>
+</section>
+<section class="view" id="view-indicar">
+  <div class="subpage-head">
+    <button class="btn ghost" onclick="location.hash='conta'">← Voltar para a Conta</button>
+    <h2>🎟️ Indicar a Miraium</h2>
+    <p>Seu código de convite, amigos indicados e resgate de código.</p>
+  </div>
+  <div id="conta-indicar"></div>
 </section>
 <section class="view" id="view-configuracoes">
   <div class="subpage-head">
@@ -828,7 +889,7 @@
 
   <div class="card privacy-card" id="privacidade">
     <h3>O que a Miraium guarda</h3>
-    <p>Sem conta, seu progresso, Minha Lista, avaliações e configurações ficam salvos só neste aparelho ou navegador. Com conta, guardamos seu nome de fã, e-mail, progresso, Minha Lista, avaliações, configurações, avatar/moldura/capa do perfil, favoritos, dias de visita e contadores de comentários e indicações (para nível, missões e medalhas) e os comentários que você publica, para sincronizar entre celular e computador. Não vendemos seus dados e não mostramos anúncios próprios.</p>
+    <p>Sem conta, seu progresso, Minha Lista, avaliações e configurações ficam salvos só neste aparelho ou navegador. Com conta, guardamos seu nome de fã, e-mail, progresso, Minha Lista, avaliações, configurações, avatar/moldura/capa do perfil, favoritos, dias de visita e contadores de comentários, seu código de convite, quantos amigos entraram com ele e se você já resgatou um código (para nível, missões e medalhas; o registro de convite guarda só códigos e identificadores internos de conta, sem e-mail, e é mantido para impedir resgate repetido) e os comentários que você publica, para sincronizar entre celular e computador. Não vendemos seus dados e não mostramos anúncios próprios.</p>
     <h3>Onde fica e quem processa</h3>
     <p>Conta e dados sincronizados ficam no Firebase (Google), no projeto da Miraium. Os episódios tocam pelo player oficial do YouTube, então o YouTube/Google pode coletar dados de reprodução conforme a política dele. Links para redes sociais levam aos sites de cada rede.</p>
     <h3>Comentários são públicos</h3>
@@ -855,7 +916,7 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
-    <p>Última atualização: versão 4.9.</p>
+    <p>Última atualização: versão 5.0.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
     <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
   </div>
@@ -935,21 +996,28 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
-  // ---------- Novidades da ultima atualizacao (4.9) ----------
+  // ---------- Novidades da ultima atualizacao (5.0) ----------
   // UNICO lugar da descricao da versao atual, mostrada em
   // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
   // versao + itens pelos da versao nova (apagar os anteriores,
   // sem acumular historico). O aviso de atualizacao mostra SO
   // o numero da versao, sem descricao (pedido do Luciano).
   var LAST_UPDATE = {
-    version: '4.9',
+    version: '5.0',
     items: [
-      'Moderação exclusiva de administradores: a área só aparece ' +
-        'para contas administradoras autorizadas.',
-      'Administradores raiz podem adicionar ou remover e-mails ' +
-        'de ajudantes na moderação.',
-      'Confirmação de e-mail reforça a segurança da conta e o ' +
-        'avatar escolhido passa a acompanhar comentários novos.'
+      'Níveis de fã rebalanceados para o longo prazo: o XP por ' +
+        'ação ficou menor e cada nível pede mais dedicação.',
+      'Novo código de convite: indique um amigo e ganhe a maior ' +
+        'recompensa (+60 XP no 1º amigo) quando ele entrar e ' +
+        'resgatar seu código; ele ganha +15 XP de boas-vindas.',
+      'Novos avatares originais da Miraium e fundos de perfil ' +
+        'com cenários: toque no lápis sobre sua foto para abrir ' +
+        'a página de edição de avatar, moldura e fundo.',
+      'Toque na estrelinha no topo do fundo do perfil para ' +
+        'ver e escolher seus favoritos.',
+      'Suas medalhas conquistadas continuam suas. O XP é ' +
+        'recalculado pelas suas ações reais na nova tabela, então ' +
+        'o nível pode mudar nesta atualização.'
     ]
   };
 
@@ -2369,7 +2437,8 @@
       ratings: ratingValues.length,
       fiveStars: ratingValues.filter(function (v) { return v === 5; }).length,
       favs: getFavs().length,
-      comments: activity.comments, shares: activity.shares,
+      comments: activity.comments, invites: activity.invites,
+      inviteBonus: activity.inviteBonus,
       days: streak.total, streak: streak.current,
       bestStreak: streak.best };
   }
@@ -2399,7 +2468,17 @@
     { id: 'anko', label: 'Anko', video: 'NGZPkYiIUJY', pos: '42% 34%' },
     { id: 'kurama', label: 'Kurama', video: '2vnzp48STyY', pos: '82% 34%' },
     { id: 'orochimaru', label: 'Orochimaru', video: '7tbM-56fLKI', pos: '84% 32%' },
-    { id: 'kaelen', label: 'Kaelen', video: 'ecPNY75sWfg', pos: '50% 30%' }
+    { id: 'kaelen', label: 'Kaelen', video: 'ecPNY75sWfg', pos: '50% 30%' },
+    { id: 'ninja-violeta', label: 'Ninja Violeta', file: 'ninja-violeta.jpg' },
+    { id: 'bruxinha', label: 'Bruxinha', file: 'bruxinha.jpg' },
+    { id: 'samurai', label: 'Samurai', file: 'samurai.jpg' },
+    { id: 'raposa-magica', label: 'Raposa Mágica', file: 'raposa-magica.jpg' },
+    { id: 'lobo-branco', label: 'Lobo Branco', file: 'lobo-branco.jpg' },
+    { id: 'dragaozinho', label: 'Dragãozinho', file: 'dragaozinho.jpg' },
+    { id: 'robo-fofo', label: 'Robô Fofo', file: 'robo-fofo.jpg' },
+    { id: 'guerreira', label: 'Guerreira', file: 'guerreira.jpg' },
+    { id: 'mago-anciao', label: 'Mago Ancião', file: 'mago-anciao.jpg' },
+    { id: 'gato-ninja', label: 'Gato Ninja', file: 'gato-ninja.jpg' }
   ];
   // Recortes: Kurama vem da capa do Episodio 3 e o Sharingan,
   // da capa do Episodio 5.
@@ -2414,8 +2493,46 @@
     { id: 'violeta', label: 'Capa violeta' },
     { id: 'magenta', label: 'Capa magenta' },
     { id: 'meia-noite', label: 'Capa meia-noite' },
-    { id: 'obsidiana', label: 'Capa obsidiana' }
+    { id: 'obsidiana', label: 'Capa obsidiana' },
+    { id: 'floresta', label: 'Floresta encantada', file: 'fundo-floresta.jpg' },
+    { id: 'cidade-steampunk', label: 'Cidade steampunk', file: 'fundo-cidade-steampunk.jpg' },
+    { id: 'ceu-estrelado', label: 'Céu estrelado', file: 'fundo-ceu-estrelado.jpg' },
+    { id: 'templo', label: 'Templo das cerejeiras', file: 'fundo-templo.jpg' },
+    { id: 'montanha', label: 'Montanha nevada', file: 'fundo-montanha.jpg' },
+    { id: 'ondas', label: 'Ondas japonesas', file: 'fundo-ondas.jpg' }
   ];
+  function profileAsset(file) {
+    return (window.AndroidPlayer ? 'perfil/' : 'assets/perfil/') + file;
+  }
+  function themeDef(id) {
+    for (var i = 0; i < PROFILE_THEMES.length; i++) {
+      if (PROFILE_THEMES[i].id === id) return PROFILE_THEMES[i];
+    }
+    return PROFILE_THEMES[0];
+  }
+  function applyProfileTheme(hero, custom) {
+    var def = themeDef(custom.theme);
+    if (def.file) {
+      hero.style.backgroundImage =
+        'linear-gradient(180deg,rgba(13,6,24,.28),rgba(13,6,24,.88) 78%),' +
+        'url("' + profileAsset(def.file) + '")';
+      hero.style.backgroundSize = 'cover';
+      hero.style.backgroundPosition = 'center';
+    } else {
+      hero.style.backgroundImage = '';
+      hero.style.backgroundSize = '';
+      hero.style.backgroundPosition = '';
+    }
+    return hero;
+  }
+  function favStarEl() {
+    var b = el('button', 'fav-star', '⭐');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ver e escolher seus favoritos');
+    b.title = 'Seus favoritos';
+    b.onclick = function () { location.hash = 'favoritos'; };
+    return b;
+  }
   var FAV_CHARS = ['Naruto', 'Anko', 'Orochimaru', 'Kurama',
     'Kaelen Vance', 'Seraphina Moreau', 'Nyxia Thorne', 'Valeria Solis'];
   function validId(list, id, fallback) {
@@ -2464,6 +2581,8 @@
       img.loading = 'lazy';
       if (def.icon) {
         img.src = window.AndroidPlayer ? 'icone.png' : 'icon.png';
+      } else if (def.file) {
+        img.src = profileAsset(def.file);
       } else {
         img.src = thumbUrl(def.video);
         img.style.objectPosition = def.pos || '50% 50%';
@@ -2475,6 +2594,22 @@
     }
     return box;
   }
+  function abrirEditorPerfil() {
+    location.hash = 'editar-perfil';
+  }
+  function editableAvatarEl(cls, custom) {
+    var wrap = el('button', 'avatar-edit-wrap');
+    wrap.type = 'button';
+    wrap.setAttribute('aria-label',
+      'Editar foto de perfil, moldura e capa/fundo');
+    wrap.title = 'Editar foto de perfil, moldura e capa/fundo';
+    wrap.appendChild(fanAvatarEl(cls, custom));
+    var badge = el('span', 'avatar-edit-badge', '✏️');
+    badge.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(badge);
+    wrap.onclick = abrirEditorPerfil;
+    return wrap;
+  }
   // Atividade real registrada a partir da 4.8: dias de visita,
   // comentarios publicados e indicacoes feitas. Nada e inventado:
   // comentario antigo so entra se a contagem da conta confirmar.
@@ -2485,9 +2620,11 @@
       return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
     }) : [];
     return {
-      days: days.slice(-90),
+      days: days.slice(-365),
       comments: Math.max(0, parseInt(a.comments, 10) || 0),
-      shares: Math.max(0, parseInt(a.shares, 10) || 0)
+      shares: Math.max(0, parseInt(a.shares, 10) || 0),
+      invites: Math.max(0, parseInt(a.invites, 10) || 0),
+      inviteBonus: Math.max(0, parseInt(a.inviteBonus, 10) || 0)
     };
   }
   function dayKey(date) {
@@ -2501,7 +2638,7 @@
     if (a.days.indexOf(today) === -1) {
       a.days.push(today);
       a.days.sort();
-      a.days = a.days.slice(-90);
+      a.days = a.days.slice(-365);
       storeSet('miraium_activity', a);
     }
   }
@@ -2548,27 +2685,57 @@
       })
       .catch(function () { ownCommentCountFor = ''; });
   }
+  // Economia de XP rebalanceada na 5.0 (pedido do Luciano):
+  // evolucao de longo prazo, sem chegar ao topo so maratonando
+  // os 9 episodios atuais. Indicar e a maior recompensa
+  // individual (+60/+40/+20 nos 3 primeiros amigos, teto de
+  // 120 XP), mas so quando o amigo resgata o codigo de convite
+  // com e-mail confirmado; compartilhar sozinho nao da XP.
+  // Quem resgata ganha +15 XP de boas-vindas, uma vez. Comentarios tem retorno
+  // decrescente e teto; dias de visita contam ate 365 dias.
+  function commentXp(comments) {
+    var c = Math.max(0, comments || 0);
+    return Math.min(c, 20) * 4 +
+      Math.min(Math.max(c - 20, 0), 80) * 2 +
+      Math.min(Math.max(c - 100, 0), 150);
+  }
+  function inviteXp(invites) {
+    var values = [60, 40, 20];
+    var total = 0;
+    for (var i = 0; i < Math.min(Math.max(invites || 0, 0), 3); i++) {
+      total += values[i];
+    }
+    return total;
+  }
+  function streakXp(bestStreak) {
+    if (bestStreak >= 30) return 40;
+    if (bestStreak >= 14) return 20;
+    if (bestStreak >= 7) return 10;
+    if (bestStreak >= 3) return 5;
+    return 0;
+  }
   function fanXp(stats) {
-    return stats.done * 100 +
-      stats.doing * 25 +
-      stats.ratings * 20 + stats.fiveStars * 10 +
-      Math.min(stats.comments, 10) * 30 +
-      stats.downloaded * 40 +
-      stats.favs * 30 +
-      (stats.obsidiana ? 30 : 0) +
-      Math.min(stats.days, 30) * 10 +
-      Math.min(stats.bestStreak, 7) * 15 +
-      Math.min(stats.shares, 3) * 50;
+    return stats.done * 25 +
+      Math.min(stats.doing, 9) * 5 +
+      stats.ratings * 5 + stats.fiveStars * 2 +
+      commentXp(stats.comments) +
+      stats.downloaded * 8 +
+      stats.favs * 8 +
+      (stats.obsidiana ? 8 : 0) +
+      Math.min(stats.days, 365) * 2 +
+      streakXp(stats.bestStreak) +
+      inviteXp(stats.invites) +
+      (stats.inviteBonus ? 15 : 0);
   }
   var FAN_LEVELS = [
     { xp: 0, title: 'Novato da Miraium' },
-    { xp: 150, title: 'Genin' },
-    { xp: 350, title: 'Chunin' },
+    { xp: 90, title: 'Genin' },
+    { xp: 300, title: 'Chunin' },
     { xp: 650, title: 'Jonin' },
-    { xp: 1000, title: 'Anbu' },
-    { xp: 1400, title: 'Sannin' },
-    { xp: 1900, title: 'Hokage da Miraium' },
-    { xp: 2600, title: 'Lenda da Miraium' }
+    { xp: 1050, title: 'Anbu' },
+    { xp: 1650, title: 'Sannin' },
+    { xp: 2600, title: 'Hokage da Miraium' },
+    { xp: 4000, title: 'Lenda da Miraium' }
   ];
   function fanLevel(stats) {
     var xp = fanXp(stats);
@@ -2604,8 +2771,9 @@
       medal('🌟', 'Cinco estrelas', 'Dê 5 estrelas em 3 episódios',
         stats.fiveStars, 3),
       medal('🔥', 'Presença', 'Entre 3 dias seguidos', stats.bestStreak, 3),
-      medal('📣', 'Embaixador', 'Indique a Miraium para um amigo',
-        stats.shares, 1),
+      medal('📣', 'Embaixador',
+        'Um amigo entre e resgate seu código de convite',
+        stats.invites, 1),
       medal('🔖', 'Curador', 'Guarde as 2 séries na Minha Lista',
         stats.favs, 2)
     ];
@@ -2617,25 +2785,25 @@
         actionLabel: actionLabel, action: action };
     }
     return [
-      mission('▶', 'Assista e conclua 3 episódios', stats.done, 3, 300,
+      mission('▶', 'Assista e conclua 3 episódios', stats.done, 3, 75,
         'Assistir', goHash('serie-naruto')),
-      mission('💬', 'Comente em um episódio', stats.comments, 1, 30,
+      mission('💬', 'Comente em um episódio', stats.comments, 1, 4,
         'Episódios', goHash('serie-naruto')),
-      mission('⭐', 'Avalie 3 episódios', stats.ratings, 3, 60,
+      mission('⭐', 'Avalie 3 episódios', stats.ratings, 3, 15,
         'Episódios', goHash('serie-naruto')),
       mission('⬇', IS_ANDROID_APP
           ? 'Baixe 1 episódio para ver offline' : 'Baixe 1 episódio em MP4',
-        stats.downloaded, 1, 40, 'Downloads', goHash('downloads')),
-      mission('📣', 'Indique a Miraium para um amigo', stats.shares, 1, 50,
-        'Indicar', indicarMiraium),
-      mission('🔖', 'Guarde as 2 séries na Minha Lista', stats.favs, 2, 60,
+        stats.downloaded, 1, 8, 'Downloads', goHash('downloads')),
+      mission('📣', 'Um amigo resgate seu código (maior XP!)', stats.invites, 1, 60,
+        'Indicar', goHash('indicar')),
+      mission('🔖', 'Guarde as 2 séries na Minha Lista', stats.favs, 2, 16,
         'Explorar', goHash('explorar')),
       mission('💜', 'Conheça o Protocolo Obsidiana',
-        stats.obsidiana ? 1 : 0, 1, 30,
+        stats.obsidiana ? 1 : 0, 1, 8,
         'Ver série', goHash('serie-obsidiana')),
-      mission('🔥', 'Volte 3 dias seguidos', stats.bestStreak, 3, 45,
+      mission('🔥', 'Volte 3 dias seguidos', stats.bestStreak, 3, 11,
         'Início', goHash('inicio')),
-      mission('🏆', 'Complete os 9 episódios', stats.done, 9, 900,
+      mission('🏆', 'Complete os 9 episódios', stats.done, 9, 225,
         'Maratonar', goHash('serie-naruto'))
     ];
   }
@@ -2652,6 +2820,130 @@
     b.onclick = onclick;
     return b;
   }
+  function renderEditarPerfil() {
+    var box = document.getElementById('conta-editar-perfil');
+    if (!box) return;
+    var custom = getProfileCustom();
+    var name = storeGet('miraium_profile_name', '');
+    box.innerHTML = '';
+    // Identidade: nome, avatar pronto, moldura e capa.
+    var card = el('div', 'card');
+    card.appendChild(el('h3', null, '✏️ Editar foto e fundo do perfil'));
+    card.appendChild(el('p', null,
+      'Escolha um avatar pronto da Miraium. É leve, não precisa ' +
+      'enviar foto do celular e ' +
+      (fbUser ? 'sincroniza com a sua conta.'
+              : 'fica salvo neste aparelho; com conta, sincroniza.')));
+    var grid = el('div', 'avatar-grid');
+    AVATARS.forEach(function (def) {
+      var choice = el('button',
+        'avatar-choice' + (custom.avatar === def.id ? ' on' : ''));
+      choice.setAttribute('aria-pressed',
+        custom.avatar === def.id ? 'true' : 'false');
+      choice.setAttribute('aria-label', 'Avatar ' + def.label);
+      var preview = getProfileCustom();
+      preview.avatar = def.id;
+      choice.appendChild(fanAvatarEl('', preview));
+      choice.appendChild(document.createTextNode(def.label));
+      choice.onclick = function () {
+        setProfileCustom({ avatar: def.id });
+        showToast('Avatar atualizado 💜');
+      };
+      grid.appendChild(choice);
+    });
+    card.appendChild(grid);
+    card.appendChild(el('p', 'choice-label', 'Moldura'));
+    var frameRow = el('div', 'choice-row');
+    AVATAR_FRAMES.forEach(function (f) {
+      frameRow.appendChild(choiceChip(f.label, custom.frame === f.id,
+        function () { setProfileCustom({ frame: f.id }); }));
+    });
+    card.appendChild(frameRow);
+    card.appendChild(el('p', 'choice-label', 'Capa/fundo do perfil'));
+    var themeGrid = el('div', 'theme-grid');
+    PROFILE_THEMES.forEach(function (t) {
+      var sw = el('button', 'theme-choice' +
+        (custom.theme === t.id ? ' on' : ''));
+      sw.setAttribute('aria-label', t.label);
+      sw.setAttribute('aria-pressed',
+        custom.theme === t.id ? 'true' : 'false');
+      sw.title = t.label;
+      var prev = el('div', 'theme-preview theme-' + t.id);
+      if (t.file) {
+        prev.style.backgroundImage = 'url("' + profileAsset(t.file) + '")';
+      }
+      sw.appendChild(prev);
+      sw.appendChild(document.createTextNode(t.label.replace('Capa ', '')));
+      sw.onclick = function () { setProfileCustom({ theme: t.id }); };
+      themeGrid.appendChild(sw);
+    });
+    card.appendChild(themeGrid);
+    card.appendChild(el('p', 'choice-label', 'Nome de fã'));
+    var input = el('input', 'profile-input');
+    input.type = 'text';
+    input.maxLength = 30;
+    input.placeholder = 'Seu nome de fã';
+    input.value = name || '';
+    input.setAttribute('aria-label', 'Seu nome de fã');
+    card.appendChild(input);
+    var save = el('button', 'btn block', 'Salvar nome');
+    save.onclick = function () {
+      storeSet('miraium_profile_name', input.value.trim());
+      renderConta();
+      showToast('Nome salvo 💜');
+    };
+    card.appendChild(save);
+    box.appendChild(card);
+
+  }
+  function renderFavoritos() {
+    var box = document.getElementById('conta-favoritos');
+    if (!box) return;
+    var custom = getProfileCustom();
+    box.innerHTML = '';
+    // Favoritos escolhiveis.
+    var favCard = el('div', 'card');
+    favCard.appendChild(el('h3', null, '💜 Seus favoritos'));
+    favCard.appendChild(el('p', 'choice-label', 'Personagem favorito'));
+    var charRow = el('div', 'choice-row');
+    FAV_CHARS.forEach(function (c) {
+      charRow.appendChild(choiceChip(c, custom.favChar === c, function () {
+        setProfileCustom({ favChar: custom.favChar === c ? '' : c });
+      }));
+    });
+    favCard.appendChild(charRow);
+    favCard.appendChild(el('p', 'choice-label', 'Episódio favorito'));
+    var epGrid = el('div', 'fav-ep-grid');
+    EPISODES.naruto.forEach(function (ep) {
+      epGrid.appendChild(choiceChip('E' + ep.num,
+        custom.favEp === ep.num, function () {
+          setProfileCustom({
+            favEp: custom.favEp === ep.num ? -1 : ep.num });
+        }));
+    });
+    epGrid.appendChild(choiceChip('Trailer', custom.favEp === 0,
+      function () {
+        setProfileCustom({ favEp: custom.favEp === 0 ? -1 : 0 });
+      }));
+    favCard.appendChild(epGrid);
+    if (custom.favEp >= 0) {
+      var favVideo = custom.favEp === 0
+        ? EPISODES.obsidiana[0] : EPISODES.naruto[custom.favEp - 1];
+      if (favVideo) {
+        var cover = el('img', 'fav-cover');
+        setCover(cover, favVideo.id);
+        cover.alt = '';
+        cover.loading = 'lazy';
+        favCard.appendChild(cover);
+        favCard.appendChild(el('p', 'profile-note',
+          custom.favEp === 0
+            ? 'Protocolo Obsidiana — trailer oficial'
+            : 'Episódio ' + favVideo.num + ' — ' + favVideo.title));
+      }
+    }
+    box.appendChild(favCard);
+
+  }
   function renderPerfil() {
     var perfil = document.getElementById('conta-perfil');
     if (!perfil) return;
@@ -2663,8 +2955,9 @@
     perfil.innerHTML = '';
 
     // Topo do perfil: avatar, titulo de fa, XP e sequencia.
-    var hero = el('div', 'card profile-hero theme-' + custom.theme);
-    hero.appendChild(fanAvatarEl('', custom));
+    var hero = applyProfileTheme(el('div', 'card profile-hero theme-' + custom.theme), custom);
+    hero.appendChild(favStarEl());
+    hero.appendChild(editableAvatarEl('', custom));
     hero.appendChild(el('h3', null, name || fanName()));
     hero.appendChild(el('p', 'profile-title',
       'Nível ' + level.level + ' • ' + level.title));
@@ -2680,7 +2973,9 @@
     hero.appendChild(xpTrack);
     hero.appendChild(el('p', 'xp-next', level.next
       ? 'Faltam ' + (level.next.xp - level.xp) +
-        ' XP para virar ' + level.next.title + '.'
+        ' XP para virar ' + level.next.title + ' (' +
+        Math.round(level.frac * 100) + '% deste nível). ' +
+        'Sem atalho: cada episódio, comentário e dia de visita conta.'
       : 'Você chegou ao topo da Miraium!'));
     hero.appendChild(el('p', 'streak-line',
       '🔥 ' + stats.streak + (stats.streak === 1 ? ' dia' : ' dias') +
@@ -2723,111 +3018,7 @@
       missionCard.appendChild(row);
     });
     perfil.appendChild(missionCard);
-
-    // Identidade: nome, avatar pronto, moldura e capa.
-    var card = el('div', 'card');
-    card.appendChild(el('h3', null, '🖼️ Foto de perfil'));
-    card.appendChild(el('p', null,
-      'Escolha um avatar pronto da Miraium. É leve, não precisa ' +
-      'enviar foto do celular e ' +
-      (fbUser ? 'sincroniza com a sua conta.'
-              : 'fica salvo neste aparelho; com conta, sincroniza.')));
-    var grid = el('div', 'avatar-grid');
-    AVATARS.forEach(function (def) {
-      var choice = el('button',
-        'avatar-choice' + (custom.avatar === def.id ? ' on' : ''));
-      choice.setAttribute('aria-pressed',
-        custom.avatar === def.id ? 'true' : 'false');
-      choice.setAttribute('aria-label', 'Avatar ' + def.label);
-      var preview = getProfileCustom();
-      preview.avatar = def.id;
-      choice.appendChild(fanAvatarEl('', preview));
-      choice.appendChild(document.createTextNode(def.label));
-      choice.onclick = function () {
-        setProfileCustom({ avatar: def.id });
-        showToast('Avatar atualizado 💜');
-      };
-      grid.appendChild(choice);
-    });
-    card.appendChild(grid);
-    card.appendChild(el('p', 'choice-label', 'Moldura'));
-    var frameRow = el('div', 'choice-row');
-    AVATAR_FRAMES.forEach(function (f) {
-      frameRow.appendChild(choiceChip(f.label, custom.frame === f.id,
-        function () { setProfileCustom({ frame: f.id }); }));
-    });
-    card.appendChild(frameRow);
-    card.appendChild(el('p', 'choice-label', 'Capa do perfil'));
-    var themeRow = el('div', 'choice-row');
-    PROFILE_THEMES.forEach(function (t) {
-      var sw = el('button', 'choice-chip theme-swatch theme-' + t.id +
-        (custom.theme === t.id ? ' on' : ''));
-      sw.setAttribute('aria-label', t.label);
-      sw.setAttribute('aria-pressed',
-        custom.theme === t.id ? 'true' : 'false');
-      sw.title = t.label;
-      sw.onclick = function () { setProfileCustom({ theme: t.id }); };
-      themeRow.appendChild(sw);
-    });
-    card.appendChild(themeRow);
-    card.appendChild(el('p', 'choice-label', 'Nome de fã'));
-    var input = el('input', 'profile-input');
-    input.type = 'text';
-    input.maxLength = 30;
-    input.placeholder = 'Seu nome de fã';
-    input.value = name || '';
-    input.setAttribute('aria-label', 'Seu nome de fã');
-    card.appendChild(input);
-    var save = el('button', 'btn block', 'Salvar nome');
-    save.onclick = function () {
-      storeSet('miraium_profile_name', input.value.trim());
-      renderConta();
-      showToast('Nome salvo 💜');
-    };
-    card.appendChild(save);
-    perfil.appendChild(card);
-
-    // Favoritos escolhiveis.
-    var favCard = el('div', 'card');
-    favCard.appendChild(el('h3', null, '💜 Seus favoritos'));
-    favCard.appendChild(el('p', 'choice-label', 'Personagem favorito'));
-    var charRow = el('div', 'choice-row');
-    FAV_CHARS.forEach(function (c) {
-      charRow.appendChild(choiceChip(c, custom.favChar === c, function () {
-        setProfileCustom({ favChar: custom.favChar === c ? '' : c });
-      }));
-    });
-    favCard.appendChild(charRow);
-    favCard.appendChild(el('p', 'choice-label', 'Episódio favorito'));
-    var epGrid = el('div', 'fav-ep-grid');
-    EPISODES.naruto.forEach(function (ep) {
-      epGrid.appendChild(choiceChip('E' + ep.num,
-        custom.favEp === ep.num, function () {
-          setProfileCustom({
-            favEp: custom.favEp === ep.num ? -1 : ep.num });
-        }));
-    });
-    epGrid.appendChild(choiceChip('Trailer', custom.favEp === 0,
-      function () {
-        setProfileCustom({ favEp: custom.favEp === 0 ? -1 : 0 });
-      }));
-    favCard.appendChild(epGrid);
-    if (custom.favEp >= 0) {
-      var favVideo = custom.favEp === 0
-        ? EPISODES.obsidiana[0] : EPISODES.naruto[custom.favEp - 1];
-      if (favVideo) {
-        var cover = el('img', 'fav-cover');
-        setCover(cover, favVideo.id);
-        cover.alt = '';
-        cover.loading = 'lazy';
-        favCard.appendChild(cover);
-        favCard.appendChild(el('p', 'profile-note',
-          custom.favEp === 0
-            ? 'Protocolo Obsidiana — trailer oficial'
-            : 'Episódio ' + favVideo.num + ' — ' + favVideo.title));
-      }
-    }
-    perfil.appendChild(favCard);
+    perfil.appendChild(inviteCardEl());
 
     // Estatisticas reais.
     var statsCard = el('div', 'card');
@@ -2838,7 +3029,8 @@
      [String(stats.comments), 'comentários publicados'],
      [String(stats.ratings), 'episódios avaliados'],
      [String(stats.downloaded), 'baixados offline'],
-     [String(stats.days), 'dias visitando a Miraium']
+     [String(stats.days), 'dias visitando a Miraium'],
+     [String(stats.invites), 'amigos indicados']
     ].forEach(function (pair) {
       var st = el('div', 'stat');
       st.appendChild(el('div', 'n', pair[0]));
@@ -2847,9 +3039,14 @@
     });
     statsCard.appendChild(sgrid);
     statsCard.appendChild(el('p', 'profile-note',
-      'XP vem do que você faz de verdade: concluir episódios, ' +
-      'comentar, avaliar, baixar, guardar séries, indicar e voltar ' +
-      'em dias seguidos.'));
+      'XP vem do que você faz de verdade, sem atalho: amigo que ' +
+      'entra e resgata seu código de convite é a maior ' +
+      'recompensa (+60 XP no 1º, depois +40 e +20, com teto; ' +
+      'compartilhar sozinho não dá XP); concluir episódio ' +
+      'vale +25, baixar +8, guardar série +8, avaliar +5, ' +
+      'comentar +4 (diminui com o tempo) e cada dia de visita ' +
+      '+2. Na 5.0 os níveis ficaram mais difíceis para a ' +
+      'evolução durar: suas medalhas continuam suas.'));
     perfil.appendChild(statsCard);
 
     // Medalhas com progresso visivel.
@@ -2878,8 +3075,9 @@
     if (!box) return;
     box.innerHTML = '';
     var custom = getProfileCustom();
-    var hero = el('div', 'conta-hero theme-' + custom.theme);
-    hero.appendChild(fanAvatarEl('hero-avatar', custom));
+    var hero = applyProfileTheme(el('div', 'conta-hero theme-' + custom.theme), custom);
+    hero.appendChild(favStarEl());
+    hero.appendChild(editableAvatarEl('hero-avatar', custom));
     hero.appendChild(el('h2', null, fbUser ? fanName() :
       (storeGet('miraium_profile_name', '') || 'Sua conta Miraium')));
     hero.appendChild(el('p', null, fbUser ? (fbUser.email || '') :
@@ -2982,8 +3180,8 @@
     accountGroup(box, 'Minha área', minhaArea);
     if (fbUser) {
       var contaRows = [
-        accountRow('✏️', 'Editar nome de fã',
-          'Como você aparece nos comentários', goHash('perfil')),
+        accountRow('✏️', 'Editar foto e fundo',
+          'Avatar, moldura, capa e nome de fã', goHash('editar-perfil')),
         accountRow('🔑', 'Redefinir senha',
           'Receber e-mail para criar uma senha nova',
           redefinirSenhaConta),
@@ -3001,8 +3199,8 @@
       accountRow('⚙️', 'Configurações',
         'Avisos, reprodução, privacidade e exclusão',
         goHash('configuracoes')),
-      accountRow('📣', 'Indicar a Miraium',
-        'Compartilhe o site e o app com um amigo', indicarMiraium)
+      accountRow('🎟️', 'Indicar a Miraium',
+        'Seu código de convite — maior XP do perfil', goHash('indicar'))
     ];
     if (IS_ANDROID_APP) {
       appRows.push(accountRow('🔄', 'Verificar atualização',
@@ -3125,6 +3323,9 @@
     renderContaResumo();
     renderContaMenu();
     renderPerfil();
+    renderEditarPerfil();
+    renderFavoritos();
+    renderIndicar();
     renderConfiguracoes();
     if (typeof renderDeleteAccount === 'function') renderDeleteAccount();
   }
@@ -3421,13 +3622,27 @@
     return {
       custom: custom,
       activity: {
-        days: Object.keys(daySet).sort().slice(-90),
+        days: Object.keys(daySet).sort().slice(-365),
         comments: Math.max(
           (localProfile.activity || {}).comments || 0,
           (cloudProfile.activity || {}).comments || 0),
         shares: Math.max(
           (localProfile.activity || {}).shares || 0,
-          (cloudProfile.activity || {}).shares || 0)
+          (cloudProfile.activity || {}).shares || 0),
+        invites: (typeof inviteState !== 'undefined' &&
+            inviteState.loaded && fbUser &&
+            inviteState.uid === fbUser.uid)
+          ? inviteState.redemptions
+          : Math.max(
+              (localProfile.activity || {}).invites || 0,
+              (cloudProfile.activity || {}).invites || 0),
+        inviteBonus: (typeof inviteState !== 'undefined' &&
+            inviteState.loaded && fbUser &&
+            inviteState.uid === fbUser.uid)
+          ? (inviteState.redeemed ? 1 : 0)
+          : Math.max(
+              (localProfile.activity || {}).inviteBonus || 0,
+              (cloudProfile.activity || {}).inviteBonus || 0)
       }
     };
   }
@@ -4426,6 +4641,10 @@
       canal.target = '_blank'; canal.rel = 'noopener';
       actions.appendChild(canal);
     }
+    var convite = el('button', 'btn ghost',
+      '🎟️ Tenho um código de convite');
+    convite.onclick = function () { location.hash = 'indicar'; };
+    actions.appendChild(convite);
     var ep1 = el('button', 'btn ghost', '▶ Começar pelo Episódio 1');
     ep1.onclick = function () {
       dismissWelcome();
@@ -4438,13 +4657,230 @@
     card.appendChild(actions);
     box.appendChild(card);
   }
-  function indicarMiraium() {
-    bumpActivity('shares');
+  // ----- Codigo de convite (5.0) -----
+  // XP de indicacao so quando um amigo entra na conta, confirma
+  // o e-mail e resgata o codigo uma unica vez. Compartilhar
+  // sozinho nao da XP. Firestore: invites/{codigo} (dono e
+  // contagem), inviteOwners/{uid} (um codigo por conta) e
+  // inviteRedemptions/{uid} (um resgate por conta). As regras
+  // exigem resgate + incremento da contagem na mesma transacao.
+  var inviteState = { uid: '', code: '', redemptions: 0,
+    redeemed: false, loaded: false, loading: false, error: '' };
+  function normalizeInviteCode(value) {
+    var s = String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.indexOf('MIR') === 0 && s.length === 11) s = s.slice(3);
+    return s;
+  }
+  function validInviteCode(code) {
+    return /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/.test(code || '');
+  }
+  function formatInviteCode(code) {
+    code = normalizeInviteCode(code);
+    return code.length === 8 ? code.slice(0, 4) + '-' + code.slice(4) : code;
+  }
+  function generateInviteCode() {
+    var alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    var out = '';
+    var bytes = null;
+    try {
+      bytes = new Uint8Array(8);
+      (window.crypto || window.msCrypto).getRandomValues(bytes);
+    } catch (e) { bytes = null; }
+    for (var i = 0; i < 8; i++) {
+      var n = bytes ? bytes[i] % alphabet.length
+        : Math.floor(Math.random() * alphabet.length);
+      out += alphabet.charAt(n);
+    }
+    return out;
+  }
+  function inviteErrorText(err) {
+    if (err && err.inviteMsg) return err.inviteMsg;
+    if (err && err.code === 'permission-denied') {
+      return 'Os convites ainda não foram liberados no servidor ' +
+        '(regras novas do Firestore não publicadas). Tente de novo ' +
+        'depois da liberação.';
+    }
+    return fbErrorText(err);
+  }
+  function inviteFail(msg) {
+    var err = new Error(msg); err.inviteMsg = msg; return err;
+  }
+  function setInviteActivityCache() {
+    if (!fbUser || inviteState.uid !== fbUser.uid) return;
+    var a = getActivity();
+    a.invites = inviteState.redemptions;
+    a.inviteBonus = inviteState.redeemed ? 1 : 0;
+    storeSet('miraium_activity', a);
+  }
+  function loadInviteState(force) {
+    if (!fbReady || !fbUser || !fbDb) return Promise.resolve(false);
+    var uid = fbUser.uid;
+    if (inviteState.loading && inviteState.uid === uid) {
+      return Promise.resolve(false);
+    }
+    if (!force && inviteState.loaded && inviteState.uid === uid) {
+      return Promise.resolve(true);
+    }
+    inviteState = { uid: uid, code: '', redemptions: 0,
+      redeemed: false, loaded: false, loading: true, error: '' };
+    var ownerRef = fbDb.collection('inviteOwners').doc(uid);
+    var redemptionRef = fbDb.collection('inviteRedemptions').doc(uid);
+    return Promise.all([ownerRef.get(), redemptionRef.get()])
+      .then(function (docs) {
+        if (!fbUser || fbUser.uid !== uid) return false;
+        inviteState.redeemed = docs[1].exists;
+        if (!docs[0].exists) return true;
+        inviteState.code = normalizeInviteCode(docs[0].data().code);
+        if (!validInviteCode(inviteState.code)) return true;
+        return fbDb.collection('invites').doc(inviteState.code).get()
+          .then(function (inviteDoc) {
+            if (inviteDoc.exists &&
+                inviteDoc.data().ownerUid === uid) {
+              inviteState.redemptions = Math.max(0,
+                parseInt(inviteDoc.data().redemptions, 10) || 0);
+            }
+            return true;
+          });
+      })
+      .then(function () {
+        if (!fbUser || fbUser.uid !== uid) return false;
+        inviteState.loading = false;
+        inviteState.loaded = true;
+        setInviteActivityCache();
+        renderConta();
+        return true;
+      })
+      .catch(function (err) {
+        if (!fbUser || fbUser.uid !== uid) return false;
+        inviteState.loading = false;
+        inviteState.loaded = false;
+        inviteState.error = inviteErrorText(err);
+        renderConta();
+        return false;
+      });
+  }
+  function ensureInviteCode() {
+    if (!fbReady || !fbUser || !fbDb) {
+      return Promise.reject(inviteFail(
+        'Entre ou crie sua conta para ter seu código de convite.'));
+    }
+    var uid = fbUser.uid;
+    if (inviteState.uid === uid && inviteState.code) {
+      return Promise.resolve(inviteState.code);
+    }
+    function attempt(triesLeft) {
+      var code = generateInviteCode();
+      var ownerRef = fbDb.collection('inviteOwners').doc(uid);
+      var inviteRef = fbDb.collection('invites').doc(code);
+      return fbDb.runTransaction(function (tx) {
+        return Promise.all([tx.get(ownerRef), tx.get(inviteRef)])
+          .then(function (docs) {
+            if (docs[0].exists) {
+              return normalizeInviteCode(docs[0].data().code);
+            }
+            if (docs[1].exists) throw inviteFail('__collision__');
+            var now = firebase.firestore.FieldValue.serverTimestamp();
+            tx.set(ownerRef, { code: code, createdAt: now });
+            tx.set(inviteRef, { ownerUid: uid, redemptions: 0,
+              createdAt: now, updatedAt: now });
+            return code;
+          });
+      }).catch(function (err) {
+        if (err && err.inviteMsg === '__collision__' && triesLeft > 1) {
+          return attempt(triesLeft - 1);
+        }
+        throw err;
+      });
+    }
+    return attempt(5).then(function (code) {
+      return loadInviteState(true).then(function () { return code; });
+    });
+  }
+  function redeemInviteCode(rawCode) {
+    var code = normalizeInviteCode(rawCode);
+    if (!fbReady || !fbUser || !fbDb) {
+      storeSet('miraium_pending_invite', code);
+      return Promise.reject(inviteFail(
+        'Entre ou crie sua conta primeiro; depois resgate o código aqui.'));
+    }
+    if (!validInviteCode(code)) {
+      return Promise.reject(inviteFail(
+        'Código inválido: confira as 8 letras/números e tente de novo.'));
+    }
+    if (!fbUser.emailVerified) {
+      return Promise.reject(inviteFail(
+        'Confirme seu e-mail antes de resgatar (link na aba Conta). ' +
+        'Isso evita contas falsas só para farmar XP.'));
+    }
+    if (inviteState.uid === fbUser.uid && inviteState.code === code) {
+      return Promise.reject(inviteFail(
+        'Esse é o seu próprio código. Passe para um amigo!'));
+    }
+    var uid = fbUser.uid;
+    var inviteRef = fbDb.collection('invites').doc(code);
+    var redemptionRef = fbDb.collection('inviteRedemptions').doc(uid);
+    return fbDb.runTransaction(function (tx) {
+      return Promise.all([tx.get(inviteRef), tx.get(redemptionRef)])
+        .then(function (docs) {
+          if (docs[1].exists) {
+            throw inviteFail('Você já resgatou um código de convite. ' +
+              'É um por conta.');
+          }
+          if (!docs[0].exists) {
+            throw inviteFail('Código não encontrado. Confira e tente de novo.');
+          }
+          var ownerUid = docs[0].data().ownerUid;
+          if (ownerUid === uid) {
+            throw inviteFail('Esse é o seu próprio código. Passe para um amigo!');
+          }
+          var now = firebase.firestore.FieldValue.serverTimestamp();
+          tx.set(redemptionRef, { code: code, ownerUid: ownerUid,
+            createdAt: now });
+          tx.update(inviteRef, {
+            redemptions: (parseInt(docs[0].data().redemptions, 10) || 0) + 1,
+            updatedAt: now
+          });
+          return ownerUid;
+        });
+    }).then(function () {
+      try { localStorage.removeItem('miraium_pending_invite'); } catch (e) {}
+      inviteState.redeemed = true;
+      setInviteActivityCache();
+      renderConta();
+      showToast('Código resgatado! Você ganhou +15 XP de boas-vindas ' +
+        'e quem te indicou ganhou o XP de indicação 💜');
+      return true;
+    });
+  }
+  function copyText(text, okMsg) {
+    function done() { showToast(okMsg || 'Copiado! 💜'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done)
+        .catch(function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { showToast(text); }
+      document.body.removeChild(ta);
+    }
+  }
+  function shareInviteText(code) {
     var text = 'Conhece a Miraium? 💜 Anime de fã com Naruto Volta ' +
       'ao Passado e o original Protocolo Obsidiana, com conta, ' +
       'comentários e download offline.\n' +
       'Assistir no computador ou celular: ' + SITE_URL + '\n' +
       'Baixar o app Android: ' + APP_DOWNLOAD_URL;
+    if (code) {
+      text += '\nMeu código de convite: ' + formatInviteCode(code) +
+        '\nCrie sua conta na Miraium, confirme o e-mail e resgate ' +
+        'o código em Conta → Indicar a Miraium: você ganha +15 XP ' +
+        'de boas-vindas.';
+    }
     if (window.AndroidPlayer && AndroidPlayer.shareText) {
       AndroidPlayer.shareText('Indicar a Miraium', text);
       return;
@@ -4454,23 +4890,141 @@
         .catch(function () {});
       return;
     }
-    function copied() { showToast('Texto copiado! Cole onde quiser 💜'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(copied)
-        .catch(function () { fallbackCopy(); });
-    } else fallbackCopy();
-    function fallbackCopy() {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); copied(); }
-      catch (e) { showToast('Copie o link: ' + SITE_URL); }
-      document.body.removeChild(ta);
+    copyText(text, 'Texto copiado! Cole onde quiser 💜');
+  }
+  function indicarMiraium() {
+    // Compartilhar sozinho nao da XP: o XP entra quando o amigo
+    // resgata o codigo. Sem conta, compartilha sem codigo.
+    if (!fbUser) {
+      shareInviteText('');
+      showToast('Crie sua conta para ter um código de convite e ' +
+        'ganhar XP quando um amigo entrar com ele.');
+      return;
     }
+    ensureInviteCode()
+      .then(function (code) { shareInviteText(code); })
+      .catch(function (err) {
+        showToast(inviteErrorText(err));
+        shareInviteText('');
+      });
   }
   window.indicarMiraium = indicarMiraium;
+  function inviteCardEl() {
+    var card = el('div', 'card invite-card');
+    card.appendChild(el('h3', null, '🎟️ Indicar a Miraium (maior XP!)'));
+    card.appendChild(el('p', null,
+      'Passe seu código para um amigo. Quando ele criar a conta, ' +
+      'confirmar o e-mail e resgatar o código, você ganha a maior ' +
+      'recompensa do perfil: +60 XP no 1º amigo, +40 no 2º e ' +
+      '+20 no 3º (teto de 120 XP). Compartilhar sozinho não dá ' +
+      'XP — só conta amigo que realmente entrou com o código.'));
+    if (!fbUser) {
+      card.appendChild(el('p', 'profile-note',
+        'Entre ou crie sua conta grátis para pegar seu código de ' +
+        'convite e também resgatar o código de quem te indicou.'));
+      var goConta = el('button', 'btn block', '👤 Criar conta / Entrar');
+      goConta.onclick = function () { location.hash = 'conta'; };
+      card.appendChild(goConta);
+    } else if (inviteState.loading && inviteState.uid === fbUser.uid) {
+      card.appendChild(el('p', 'profile-note', 'Carregando seu convite…'));
+    } else {
+      if (inviteState.error) {
+        card.appendChild(el('p', 'auth-msg erro', inviteState.error));
+        var retry = el('button', 'btn ghost block', 'Tentar de novo');
+        retry.onclick = function () { loadInviteState(true); };
+        card.appendChild(retry);
+      }
+      if (inviteState.code && inviteState.uid === fbUser.uid) {
+        card.appendChild(el('p', 'choice-label', 'Seu código de convite'));
+        card.appendChild(el('div', 'invite-code',
+          formatInviteCode(inviteState.code)));
+        var rewards = [60, 40, 20];
+        var nextReward = rewards[inviteState.redemptions] || 0;
+        card.appendChild(el('p', 'profile-note',
+          'Amigos que entraram com seu código: ' +
+          inviteState.redemptions + (nextReward
+            ? ' • próximo amigo vale +' + nextReward + ' XP.'
+            : ' • teto de XP de indicação alcançado (120 XP).')));
+        var row = el('div', 'btn-row');
+        var copyBtn = el('button', 'btn', '📋 Copiar código');
+        copyBtn.onclick = function () {
+          copyText(formatInviteCode(inviteState.code),
+            'Código copiado! Passe para um amigo 💜');
+        };
+        row.appendChild(copyBtn);
+        var shareBtn = el('button', 'btn ghost', '📣 Compartilhar convite');
+        shareBtn.onclick = function () {
+          shareInviteText(inviteState.code);
+        };
+        row.appendChild(shareBtn);
+        card.appendChild(row);
+      } else if (!inviteState.error) {
+        var genBtn = el('button', 'btn block', '🎟️ Gerar meu código de convite');
+        genBtn.onclick = function () {
+          genBtn.disabled = true;
+          ensureInviteCode()
+            .then(function () { renderConta(); })
+            .catch(function (err) {
+              genBtn.disabled = false;
+              showToast(inviteErrorText(err));
+            });
+        };
+        card.appendChild(genBtn);
+      }
+    }
+    // Resgate: uma unica vez por conta.
+    card.appendChild(el('p', 'choice-label', 'Tenho um código de convite'));
+    if (fbUser && inviteState.redeemed &&
+        inviteState.uid === fbUser.uid) {
+      card.appendChild(el('p', 'profile-note',
+        '✓ Você já resgatou um código e ganhou +15 XP de boas-vindas.'));
+    } else {
+      var input = el('input', 'profile-input invite-input');
+      input.type = 'text';
+      input.maxLength = 14;
+      input.placeholder = 'Ex.: K7P4-QX9A';
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', 'Código de convite');
+      input.value = storeGet('miraium_pending_invite', '') || '';
+      card.appendChild(input);
+      var redeemBtn = el('button', 'btn block',
+        'Resgatar código (+15 XP para você)');
+      redeemBtn.onclick = function () {
+        var code = normalizeInviteCode(input.value);
+        storeSet('miraium_pending_invite', code);
+        redeemBtn.disabled = true;
+        redeemInviteCode(code)
+          .catch(function (err) {
+            redeemBtn.disabled = false;
+            showToast(inviteErrorText(err));
+            if (!fbUser) location.hash = 'conta';
+          });
+      };
+      card.appendChild(redeemBtn);
+      card.appendChild(el('p', 'profile-note',
+        'Um resgate por conta, com e-mail confirmado. Quem te ' +
+        'indicou ganha o XP de indicação na hora.'));
+      if (fbUser && !fbUser.emailVerified) {
+        var verifyBtn = el('button', 'btn ghost block',
+          '✉️ Enviar link de confirmação de e-mail');
+        verifyBtn.onclick = function () {
+          enviarVerificacaoEmail(verifyBtn);
+        };
+        card.appendChild(verifyBtn);
+      }
+    }
+    return card;
+  }
+  function renderIndicar() {
+    var box = document.getElementById('conta-indicar');
+    if (!box) return;
+    if (fbUser && (!inviteState.loaded || inviteState.uid !== fbUser.uid) &&
+        !inviteState.loading) {
+      loadInviteState(false);
+    }
+    box.innerHTML = '';
+    box.appendChild(inviteCardEl());
+  }
 
   // ----- Excluir conta e dados -----
   function setDeleteMsg(text, isError) {
@@ -4525,7 +5079,8 @@
       ['miraium_profile_name', 'miraium_continue', 'miraium_favs',
        'miraium_ratings', 'miraium_obsidiana_visit',
        'miraium_web_downloads', 'miraium_profile_custom',
-       'miraium_activity'].forEach(function (key) {
+       'miraium_activity', 'miraium_pending_invite']
+        .forEach(function (key) {
         try { localStorage.removeItem(key); } catch (e) {}
       });
       var prefs = getPrefs();
@@ -4729,6 +5284,9 @@
           adminListCheckedAt = 0;
           adminComments = [];
           adminError = '';
+          inviteState = { uid: '', code: '', redemptions: 0,
+            redeemed: false, loaded: false, loading: false,
+            error: '' };
         }
         renderAuth();
         if (fbUser) {
@@ -4737,6 +5295,7 @@
             storeSet('miraium_profile_name', fbUser.displayName);
           }
           syncFromCloud();
+          loadInviteState(true);
           loadAdminList(true);
         } else {
           syncStatusText = '';
@@ -4758,7 +5317,7 @@
 
   // ---------- Roteamento ----------
   var VIEWS = ['inicio', 'explorar', 'serie', 'lista', 'downloads', 'conta',
-    'perfil', 'configuracoes', 'guia', 'redes', 'privacidade', 'sobre', 'moderacao'];
+    'perfil', 'editar-perfil', 'favoritos', 'indicar', 'configuracoes', 'guia', 'redes', 'privacidade', 'sobre', 'moderacao'];
   var ALIASES = { series: 'explorar', busca: 'explorar', reels: 'inicio' };
   function currentRoute() {
     return (location.hash || '#inicio').replace('#', '');
@@ -4787,7 +5346,7 @@
       document.getElementById('view-' + v).classList.toggle('active', v === view);
     });
     var navKey = (view === 'serie') ? '' :
-      (['perfil','configuracoes','guia','redes','privacidade','sobre','moderacao']
+      (['perfil','editar-perfil','favoritos','indicar','configuracoes','guia','redes','privacidade','sobre','moderacao']
         .indexOf(view) !== -1 ? 'conta' : view);
     document.querySelectorAll('nav.bottom a').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
@@ -4795,7 +5354,8 @@
     if (view === 'serie') renderSeriesDetail(r.slice(6));
     if (view === 'lista') renderLista();
     if (view === 'downloads') renderDownloads();
-    if (view === 'conta' || view === 'perfil' ||
+    if (view === 'conta' || view === 'perfil' || view === 'editar-perfil' ||
+        view === 'favoritos' || view === 'indicar' ||
         view === 'configuracoes') {
       renderConta();
       if (fbUser) loadAdminList(false);
