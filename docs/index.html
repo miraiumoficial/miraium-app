@@ -41,6 +41,22 @@
     width: 44px; height: 44px; border-radius: 50%; border: 1px solid #33333d;
     background: #17171e; color: #fff; font-size: 21px; line-height: 1;
   }
+  .app-download-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 9px 13px; border-radius: 999px;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff;
+    font-size: 14px; font-weight: 900; line-height: 1; white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(217,70,239,.35);
+  }
+  .app-download-btn:active { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+  .app-download-btn:focus-visible { outline: 3px solid #f0abfc; outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .topbar { gap: 7px; padding: 0 10px; }
+    .topbar img.logo { width: 40px; height: 40px; }
+    .topbar .brand { font-size: 18px; letter-spacing: 2px; }
+    .app-download-btn { min-height: 38px; padding: 8px 10px; font-size: 13px; }
+    .topbar .icon-btn { width: 42px; height: 42px; flex: 0 0 auto; }
+  }
 
   section.view { display: none; }
   section.view.active { display: block; }
@@ -433,7 +449,8 @@
     .topbar { height:68px; padding:0 32px; }
     .topbar img.logo { width:50px; height:50px; border-radius:13px; }
     .topbar .brand { font-size:26px; flex:0 0 auto; margin-right:26px; }
-    .topbar .icon-btn { margin-left:auto; }
+    .topbar .app-download-btn { margin-left:auto; min-height:42px; padding:10px 16px; font-size:15px; }
+    .topbar .icon-btn { margin-left:0; }
     nav.bottom { top:68px; bottom:auto; border-top:none; border-bottom:1px solid #2e2145;
       justify-content:center; padding-bottom:0; }
     nav.bottom a { flex:0 0 auto; font-size:16px; padding:15px 26px; }
@@ -517,16 +534,7 @@
   .welcome-dismiss { background:none; border:none; color:#c4b5fd; font-size:15px;
     font-weight:800; min-height:48px; padding:10px; }
   @media (min-width:900px) { .welcome-card { margin:18px 48px 4px; } }
-  /* Download direto do app (link da bio): um toque, sem pagina no meio */
-  .app-download { margin:14px 16px 4px; padding:18px; border-radius:16px;
-    background:linear-gradient(135deg,#6d28d9,#c026d3); color:#fff;
-    box-shadow:0 10px 28px rgba(192,38,211,.35); }
-  .app-download h3 { font-size:21px; margin-bottom:6px; }
-  .app-download p { font-size:15px; line-height:1.5; color:#f5e8ff; }
-  .app-download .btn { background:#fff; color:#6d28d9; font-size:18px;
-    min-height:56px; border-radius:12px; }
-  .app-download .install-note { margin-top:10px; font-size:13.5px; }
-  @media (min-width:900px) { .app-download { margin:18px 48px 4px; } }
+  /* Download direto do app: botao pequeno no cabecalho, um toque */
   .privacy-card h3 { margin-top:16px; }
   .privacy-card h3:first-child { margin-top:0; }
   .privacy-card p { margin-bottom:10px; }
@@ -729,17 +737,12 @@
 <div class="topbar">
   <img class="logo" src="icon.png" alt="Logo da Miraium">
   <div class="brand">MIRA<span>IUM</span></div>
+  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
   <button class="icon-btn" aria-label="Buscar" onclick="location.hash='explorar'">⌕</button>
 </div>
 
 <!-- INÍCIO -->
 <section class="view" id="view-inicio">
-  <div class="app-download">
-    <h3>📱 App da Miraium para Android</h3>
-    <p>Episódios completos, download offline, comentários e perfil de fã — direto no celular.</p>
-    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
-    <p class="install-note">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
-  </div>
   <div id="welcome"></div>
   <div class="hero" id="hero"></div>
 
@@ -771,12 +774,6 @@
     <div class="row" id="row-novidades"></div>
   </div>
 
-  <div class="card">
-    <h3>📱 Miraium no celular</h3>
-    <p>Tem também o app Android da Miraium, com download offline, avisos de episódio novo e tela cheia. No computador, é só assistir por aqui mesmo.</p>
-    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
-    <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
-  </div>
   <p class="footer-note">Miraium na web — assista no computador ou no celular.<br>
   Siga <a href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">@Miraium.oficial no YouTube</a> para não perder episódio novo.</p>
 </section>
@@ -935,7 +932,7 @@
     <h3>Versão web</h3>
     <p>Última atualização: versão 5.0.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
-    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
+    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app</a>
     <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
 
