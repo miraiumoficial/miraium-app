@@ -517,6 +517,16 @@
   .welcome-dismiss { background:none; border:none; color:#c4b5fd; font-size:15px;
     font-weight:800; min-height:48px; padding:10px; }
   @media (min-width:900px) { .welcome-card { margin:18px 48px 4px; } }
+  /* Download direto do app (link da bio): um toque, sem pagina no meio */
+  .app-download { margin:14px 16px 4px; padding:18px; border-radius:16px;
+    background:linear-gradient(135deg,#6d28d9,#c026d3); color:#fff;
+    box-shadow:0 10px 28px rgba(192,38,211,.35); }
+  .app-download h3 { font-size:21px; margin-bottom:6px; }
+  .app-download p { font-size:15px; line-height:1.5; color:#f5e8ff; }
+  .app-download .btn { background:#fff; color:#6d28d9; font-size:18px;
+    min-height:56px; border-radius:12px; }
+  .app-download .install-note { margin-top:10px; font-size:13.5px; }
+  @media (min-width:900px) { .app-download { margin:18px 48px 4px; } }
   .privacy-card h3 { margin-top:16px; }
   .privacy-card h3:first-child { margin-top:0; }
   .privacy-card p { margin-bottom:10px; }
@@ -724,6 +734,12 @@
 
 <!-- INÍCIO -->
 <section class="view" id="view-inicio">
+  <div class="app-download">
+    <h3>📱 App da Miraium para Android</h3>
+    <p>Episódios completos, download offline, comentários e perfil de fã — direto no celular.</p>
+    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
+    <p class="install-note">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
+  </div>
   <div id="welcome"></div>
   <div class="hero" id="hero"></div>
 
@@ -758,7 +774,8 @@
   <div class="card">
     <h3>📱 Miraium no celular</h3>
     <p>Tem também o app Android da Miraium, com download offline, avisos de episódio novo e tela cheia. No computador, é só assistir por aqui mesmo.</p>
-    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">Baixar o app Android</a>
+    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
+    <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
   <p class="footer-note">Miraium na web — assista no computador ou no celular.<br>
   Siga <a href="https://www.youtube.com/@Miraium.oficial" target="_blank" rel="noopener">@Miraium.oficial no YouTube</a> para não perder episódio novo.</p>
@@ -918,7 +935,8 @@
     <h3>Versão web</h3>
     <p>Última atualização: versão 5.0.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
-    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/latest" target="_blank" rel="noopener">⬇ Baixar o app Android</a>
+    <a class="btn block" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk">⬇ Baixar o app Android (grátis)</a>
+    <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
 
 </section>
@@ -3210,9 +3228,9 @@
           setTimeout(verificarAtualizacaoManual, 60);
         }));
     } else {
-      appRows.push(accountRow('📱', 'Baixar o app Android',
-        'Download offline, avisos e tela cheia no celular', null,
-        'https://github.com/miraiumoficial/miraium-app/releases/latest'));
+      appRows.push(accountRow('📱', 'Baixar o app Android (grátis)',
+        'Baixa direto: toque no arquivo e aceite a permissão do Android', null,
+        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk'));
     }
     accountGroup(box, 'App', appRows);
     accountGroup(box, 'Ajuda e sobre', [
@@ -4280,8 +4298,11 @@
 
   // ---------- Pacote 4.3: boas-vindas, indicar, privacidade, admin ----------
   var SITE_URL = 'https://miraiumoficial.github.io/miraium-app/';
+  // APK direto da versao atual (um toque, sem pagina do GitHub no meio).
+  // ATENCAO: a cada nova versao do app, atualizar este link e os botoes
+  // de download do HTML para a nova release (vX.Y/Miraium-X.Y.apk).
   var APP_DOWNLOAD_URL =
-    'https://github.com/miraiumoficial/miraium-app/releases/latest';
+    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.0/Miraium-5.0.apk';
 
   // ----- Moderacao exclusiva de administradores (4.9) -----
   // Raiz fixos: so eles adicionam/removem administradores.
