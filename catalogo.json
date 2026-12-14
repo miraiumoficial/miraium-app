@@ -125,6 +125,18 @@
       "titulo": "Trailer oficial",
       "label": "TRAILER",
       "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana.jpg"
+    },
+    {
+      "num": 1,
+      "id": "NIKkgE-0RIM",
+      "titulo": "Episódio 1 — O Erro de Cálculo (Parte 01)",
+      "sinopse": "Arrancado da Terra sem aviso, Kaelen Vance desperta no teto de um trem a vapor sob chuva ácida e é cercado pelos assassinos do Cartel Véu Cinzento. No vagão imperial, Seraphina e Nyxia encaram a guarda de elite — até o teto de vidro estilhaçar.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep01.jpg",
+      "download": {
+        "file": "obsidiana-ep01.mp4",
+        "sizeMB": "38,7"
+      },
+      "introEnd": 0
     }
   ]
 }
