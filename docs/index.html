@@ -744,7 +744,7 @@
 <div class="topbar">
   <img class="logo" src="icon.png" alt="Logo da Miraium">
   <div class="brand">MIRA<span>IUM</span></div>
-  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
+  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.3/Miraium-5.3.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
   <button class="icon-btn" aria-label="Buscar" onclick="location.hash='explorar'">⌕</button>
 </div>
 
@@ -937,9 +937,9 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
-    <p>Última atualização: versão 5.2.</p>
+    <p>Última atualização: versão 5.3.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
-    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk">⬇ Baixar o app</a>
+    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.3/Miraium-5.3.apk">⬇ Baixar o app</a>
     <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
 
@@ -1018,18 +1018,20 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
-  // ---------- Novidades da ultima atualizacao (5.2) ----------
+  // ---------- Novidades da ultima atualizacao (5.3) ----------
   // UNICO lugar da descricao da versao atual, mostrada em
   // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
   // versao + itens pelos da versao nova (apagar os anteriores,
   // sem acumular historico). O aviso de atualizacao mostra SO
   // o numero da versao, sem descricao (pedido do Luciano).
+  var APP_VERSION_NAME = '5.3';
   var LAST_UPDATE = {
-    version: '5.2',
+    version: '5.3',
     items: [
-      'Episódio 10 no app e no site: A Emboscada nas Árvores! ' +
-        'Naruto em Modo Sábio na Floresta da Morte, com download ' +
-        'offline e comentários do episódio novo.'
+      'Episódios novos agora entram sozinhos no app e no site, ' +
+        'sem precisar atualizar o app: quando sair episódio novo, ' +
+        'ele aparece com capa, sinopse, comentários e download ' +
+        'offline. Esta é a última atualização necessária para isso.'
     ]
   };
 
@@ -1199,6 +1201,111 @@
       }
     };
   }
+
+  // ---------- Catalogo remoto de episodios (5.3) ----------
+  // Episodio novo entra SEM APK novo: basta atualizar o
+  // catalogo.json na branch main do repo (+ capa em docs/assets/
+  // e MP4 na release episodios-v1). Ao abrir (e no puxar para
+  // atualizar), app e site buscam o catalogo e mesclam com a
+  // lista embutida acima. Sem internet ou com erro, fica a
+  // lista embutida (fallback offline) — nada quebra.
+  var CATALOG_URL =
+    'https://raw.githubusercontent.com/miraiumoficial/miraium-app/main/catalogo.json';
+  function totalEpisodes() {
+    return EPISODES.naruto.filter(function (e) { return e.num > 0; }).length;
+  }
+  function applyCatalog(cat) {
+    if (!cat || typeof cat !== 'object') return false;
+    var changed = false;
+    ['naruto', 'obsidiana'].forEach(function (seriesId) {
+      var list = cat[seriesId];
+      if (!Array.isArray(list)) return;
+      list.forEach(function (item) {
+        if (!item || !item.id || typeof item.id !== 'string') return;
+        var num = (typeof item.num === 'number') ? item.num : 0;
+        var ep = null;
+        EPISODES[seriesId].forEach(function (e) {
+          if (e.id === item.id || (num > 0 && e.num === num)) ep = e;
+        });
+        if (!ep) {
+          ep = { num: num, id: item.id, title: item.titulo || ('Episódio ' + num) };
+          EPISODES[seriesId].push(ep);
+          changed = true;
+        }
+        if (item.titulo && ep.title !== item.titulo) { ep.title = item.titulo; changed = true; }
+        if (item.sinopse && ep.synopsis !== item.sinopse) { ep.synopsis = item.sinopse; changed = true; }
+        if (item.label && ep.label !== item.label) { ep.label = item.label; changed = true; }
+        if (knownIds.indexOf(item.id) === -1) { knownIds.push(item.id); changed = true; }
+        // Capa remota so entra se ainda nao houver capa local
+        // embutida para esse video (local carrega offline).
+        if (item.capa && typeof item.capa === 'string' &&
+            item.capa.indexOf('https://') === 0 && !COVERS[item.id]) {
+          COVERS[item.id] = item.capa; changed = true;
+        }
+        if (seriesId === 'naruto' && num > 0 && item.download &&
+            item.download.file) {
+          var d = { file: String(item.download.file),
+                    sizeMB: String(item.download.sizeMB || '') };
+          if (!DOWNLOADS[num] || DOWNLOADS[num].file !== d.file ||
+              DOWNLOADS[num].sizeMB !== d.sizeMB) {
+            DOWNLOADS[num] = d; changed = true;
+          }
+        }
+        if (seriesId === 'naruto' && num > 0 &&
+            typeof item.introEnd === 'number' && INTRO_END[num] !== item.introEnd) {
+          INTRO_END[num] = item.introEnd; changed = true;
+        }
+      });
+      EPISODES[seriesId].sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+    });
+    // Textos de quantidade e destaque acompanham o catalogo.
+    var total = totalEpisodes();
+    var naruto = seriesById('naruto');
+    if (naruto && total > 0) {
+      naruto.genres = 'Ação • Aventura • ' + total + ' episódios';
+      var latest = EPISODES.naruto[EPISODES.naruto.length - 1];
+      if (latest && latest.num > 0) {
+        naruto.poster = latest.id;
+        heroVideo = { id: latest.id,
+          title: 'Naruto Volta ao Passado — Episódio ' + latest.num + ': ' + latest.title };
+      }
+    }
+    // Video que virou episodio do catalogo sai dos "dinamicos".
+    dynamicVideos = dynamicVideos.filter(function (v) {
+      return knownIds.indexOf(v.id) === -1;
+    });
+    return changed;
+  }
+  var catalogInFlight = false;
+  function fetchCatalog(done) {
+    if (catalogInFlight) { if (done) done(false); return; }
+    catalogInFlight = true;
+    var settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      catalogInFlight = false;
+      if (done) done(ok);
+    }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', CATALOG_URL + '?t=' + Date.now(), true);
+      xhr.timeout = 8000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status < 200 || xhr.status >= 300) { finish(false); return; }
+        try {
+          var cat = JSON.parse(xhr.responseText);
+          if (applyCatalog(cat)) renderAll();
+          finish(true);
+        } catch (e) { finish(false); }
+      };
+      xhr.onerror = function () { finish(false); };
+      xhr.ontimeout = function () { finish(false); };
+      xhr.send();
+    } catch (e) { finish(false); }
+  }
+
   function seriesById(id) {
     for (var i = 0; i < SERIES.length; i++) if (SERIES[i].id === id) return SERIES[i];
     return null;
@@ -2401,7 +2508,7 @@
     box.appendChild(el('p', null,
       'Novo na Miraium? Siga esta ordem para não se perder na história:'));
     var steps = [
-      { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a 10',
+      { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a ' + totalEpisodes(),
         text: 'Assista nesta ordem: E1–E2 O retorno, E3–E5 A ponte e o Sábio, E6–E7 O acordo, E8–E9 Exame Chunin. Todos são história principal, sem filler.',
         action: function () { openEpisode('naruto', EPISODES.naruto[0]); } },
       { n: '2', title: 'Protocolo Obsidiana — trailer oficial',
@@ -2771,11 +2878,12 @@
     return [
       medal('🌱', 'Primeiro episódio', 'Conclua 1 episódio', stats.done, 1),
       medal('🍿', 'Maratonista', 'Conclua 5 episódios', stats.done, 5),
-      medal('🏆', 'Temporada completa', 'Conclua os 10 episódios', stats.done, 10),
+      medal('🏆', 'Temporada completa', 'Conclua os ' + totalEpisodes() + ' episódios', stats.done, totalEpisodes()),
       medal('⬇', 'Offline', 'Baixe 3 episódios para assistir sem internet',
         stats.downloaded, 3),
-      medal('🎒', 'Colecionador offline', 'Baixe os 10 episódios',
-        stats.downloaded, 10),
+      medal('🎒', 'Colecionador offline',
+        'Baixe os ' + totalEpisodes() + ' episódios',
+        stats.downloaded, totalEpisodes()),
       medal('💜', 'Fã da Obsidiana', 'Visite a série Protocolo Obsidiana',
         stats.obsidiana ? 1 : 0, 1),
       medal('💬', 'Comentarista', 'Comente em 1 episódio', stats.comments, 1),
@@ -2818,7 +2926,7 @@
         'Ver série', goHash('serie-obsidiana')),
       mission('🔥', 'Volte 3 dias seguidos', stats.bestStreak, 3, 11,
         'Início', goHash('inicio')),
-      mission('🏆', 'Complete os 10 episódios', stats.done, 10, 250,
+      mission('🏆', 'Complete os ' + totalEpisodes() + ' episódios', stats.done, totalEpisodes(), 250,
         'Maratonar', goHash('serie-naruto'))
     ];
   }
@@ -3227,7 +3335,7 @@
     } else {
       appRows.push(accountRow('📱', 'Baixar o app Android (grátis)',
         'Baixa direto: toque no arquivo e aceite a permissão do Android', null,
-        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk'));
+        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.3/Miraium-5.3.apk'));
     }
     accountGroup(box, 'App', appRows);
     accountGroup(box, 'Ajuda e sobre', [
@@ -4299,7 +4407,7 @@
   // ATENCAO: a cada nova versao do app, atualizar este link e os botoes
   // de download do HTML para a nova release (vX.Y/Miraium-X.Y.apk).
   var APP_DOWNLOAD_URL =
-    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk';
+    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.3/Miraium-5.3.apk';
 
   // ----- Moderacao exclusiva de administradores (4.9) -----
   // Raiz fixos: so eles adicionam/removem administradores.
@@ -5536,6 +5644,7 @@
   recordVisitDay();
   renderAll();
   route();
+  fetchCatalog();
   initFirebase();
 </script>
 </body>

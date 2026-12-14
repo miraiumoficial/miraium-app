@@ -1,0 +1,130 @@
+{
+  "versao": 1,
+  "atualizado": "2026-12-14",
+  "naruto": [
+    {
+      "num": 1,
+      "id": "7rkmwVpvqts",
+      "titulo": "O Dia em Que Tudo Mudou",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep01.jpg",
+      "download": {
+        "file": "ep01.mp4",
+        "sizeMB": "11,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 2,
+      "id": "5VxmJsCsSHE",
+      "titulo": "A Nova Geração Surpreende",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep02.jpg",
+      "download": {
+        "file": "ep02.mp4",
+        "sizeMB": "10,5"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 3,
+      "id": "2vnzp48STyY",
+      "titulo": "Episódio 3",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep03.jpg",
+      "download": {
+        "file": "ep03.mp4",
+        "sizeMB": "14,2"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 4,
+      "id": "ZPKXA4qT7GM",
+      "titulo": "A Emboscada Fatal",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep04.jpg",
+      "download": {
+        "file": "ep04.mp4",
+        "sizeMB": "14,3"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 5,
+      "id": "u69bcxmZf1M",
+      "titulo": "O Dia em Que Naruto Mudou Tudo",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep05.jpg",
+      "download": {
+        "file": "ep05.mp4",
+        "sizeMB": "13,7"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 6,
+      "id": "1p02XfMLLkc",
+      "titulo": "O Poder Oculto",
+      "sinopse": "De volta à Vila da Folha antes do Exame Chunin, Naruto usa seus novos sentidos para localizar Orochimaru escondido nas sombras — e o Sannin começa a desvendar a verdade sobre a viagem no tempo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep06.jpg",
+      "download": {
+        "file": "ep06.mp4",
+        "sizeMB": "13,2"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 7,
+      "id": "7tbM-56fLKI",
+      "titulo": "O Acordo Proibido",
+      "sinopse": "Orochimaru descobriu que Naruto veio do futuro. Em vez de lutar até a morte na Floresta da Morte, Naruto faz uma proposta que muda toda a história de Konoha.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep07.jpg",
+      "download": {
+        "file": "ep07.mp4",
+        "sizeMB": "17,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 8,
+      "id": "yybGfr1PIVU",
+      "titulo": "A Traição Mais Cruel",
+      "sinopse": "O Exame Chunin começou e a primeira prova foi feita para eliminar quase todos os ninjas. Mas Naruto já sabe o verdadeiro segredo desse teste — e vai chocar até o examinador.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep08.jpg",
+      "download": {
+        "file": "ep08.mp4",
+        "sizeMB": "14,0"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 9,
+      "id": "NGZPkYiIUJY",
+      "titulo": "Naruto Mostra Seu Novo Poder Para Os Sannin",
+      "sinopse": "Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep09.jpg",
+      "download": {
+        "file": "ep09.mp4",
+        "sizeMB": "14,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 10,
+      "id": "sh6oT85tHi4",
+      "titulo": "A Emboscada nas Árvores! Floresta da Morte (Modo Sábio!)",
+      "sinopse": "O Time 7 entra na Floresta da Morte e cai numa emboscada em busca do Pergaminho do Céu. Com o Modo Sábio ativo, Naruto sente o chakra escondido e protege Sasuke e Sakura do cerco.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep10.jpg",
+      "download": {
+        "file": "ep10.mp4",
+        "sizeMB": "18,3"
+      },
+      "introEnd": 8
+    }
+  ],
+  "obsidiana": [
+    {
+      "num": 0,
+      "id": "ecPNY75sWfg",
+      "titulo": "Trailer oficial",
+      "label": "TRAILER",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana.jpg"
+    }
+  ]
+}
