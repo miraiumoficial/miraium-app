@@ -13,12 +13,12 @@
 <meta property="og:title" content="Miraium — Naruto Volta ao Passado e Protocolo Obsidiana">
 <meta property="og:description" content="Assista aos episódios, crie sua conta, comente e baixe o app Android com download offline.">
 <meta property="og:url" content="https://miraiumoficial.github.io/miraium-app/">
-<meta property="og:image" content="https://miraiumoficial.github.io/miraium-app/assets/ep09.jpg">
+<meta property="og:image" content="https://miraiumoficial.github.io/miraium-app/assets/ep10.jpg">
 <meta property="og:image:alt" content="Anko, examinadora do Exame Chunin, em Naruto Volta ao Passado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Miraium — Naruto Volta ao Passado e Protocolo Obsidiana">
 <meta name="twitter:description" content="Assista aos episódios, crie sua conta, comente e baixe o app Android com download offline.">
-<meta name="twitter:image" content="https://miraiumoficial.github.io/miraium-app/assets/ep09.jpg">
+<meta name="twitter:image" content="https://miraiumoficial.github.io/miraium-app/assets/ep10.jpg">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -744,7 +744,7 @@
 <div class="topbar">
   <img class="logo" src="icon.png" alt="Logo da Miraium">
   <div class="brand">MIRA<span>IUM</span></div>
-  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
+  <a class="app-download-btn" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk" aria-label="Baixar o app Android da Miraium">⬇ Baixar o app</a>
   <button class="icon-btn" aria-label="Buscar" onclick="location.hash='explorar'">⌕</button>
 </div>
 
@@ -937,9 +937,9 @@
   </div>
   <div class="card">
     <h3>Versão web</h3>
-    <p>Última atualização: versão 5.1.</p>
+    <p>Última atualização: versão 5.2.</p>
     <p>Esta é a Miraium para computador (funciona no celular também). Para download offline dentro do app, avisos de episódio novo e tela cheia no celular, baixe o app Android.</p>
-    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk">⬇ Baixar o app</a>
+    <a class="app-download-btn" style="margin-top:10px" href="https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk">⬇ Baixar o app</a>
     <p style="margin-top:10px">É só baixar, tocar no arquivo baixado e aceitar a permissão do Android na primeira vez.</p>
   </div>
 
@@ -1018,18 +1018,18 @@
   // ---------- Versao WEB da Miraium (computador + celular) ----------
   // Sem aviso de atualizacao de APK e sem notificacao em segundo
   // plano: isso e do app Android. Aqui tudo roda no navegador.
-  // ---------- Novidades da ultima atualizacao (5.1) ----------
+  // ---------- Novidades da ultima atualizacao (5.2) ----------
   // UNICO lugar da descricao da versao atual, mostrada em
   // Conta -> Configuracoes. A cada nova versao, SUBSTITUIR
   // versao + itens pelos da versao nova (apagar os anteriores,
   // sem acumular historico). O aviso de atualizacao mostra SO
   // o numero da versao, sem descricao (pedido do Luciano).
   var LAST_UPDATE = {
-    version: '5.1',
+    version: '5.2',
     items: [
-      'Melhorias internas de estabilidade.',
-      'Contador de visitantes para administradores na página ' +
-        'de Moderação, separado entre app e site.'
+      'Episódio 10 no app e no site: A Emboscada nas Árvores! ' +
+        'Naruto em Modo Sábio na Floresta da Morte, com download ' +
+        'offline e comentários do episódio novo.'
     ]
   };
 
@@ -1051,7 +1051,8 @@
     6: { file: 'ep06.mp4', sizeMB: '13,2' },
     7: { file: 'ep07.mp4', sizeMB: '17,8' },
     8: { file: 'ep08.mp4', sizeMB: '14,0' },
-    9: { file: 'ep09.mp4', sizeMB: '14,8' }
+    9: { file: 'ep09.mp4', sizeMB: '14,8' },
+    10: { file: 'ep10.mp4', sizeMB: '18,3' }
   };
 
   // ---------- Preferencias locais (2.6) ----------
@@ -1127,8 +1128,8 @@
       id: 'naruto',
       title: 'Naruto Volta ao Passado',
       meta: 'Série • Ação • Aventura',
-      genres: 'Ação • Aventura • 9 episódios',
-      poster: 'NGZPkYiIUJY',
+      genres: 'Ação • Aventura • 10 episódios',
+      poster: 'sh6oT85tHi4',
       synopsis: 'Naruto volta ao passado com as memórias do futuro e tenta mudar o destino de quem ele ama.',
       synopsisLong: 'Naruto volta ao passado com as memórias do futuro e tenta mudar o destino de quem ele ama. Com o poder do Modo Sábio, o Sharingan e tudo o que viveu, ele enfrenta o Exame Chunin sabendo cada armadilha — mas alguém distorceu a linha do tempo, e nem tudo acontece como ele lembra. Série de fã com episódios curtos, sem fins lucrativos.'
     },
@@ -1153,7 +1154,8 @@
       { num: 6, id: '1p02XfMLLkc', title: 'O Poder Oculto', synopsis: 'De volta à Vila da Folha antes do Exame Chunin, Naruto usa seus novos sentidos para localizar Orochimaru escondido nas sombras — e o Sannin começa a desvendar a verdade sobre a viagem no tempo.' },
       { num: 7, id: '7tbM-56fLKI', title: 'O Acordo Proibido', synopsis: 'Orochimaru descobriu que Naruto veio do futuro. Em vez de lutar até a morte na Floresta da Morte, Naruto faz uma proposta que muda toda a história de Konoha.' },
       { num: 8, id: 'yybGfr1PIVU', title: 'A Traição Mais Cruel', synopsis: 'O Exame Chunin começou e a primeira prova foi feita para eliminar quase todos os ninjas. Mas Naruto já sabe o verdadeiro segredo desse teste — e vai chocar até o examinador.' },
-      { num: 9, id: 'NGZPkYiIUJY', title: 'Naruto Mostra Seu Novo Poder Para Os Sannin', synopsis: 'Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.' }
+      { num: 9, id: 'NGZPkYiIUJY', title: 'Naruto Mostra Seu Novo Poder Para Os Sannin', synopsis: 'Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.' },
+      { num: 10, id: 'sh6oT85tHi4', title: 'A Emboscada nas Árvores! Floresta da Morte (Modo Sábio!)', synopsis: 'O Time 7 entra na Floresta da Morte e cai numa emboscada em busca do Pergaminho do Céu. Com o Modo Sábio ativo, Naruto sente o chakra escondido e protege Sasuke e Sakura do cerco.' }
     ],
     obsidiana: [
       { num: 0, id: 'ecPNY75sWfg', title: 'Trailer oficial', label: 'TRAILER' }
@@ -1161,10 +1163,10 @@
   };
 
   var knownIds = ['7rkmwVpvqts','5VxmJsCsSHE','2vnzp48STyY','ZPKXA4qT7GM',
-    'u69bcxmZf1M','1p02XfMLLkc','7tbM-56fLKI','yybGfr1PIVU','NGZPkYiIUJY','ecPNY75sWfg'];
+    'u69bcxmZf1M','1p02XfMLLkc','7tbM-56fLKI','yybGfr1PIVU','NGZPkYiIUJY','sh6oT85tHi4','ecPNY75sWfg'];
   var dynamicVideos = [];     // sempre vazio na web (sem feed automatico)
   var channelVideos = [];     // sempre vazio na web (sem feed automatico)
-  var heroVideo = { id: 'NGZPkYiIUJY', title: 'Naruto Volta ao Passado — Episódio 9: Naruto Mostra Seu Novo Poder Para Os Sannin' };
+  var heroVideo = { id: 'sh6oT85tHi4', title: 'Naruto Volta ao Passado — Episódio 10: A Emboscada nas Árvores! Floresta da Morte (Modo Sábio!)' };
   var exploreFilter = 'todas';
 
   // Capas proprias 16:9 (frames reais dos episodios + imagem da
@@ -1179,6 +1181,7 @@
     '7tbM-56fLKI': 'assets/ep07.jpg',
     'yybGfr1PIVU': 'assets/ep08.jpg',
     'NGZPkYiIUJY': 'assets/ep09.jpg',
+    'sh6oT85tHi4': 'assets/ep10.jpg',
     'ecPNY75sWfg': 'assets/obsidiana.jpg'
   };
   function ytThumbUrl(id) {
@@ -2398,7 +2401,7 @@
     box.appendChild(el('p', null,
       'Novo na Miraium? Siga esta ordem para não se perder na história:'));
     var steps = [
-      { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a 9',
+      { n: '1', title: 'Naruto Volta ao Passado — Episódios 1 a 10',
         text: 'Assista nesta ordem: E1–E2 O retorno, E3–E5 A ponte e o Sábio, E6–E7 O acordo, E8–E9 Exame Chunin. Todos são história principal, sem filler.',
         action: function () { openEpisode('naruto', EPISODES.naruto[0]); } },
       { n: '2', title: 'Protocolo Obsidiana — trailer oficial',
@@ -2768,11 +2771,11 @@
     return [
       medal('🌱', 'Primeiro episódio', 'Conclua 1 episódio', stats.done, 1),
       medal('🍿', 'Maratonista', 'Conclua 5 episódios', stats.done, 5),
-      medal('🏆', 'Temporada completa', 'Conclua os 9 episódios', stats.done, 9),
+      medal('🏆', 'Temporada completa', 'Conclua os 10 episódios', stats.done, 10),
       medal('⬇', 'Offline', 'Baixe 3 episódios para assistir sem internet',
         stats.downloaded, 3),
-      medal('🎒', 'Colecionador offline', 'Baixe os 9 episódios',
-        stats.downloaded, 9),
+      medal('🎒', 'Colecionador offline', 'Baixe os 10 episódios',
+        stats.downloaded, 10),
       medal('💜', 'Fã da Obsidiana', 'Visite a série Protocolo Obsidiana',
         stats.obsidiana ? 1 : 0, 1),
       medal('💬', 'Comentarista', 'Comente em 1 episódio', stats.comments, 1),
@@ -2815,7 +2818,7 @@
         'Ver série', goHash('serie-obsidiana')),
       mission('🔥', 'Volte 3 dias seguidos', stats.bestStreak, 3, 11,
         'Início', goHash('inicio')),
-      mission('🏆', 'Complete os 9 episódios', stats.done, 9, 225,
+      mission('🏆', 'Complete os 10 episódios', stats.done, 10, 250,
         'Maratonar', goHash('serie-naruto'))
     ];
   }
@@ -3224,7 +3227,7 @@
     } else {
       appRows.push(accountRow('📱', 'Baixar o app Android (grátis)',
         'Baixa direto: toque no arquivo e aceite a permissão do Android', null,
-        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk'));
+        'https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk'));
     }
     accountGroup(box, 'App', appRows);
     accountGroup(box, 'Ajuda e sobre', [
@@ -4296,7 +4299,7 @@
   // ATENCAO: a cada nova versao do app, atualizar este link e os botoes
   // de download do HTML para a nova release (vX.Y/Miraium-X.Y.apk).
   var APP_DOWNLOAD_URL =
-    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.1/Miraium-5.1.apk';
+    'https://github.com/miraiumoficial/miraium-app/releases/download/v5.2/Miraium-5.2.apk';
 
   // ----- Moderacao exclusiva de administradores (4.9) -----
   // Raiz fixos: so eles adicionam/removem administradores.
