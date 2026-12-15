@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-15",
   "naruto": [
     {
       "num": 1,
@@ -114,6 +114,18 @@
       "download": {
         "file": "ep10.mp4",
         "sizeMB": "18,3"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 11,
+      "id": "pMFdJa_n1vQ",
+      "titulo": "Cercados nas Sombras! O Modo Sábio Contra o Cerco da Chuva",
+      "sinopse": "Cercado pelos ninjas da Chuva na Floresta da Morte, o Time 7 conta com o Modo Sábio de Naruto, já ativo desde o início, para enxergar através da névoa e dos clones de água — até o fechamento revelar o Sharingan combinado à pigmentação do Modo Sábio.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep11.jpg",
+      "download": {
+        "file": "ep11.mp4",
+        "sizeMB": "12,0"
       },
       "introEnd": 8
     }
