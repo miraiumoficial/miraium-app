@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-15",
+  "atualizado": "2026-12-16",
   "naruto": [
     {
       "num": 1,
@@ -126,6 +126,18 @@
       "download": {
         "file": "ep11.mp4",
         "sizeMB": "12,0"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 12,
+      "id": "zDRl1Lm-v30",
+      "titulo": "O Pergaminho da Terra! A Última Cartada do Líder da Chuva",
+      "sinopse": "Encurralado pelo Time 7, o líder da Chuva joga sua última cartada com o guarda-chuva de agulhas de água. Com o Modo Sábio, Naruto desfaz o ataque e o Pergaminho da Terra finalmente é conquistado — mas uma presença sombria se aproxima da torre.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep12.jpg",
+      "download": {
+        "file": "ep12.mp4",
+        "sizeMB": "20,9"
       },
       "introEnd": 8
     }
