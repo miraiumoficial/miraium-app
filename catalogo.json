@@ -149,6 +149,18 @@
         "sizeMB": "38,7"
       },
       "introEnd": 0
+    },
+    {
+      "num": 2,
+      "id": "1BJ3LGIgoKY",
+      "titulo": "Episódio 2 — Manutenção de Rotina",
+      "sinopse": "Ele caiu do teto direto no meio de uma emboscada imperial. Seraphina, Nyxia e a guarda de elite tentam conter Kaelen, mas quem está em desvantagem não é ele. E quando Valeria entra em cena, o vagão inteiro treme. O Véu Cinzento cercou o comboio… e isso é só o começo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep02.jpg",
+      "download": {
+        "file": "obsidiana-ep02.mp4",
+        "sizeMB": "26,9"
+      },
+      "introEnd": 0
     }
   ]
 }
