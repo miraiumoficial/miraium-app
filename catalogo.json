@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-16",
+  "atualizado": "2026-12-17",
   "naruto": [
     {
       "num": 1,
@@ -138,6 +138,18 @@
       "download": {
         "file": "ep12.mp4",
         "sizeMB": "20,9"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 13,
+      "id": "RGrcPxCqO3w",
+      "titulo": "A Sombra na Trilha da Torre! O Invasor que Bloqueou o Time 7",
+      "sinopse": "Com o Pergaminho da Terra em mãos, o Time 7 corre rumo à torre, mas uma presença sombria surge na névoa e bloqueia o caminho. Naruto, em Modo Sábio, sente um chakra pesado e familiar... e no fechamento, um olhar desperta.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep13.jpg",
+      "download": {
+        "file": "ep13.mp4",
+        "sizeMB": "21,5"
       },
       "introEnd": 8
     }
