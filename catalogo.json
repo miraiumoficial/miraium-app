@@ -152,18 +152,6 @@
         "sizeMB": "21,5"
       },
       "introEnd": 8
-    },
-    {
-      "num": 14,
-      "id": "ThUu7zFHuUI",
-      "titulo": "Impasse na Trilha da Torre! O Contra-Ataque do Time 7",
-      "sinopse": "Um invasor mascarado bloqueia o Time 7 na trilha da torre e exige o pergaminho. As sombras quebram o tronco, Sasuke e Sakura atacam pelos flancos com kunais e Naruto contra-ataca — até o olhar dele despertar.",
-      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep14.jpg",
-      "download": {
-        "file": "ep14.mp4",
-        "sizeMB": "21,5"
-      },
-      "introEnd": 8
     }
   ],
   "obsidiana": [
@@ -207,6 +195,18 @@
       "download": {
         "file": "obsidiana-ep03.mp4",
         "sizeMB": "32,1"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 4,
+      "id": "ThUu7zFHuUI",
+      "titulo": "Episódio 4 — Ecos do Abismo",
+      "sinopse": "Kaelen desperta de um pesadelo e o mistério só aumenta. O que está por vir?",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep04.jpg",
+      "download": {
+        "file": "obsidiana-ep04.mp4",
+        "sizeMB": "22,0"
       },
       "introEnd": 0
     }
