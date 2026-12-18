@@ -185,6 +185,18 @@
         "sizeMB": "26,9"
       },
       "introEnd": 0
+    },
+    {
+      "num": 3,
+      "id": "YgSUPJPlTA4",
+      "titulo": "Episódio 3 — Batalha no Expresso Obsidiana",
+      "sinopse": "A batalha explode a bordo do Expresso Obsidiana! Quem vai sair vivo dessa viagem?",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep03.jpg",
+      "download": {
+        "file": "obsidiana-ep03.mp4",
+        "sizeMB": "32,1"
+      },
+      "introEnd": 0
     }
   ]
 }
