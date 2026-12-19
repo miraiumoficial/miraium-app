@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-18",
+ "atualizado": "2026-12-19",
  "naruto": [
   {
    "num": 1,
@@ -164,6 +164,18 @@
     "sizeMB": "21,5"
    },
    "introEnd": 8
+  },
+  {
+   "num": 15,
+   "id": "BQdhJn_GKiE",
+   "titulo": "Poder Supremo! As Correntes Uzumaki Contra o Invasor Mascarado",
+   "sinopse": "O invasor mascarado acha que tem chance contra o Time 7, mas Naruto, em Modo Sábio e de mãos nos bolsos, desvia das lâminas sem esforço e imobiliza o inimigo com as Correntes Uzumaki douradas — até perceber que ele era só uma distração e o perigo maior espera na torre.",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep15.jpg",
+   "download": {
+    "file": "ep15.mp4",
+    "sizeMB": "14,7"
+   },
+   "introEnd": 8
   }
  ],
  "obsidiana": [
@@ -219,6 +231,18 @@
    "download": {
     "file": "obsidiana-ep04.mp4",
     "sizeMB": "22,0"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 5,
+   "id": "0TbaNXoULS0",
+   "titulo": "Episódio 5 — Caçada nos Telhados de Vespera",
+   "sinopse": "Ele não pode parar de correr! A caçada explode nos telhados de Vespera.",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep05.jpg",
+   "download": {
+    "file": "obsidiana-ep05.mp4",
+    "sizeMB": "25,9"
    },
    "introEnd": 0
   }
