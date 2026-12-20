@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-19",
+ "atualizado": "2026-12-20",
  "naruto": [
   {
    "num": 1,
@@ -243,6 +243,18 @@
    "download": {
     "file": "obsidiana-ep05.mp4",
     "sizeMB": "25,9"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 6,
+   "id": "HxRkcWnOMUU",
+   "titulo": "Episódio 6 — O Preço da Lâmina Prateada",
+   "sinopse": "A máscara do Inquisidor caiu! Quem está por trás dela?",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep06.jpg",
+   "download": {
+    "file": "obsidiana-ep06.mp4",
+    "sizeMB": "29,5"
    },
    "introEnd": 0
   }
