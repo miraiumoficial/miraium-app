@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-20",
+ "atualizado": "2026-12-21",
  "naruto": [
   {
    "num": 1,
@@ -255,6 +255,18 @@
    "download": {
     "file": "obsidiana-ep06.mp4",
     "sizeMB": "29,5"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 7,
+   "id": "0d98TkFj4g4",
+   "titulo": "Episódio 7 — O Pacto das Cinzas",
+   "sinopse": "O sino caiu, a ponte partiu... e o Inquisidor revelou o Cofre Zero!",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep07.jpg",
+   "download": {
+    "file": "obsidiana-ep07.mp4",
+    "sizeMB": "25,0"
    },
    "introEnd": 0
   }
