@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-21",
+ "atualizado": "2026-12-23",
  "naruto": [
   {
    "num": 1,
@@ -267,6 +267,30 @@
    "download": {
     "file": "obsidiana-ep07.mp4",
     "sizeMB": "25,0"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 8,
+   "id": "2b8VCBltUX0",
+   "titulo": "Episódio 8 — Os Trilhos do Cofre Zero",
+   "sinopse": "O trio desceu aos túneis e a porta que deveria ficar trancada... despertou!",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep08.jpg",
+   "download": {
+    "file": "obsidiana-ep08.mp4",
+    "sizeMB": "16,7"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 9,
+   "id": "vkgfJ059S04",
+   "titulo": "Episódio 9 — A Chave Final",
+   "sinopse": "A armadilha disparou e o Kaelen do passado revelou: Nyxia é a chave final!",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep09.jpg",
+   "download": {
+    "file": "obsidiana-ep09.mp4",
+    "sizeMB": "19,0"
    },
    "introEnd": 0
   }
