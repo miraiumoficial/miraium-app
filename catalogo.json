@@ -1,351 +1,363 @@
 {
- "versao": 1,
- "atualizado": "2026-12-25",
- "naruto": [
-  {
-   "num": 1,
-   "id": "7rkmwVpvqts",
-   "titulo": "O Dia em Que Tudo Mudou",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep01.jpg",
-   "download": {
-    "file": "ep01.mp4",
-    "sizeMB": "11,8"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 2,
-   "id": "5VxmJsCsSHE",
-   "titulo": "A Nova Geração Surpreende",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep02.jpg",
-   "download": {
-    "file": "ep02.mp4",
-    "sizeMB": "10,5"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 3,
-   "id": "2vnzp48STyY",
-   "titulo": "Episódio 3",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep03.jpg",
-   "download": {
-    "file": "ep03.mp4",
-    "sizeMB": "14,2"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 4,
-   "id": "ZPKXA4qT7GM",
-   "titulo": "A Emboscada Fatal",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep04.jpg",
-   "download": {
-    "file": "ep04.mp4",
-    "sizeMB": "14,3"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 5,
-   "id": "u69bcxmZf1M",
-   "titulo": "O Dia em Que Naruto Mudou Tudo",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep05.jpg",
-   "download": {
-    "file": "ep05.mp4",
-    "sizeMB": "13,7"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 6,
-   "id": "1p02XfMLLkc",
-   "titulo": "O Poder Oculto",
-   "sinopse": "De volta à Vila da Folha antes do Exame Chunin, Naruto usa seus novos sentidos para localizar Orochimaru escondido nas sombras — e o Sannin começa a desvendar a verdade sobre a viagem no tempo.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep06.jpg",
-   "download": {
-    "file": "ep06.mp4",
-    "sizeMB": "13,2"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 7,
-   "id": "7tbM-56fLKI",
-   "titulo": "O Acordo Proibido",
-   "sinopse": "Orochimaru descobriu que Naruto veio do futuro. Em vez de lutar até a morte na Floresta da Morte, Naruto faz uma proposta que muda toda a história de Konoha.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep07.jpg",
-   "download": {
-    "file": "ep07.mp4",
-    "sizeMB": "17,8"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 8,
-   "id": "yybGfr1PIVU",
-   "titulo": "A Traição Mais Cruel",
-   "sinopse": "O Exame Chunin começou e a primeira prova foi feita para eliminar quase todos os ninjas. Mas Naruto já sabe o verdadeiro segredo desse teste — e vai chocar até o examinador.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep08.jpg",
-   "download": {
-    "file": "ep08.mp4",
-    "sizeMB": "14,0"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 9,
-   "id": "NGZPkYiIUJY",
-   "titulo": "Naruto Mostra Seu Novo Poder Para Os Sannin",
-   "sinopse": "Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep09.jpg",
-   "download": {
-    "file": "ep09.mp4",
-    "sizeMB": "14,8"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 10,
-   "id": "sh6oT85tHi4",
-   "titulo": "A Emboscada nas Árvores! Floresta da Morte (Modo Sábio!)",
-   "sinopse": "O Time 7 entra na Floresta da Morte e cai numa emboscada em busca do Pergaminho do Céu. Com o Modo Sábio ativo, Naruto sente o chakra escondido e protege Sasuke e Sakura do cerco.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep10.jpg",
-   "download": {
-    "file": "ep10.mp4",
-    "sizeMB": "18,3"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 11,
-   "id": "pMFdJa_n1vQ",
-   "titulo": "Cercados nas Sombras! O Modo Sábio Contra o Cerco da Chuva",
-   "sinopse": "Cercado pelos ninjas da Chuva na Floresta da Morte, o Time 7 conta com o Modo Sábio de Naruto, já ativo desde o início, para enxergar através da névoa e dos clones de água — até o fechamento revelar o Sharingan combinado à pigmentação do Modo Sábio.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep11.jpg",
-   "download": {
-    "file": "ep11.mp4",
-    "sizeMB": "12,0"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 12,
-   "id": "zDRl1Lm-v30",
-   "titulo": "O Pergaminho da Terra! A Última Cartada do Líder da Chuva",
-   "sinopse": "Encurralado pelo Time 7, o líder da Chuva joga sua última cartada com o guarda-chuva de agulhas de água. Com o Modo Sábio, Naruto desfaz o ataque e o Pergaminho da Terra finalmente é conquistado — mas uma presença sombria se aproxima da torre.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep12.jpg",
-   "download": {
-    "file": "ep12.mp4",
-    "sizeMB": "20,9"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 13,
-   "id": "RGrcPxCqO3w",
-   "titulo": "A Sombra na Trilha da Torre! O Invasor que Bloqueou o Time 7",
-   "sinopse": "Com o Pergaminho da Terra em mãos, o Time 7 corre rumo à torre, mas uma presença sombria surge na névoa e bloqueia o caminho. Naruto, em Modo Sábio, sente um chakra pesado e familiar... e no fechamento, um olhar desperta.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep13.jpg",
-   "download": {
-    "file": "ep13.mp4",
-    "sizeMB": "21,5"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 14,
-   "id": "26T2RLYcK6k",
-   "titulo": "Impasse na Trilha da Torre! O Contra-Ataque do Time 7",
-   "sinopse": "Um invasor mascarado bloqueia o Time 7 na trilha da torre e exige o pergaminho. As sombras quebram o tronco, Sasuke e Sakura atacam pelos flancos com kunais e Naruto contra-ataca — até o olhar dele despertar.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep14.jpg",
-   "download": {
-    "file": "ep14.mp4",
-    "sizeMB": "21,5"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 15,
-   "id": "BQdhJn_GKiE",
-   "titulo": "Poder Supremo! As Correntes Uzumaki Contra o Invasor Mascarado",
-   "sinopse": "O invasor mascarado acha que tem chance contra o Time 7, mas Naruto, em Modo Sábio e de mãos nos bolsos, desvia das lâminas sem esforço e imobiliza o inimigo com as Correntes Uzumaki douradas — até perceber que ele era só uma distração e o perigo maior espera na torre.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep15.jpg",
-   "download": {
-    "file": "ep15.mp4",
-    "sizeMB": "14,7"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 16,
-   "id": "Wpbr8440hvk",
-   "titulo": "A Armadilha da Torre! O Verdadeiro Alvo na Floresta da Morte",
-   "sinopse": "O invasor preso confessa que era só uma distração e o Time 7 corre para a torre, onde a verdadeira armadilha espera.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep16.jpg",
-   "download": {
-    "file": "ep16.mp4",
-    "sizeMB": "11,8"
-   },
-   "introEnd": 8
-  },
-  {
-   "num": 17,
-   "id": "H0et6gDAcWM",
-   "titulo": "Emboscada na Porta da Torre! O Choque Brutal Contra o Guardião das Sombras",
-   "sinopse": "Mal o Time 7 pisou no pátio da torre central e o verdadeiro arquiteto da distorção temporal já atacou com força total! Entre choques de lâminas, esquivas no limite e um contra-ataque coordenado, Naruto mostra por que ninguém vai impedir a chegada deles ao topo.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep17.jpg",
-   "download": {
-    "file": "ep17.mp4",
-    "sizeMB": "13,9"
-   },
-   "introEnd": 8
-  }
- ],
- "obsidiana": [
-  {
-   "num": 0,
-   "id": "ecPNY75sWfg",
-   "titulo": "Trailer oficial",
-   "label": "TRAILER",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana.jpg"
-  },
-  {
-   "num": 1,
-   "id": "NIKkgE-0RIM",
-   "titulo": "Episódio 1 — O Erro de Cálculo (Parte 01)",
-   "sinopse": "Arrancado da Terra sem aviso, Kaelen Vance desperta no teto de um trem a vapor sob chuva ácida e é cercado pelos assassinos do Cartel Véu Cinzento. No vagão imperial, Seraphina e Nyxia encaram a guarda de elite — até o teto de vidro estilhaçar.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep01.jpg",
-   "download": {
-    "file": "obsidiana-ep01.mp4",
-    "sizeMB": "38,7"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 2,
-   "id": "1BJ3LGIgoKY",
-   "titulo": "Episódio 2 — Manutenção de Rotina",
-   "sinopse": "Ele caiu do teto direto no meio de uma emboscada imperial. Seraphina, Nyxia e a guarda de elite tentam conter Kaelen, mas quem está em desvantagem não é ele. E quando Valeria entra em cena, o vagão inteiro treme. O Véu Cinzento cercou o comboio… e isso é só o começo.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep02.jpg",
-   "download": {
-    "file": "obsidiana-ep02.mp4",
-    "sizeMB": "26,9"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 3,
-   "id": "YgSUPJPlTA4",
-   "titulo": "Episódio 3 — Batalha no Expresso Obsidiana",
-   "sinopse": "A batalha explode a bordo do Expresso Obsidiana! Quem vai sair vivo dessa viagem?",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep03.jpg",
-   "download": {
-    "file": "obsidiana-ep03.mp4",
-    "sizeMB": "32,1"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 4,
-   "id": "ThUu7zFHuUI",
-   "titulo": "Episódio 4 — Ecos do Abismo",
-   "sinopse": "Kaelen desperta de um pesadelo e o mistério só aumenta. O que está por vir?",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep04.jpg?v=2",
-   "download": {
-    "file": "obsidiana-ep04.mp4",
-    "sizeMB": "22,0"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 5,
-   "id": "0TbaNXoULS0",
-   "titulo": "Episódio 5 — Caçada nos Telhados de Vespera",
-   "sinopse": "Ele não pode parar de correr! A caçada explode nos telhados de Vespera.",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep05.jpg",
-   "download": {
-    "file": "obsidiana-ep05.mp4",
-    "sizeMB": "25,9"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 6,
-   "id": "HxRkcWnOMUU",
-   "titulo": "Episódio 6 — O Preço da Lâmina Prateada",
-   "sinopse": "A máscara do Inquisidor caiu! Quem está por trás dela?",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep06.jpg",
-   "download": {
-    "file": "obsidiana-ep06.mp4",
-    "sizeMB": "29,5"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 7,
-   "id": "0d98TkFj4g4",
-   "titulo": "Episódio 7 — O Pacto das Cinzas",
-   "sinopse": "O sino caiu, a ponte partiu... e o Inquisidor revelou o Cofre Zero!",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep07.jpg",
-   "download": {
-    "file": "obsidiana-ep07.mp4",
-    "sizeMB": "25,0"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 8,
-   "id": "2b8VCBltUX0",
-   "titulo": "Episódio 8 — Os Trilhos do Cofre Zero",
-   "sinopse": "O trio desceu aos túneis e a porta que deveria ficar trancada... despertou!",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep08.jpg",
-   "download": {
-    "file": "obsidiana-ep08.mp4",
-    "sizeMB": "16,7"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 9,
-   "id": "vkgfJ059S04",
-   "titulo": "Episódio 9 — A Chave Final",
-   "sinopse": "A armadilha disparou e o Kaelen do passado revelou: Nyxia é a chave final!",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep09.jpg",
-   "download": {
-    "file": "obsidiana-ep09.mp4",
-    "sizeMB": "19,0"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 10,
-   "id": "1YqXrtCcD2s",
-   "titulo": "Episódio 10 — O Selo da Chave Final",
-   "sinopse": "O Inquisidor revelou: o alvo nunca foi o Kaelen... era a Nyxia!",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep10.jpg",
-   "download": {
-    "file": "obsidiana-ep10.mp4",
-    "sizeMB": "18,1"
-   },
-   "introEnd": 0
-  },
-  {
-   "num": 11,
-   "id": "a0967vPB-i0",
-   "titulo": "Episódio 11 — Trancados no Cofre Zero",
-   "sinopse": "A ampulheta reagiu à Nyxia e a porta selou por dentro. Sem saída!",
-   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep11.jpg",
-   "download": {
-    "file": "obsidiana-ep11.mp4",
-    "sizeMB": "23,3"
-   },
-   "introEnd": 0
-  }
- ],
- "excluir": [
-  "GPdeoRm0v1M",
-  "GariXHNT3zE",
-  "YoGamsKh7mE"
- ]
+  "versao": 1,
+  "atualizado": "2026-12-26",
+  "naruto": [
+    {
+      "num": 1,
+      "id": "7rkmwVpvqts",
+      "titulo": "O Dia em Que Tudo Mudou",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep01.jpg",
+      "download": {
+        "file": "ep01.mp4",
+        "sizeMB": "11,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 2,
+      "id": "5VxmJsCsSHE",
+      "titulo": "A Nova Geração Surpreende",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep02.jpg",
+      "download": {
+        "file": "ep02.mp4",
+        "sizeMB": "10,5"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 3,
+      "id": "2vnzp48STyY",
+      "titulo": "Episódio 3",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep03.jpg",
+      "download": {
+        "file": "ep03.mp4",
+        "sizeMB": "14,2"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 4,
+      "id": "ZPKXA4qT7GM",
+      "titulo": "A Emboscada Fatal",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep04.jpg",
+      "download": {
+        "file": "ep04.mp4",
+        "sizeMB": "14,3"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 5,
+      "id": "u69bcxmZf1M",
+      "titulo": "O Dia em Que Naruto Mudou Tudo",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep05.jpg",
+      "download": {
+        "file": "ep05.mp4",
+        "sizeMB": "13,7"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 6,
+      "id": "1p02XfMLLkc",
+      "titulo": "O Poder Oculto",
+      "sinopse": "De volta à Vila da Folha antes do Exame Chunin, Naruto usa seus novos sentidos para localizar Orochimaru escondido nas sombras — e o Sannin começa a desvendar a verdade sobre a viagem no tempo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep06.jpg",
+      "download": {
+        "file": "ep06.mp4",
+        "sizeMB": "13,2"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 7,
+      "id": "7tbM-56fLKI",
+      "titulo": "O Acordo Proibido",
+      "sinopse": "Orochimaru descobriu que Naruto veio do futuro. Em vez de lutar até a morte na Floresta da Morte, Naruto faz uma proposta que muda toda a história de Konoha.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep07.jpg",
+      "download": {
+        "file": "ep07.mp4",
+        "sizeMB": "17,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 8,
+      "id": "yybGfr1PIVU",
+      "titulo": "A Traição Mais Cruel",
+      "sinopse": "O Exame Chunin começou e a primeira prova foi feita para eliminar quase todos os ninjas. Mas Naruto já sabe o verdadeiro segredo desse teste — e vai chocar até o examinador.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep08.jpg",
+      "download": {
+        "file": "ep08.mp4",
+        "sizeMB": "14,0"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 9,
+      "id": "NGZPkYiIUJY",
+      "titulo": "Naruto Mostra Seu Novo Poder Para Os Sannin",
+      "sinopse": "Depois de humilhar a prova escrita, o Time 7 chega aos portões da Floresta da Morte. Diante da examinadora Anko e das regras mortais dos pergaminhos, Naruto se prepara para proteger Sasuke e Sakura a qualquer custo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep09.jpg",
+      "download": {
+        "file": "ep09.mp4",
+        "sizeMB": "14,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 10,
+      "id": "sh6oT85tHi4",
+      "titulo": "A Emboscada nas Árvores! Floresta da Morte (Modo Sábio!)",
+      "sinopse": "O Time 7 entra na Floresta da Morte e cai numa emboscada em busca do Pergaminho do Céu. Com o Modo Sábio ativo, Naruto sente o chakra escondido e protege Sasuke e Sakura do cerco.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep10.jpg",
+      "download": {
+        "file": "ep10.mp4",
+        "sizeMB": "18,3"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 11,
+      "id": "pMFdJa_n1vQ",
+      "titulo": "Cercados nas Sombras! O Modo Sábio Contra o Cerco da Chuva",
+      "sinopse": "Cercado pelos ninjas da Chuva na Floresta da Morte, o Time 7 conta com o Modo Sábio de Naruto, já ativo desde o início, para enxergar através da névoa e dos clones de água — até o fechamento revelar o Sharingan combinado à pigmentação do Modo Sábio.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep11.jpg",
+      "download": {
+        "file": "ep11.mp4",
+        "sizeMB": "12,0"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 12,
+      "id": "zDRl1Lm-v30",
+      "titulo": "O Pergaminho da Terra! A Última Cartada do Líder da Chuva",
+      "sinopse": "Encurralado pelo Time 7, o líder da Chuva joga sua última cartada com o guarda-chuva de agulhas de água. Com o Modo Sábio, Naruto desfaz o ataque e o Pergaminho da Terra finalmente é conquistado — mas uma presença sombria se aproxima da torre.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep12.jpg",
+      "download": {
+        "file": "ep12.mp4",
+        "sizeMB": "20,9"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 13,
+      "id": "RGrcPxCqO3w",
+      "titulo": "A Sombra na Trilha da Torre! O Invasor que Bloqueou o Time 7",
+      "sinopse": "Com o Pergaminho da Terra em mãos, o Time 7 corre rumo à torre, mas uma presença sombria surge na névoa e bloqueia o caminho. Naruto, em Modo Sábio, sente um chakra pesado e familiar... e no fechamento, um olhar desperta.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep13.jpg",
+      "download": {
+        "file": "ep13.mp4",
+        "sizeMB": "21,5"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 14,
+      "id": "26T2RLYcK6k",
+      "titulo": "Impasse na Trilha da Torre! O Contra-Ataque do Time 7",
+      "sinopse": "Um invasor mascarado bloqueia o Time 7 na trilha da torre e exige o pergaminho. As sombras quebram o tronco, Sasuke e Sakura atacam pelos flancos com kunais e Naruto contra-ataca — até o olhar dele despertar.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep14.jpg",
+      "download": {
+        "file": "ep14.mp4",
+        "sizeMB": "21,5"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 15,
+      "id": "BQdhJn_GKiE",
+      "titulo": "Poder Supremo! As Correntes Uzumaki Contra o Invasor Mascarado",
+      "sinopse": "O invasor mascarado acha que tem chance contra o Time 7, mas Naruto, em Modo Sábio e de mãos nos bolsos, desvia das lâminas sem esforço e imobiliza o inimigo com as Correntes Uzumaki douradas — até perceber que ele era só uma distração e o perigo maior espera na torre.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep15.jpg",
+      "download": {
+        "file": "ep15.mp4",
+        "sizeMB": "14,7"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 16,
+      "id": "Wpbr8440hvk",
+      "titulo": "A Armadilha da Torre! O Verdadeiro Alvo na Floresta da Morte",
+      "sinopse": "O invasor preso confessa que era só uma distração e o Time 7 corre para a torre, onde a verdadeira armadilha espera.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep16.jpg",
+      "download": {
+        "file": "ep16.mp4",
+        "sizeMB": "11,8"
+      },
+      "introEnd": 8
+    },
+    {
+      "num": 17,
+      "id": "H0et6gDAcWM",
+      "titulo": "Emboscada na Porta da Torre! O Choque Brutal Contra o Guardião das Sombras",
+      "sinopse": "Mal o Time 7 pisou no pátio da torre central e o verdadeiro arquiteto da distorção temporal já atacou com força total! Entre choques de lâminas, esquivas no limite e um contra-ataque coordenado, Naruto mostra por que ninguém vai impedir a chegada deles ao topo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/ep17.jpg",
+      "download": {
+        "file": "ep17.mp4",
+        "sizeMB": "13,9"
+      },
+      "introEnd": 8
+    }
+  ],
+  "obsidiana": [
+    {
+      "num": 0,
+      "id": "ecPNY75sWfg",
+      "titulo": "Trailer oficial",
+      "label": "TRAILER",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana.jpg"
+    },
+    {
+      "num": 1,
+      "id": "NIKkgE-0RIM",
+      "titulo": "Episódio 1 — O Erro de Cálculo (Parte 01)",
+      "sinopse": "Arrancado da Terra sem aviso, Kaelen Vance desperta no teto de um trem a vapor sob chuva ácida e é cercado pelos assassinos do Cartel Véu Cinzento. No vagão imperial, Seraphina e Nyxia encaram a guarda de elite — até o teto de vidro estilhaçar.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep01.jpg",
+      "download": {
+        "file": "obsidiana-ep01.mp4",
+        "sizeMB": "38,7"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 2,
+      "id": "1BJ3LGIgoKY",
+      "titulo": "Episódio 2 — Manutenção de Rotina",
+      "sinopse": "Ele caiu do teto direto no meio de uma emboscada imperial. Seraphina, Nyxia e a guarda de elite tentam conter Kaelen, mas quem está em desvantagem não é ele. E quando Valeria entra em cena, o vagão inteiro treme. O Véu Cinzento cercou o comboio… e isso é só o começo.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep02.jpg",
+      "download": {
+        "file": "obsidiana-ep02.mp4",
+        "sizeMB": "26,9"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 3,
+      "id": "YgSUPJPlTA4",
+      "titulo": "Episódio 3 — Batalha no Expresso Obsidiana",
+      "sinopse": "A batalha explode a bordo do Expresso Obsidiana! Quem vai sair vivo dessa viagem?",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep03.jpg",
+      "download": {
+        "file": "obsidiana-ep03.mp4",
+        "sizeMB": "32,1"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 4,
+      "id": "ThUu7zFHuUI",
+      "titulo": "Episódio 4 — Ecos do Abismo",
+      "sinopse": "Kaelen desperta de um pesadelo e o mistério só aumenta. O que está por vir?",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep04.jpg?v=2",
+      "download": {
+        "file": "obsidiana-ep04.mp4",
+        "sizeMB": "22,0"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 5,
+      "id": "0TbaNXoULS0",
+      "titulo": "Episódio 5 — Caçada nos Telhados de Vespera",
+      "sinopse": "Ele não pode parar de correr! A caçada explode nos telhados de Vespera.",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep05.jpg",
+      "download": {
+        "file": "obsidiana-ep05.mp4",
+        "sizeMB": "25,9"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 6,
+      "id": "HxRkcWnOMUU",
+      "titulo": "Episódio 6 — O Preço da Lâmina Prateada",
+      "sinopse": "A máscara do Inquisidor caiu! Quem está por trás dela?",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep06.jpg",
+      "download": {
+        "file": "obsidiana-ep06.mp4",
+        "sizeMB": "29,5"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 7,
+      "id": "0d98TkFj4g4",
+      "titulo": "Episódio 7 — O Pacto das Cinzas",
+      "sinopse": "O sino caiu, a ponte partiu... e o Inquisidor revelou o Cofre Zero!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep07.jpg",
+      "download": {
+        "file": "obsidiana-ep07.mp4",
+        "sizeMB": "25,0"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 8,
+      "id": "2b8VCBltUX0",
+      "titulo": "Episódio 8 — Os Trilhos do Cofre Zero",
+      "sinopse": "O trio desceu aos túneis e a porta que deveria ficar trancada... despertou!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep08.jpg",
+      "download": {
+        "file": "obsidiana-ep08.mp4",
+        "sizeMB": "16,7"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 9,
+      "id": "vkgfJ059S04",
+      "titulo": "Episódio 9 — A Chave Final",
+      "sinopse": "A armadilha disparou e o Kaelen do passado revelou: Nyxia é a chave final!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep09.jpg",
+      "download": {
+        "file": "obsidiana-ep09.mp4",
+        "sizeMB": "19,0"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 10,
+      "id": "1YqXrtCcD2s",
+      "titulo": "Episódio 10 — O Selo da Chave Final",
+      "sinopse": "O Inquisidor revelou: o alvo nunca foi o Kaelen... era a Nyxia!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep10.jpg",
+      "download": {
+        "file": "obsidiana-ep10.mp4",
+        "sizeMB": "18,1"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 11,
+      "id": "a0967vPB-i0",
+      "titulo": "Episódio 11 — Trancados no Cofre Zero",
+      "sinopse": "A ampulheta reagiu à Nyxia e a porta selou por dentro. Sem saída!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep11.jpg",
+      "download": {
+        "file": "obsidiana-ep11.mp4",
+        "sizeMB": "23,3"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 12,
+      "id": "4zpeK9ycwr0",
+      "titulo": "Episódio 12 — A Memória Roubada",
+      "sinopse": "Presos no Cofre Zero, Kaelen confronta Nyxia e a ampulheta entra em fúria!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep12.jpg",
+      "download": {
+        "file": "obsidiana-ep12.mp4",
+        "sizeMB": "28,5"
+      },
+      "introEnd": 0
+    }
+  ],
+  "excluir": [
+    "GPdeoRm0v1M",
+    "GariXHNT3zE",
+    "YoGamsKh7mE"
+  ]
 }
