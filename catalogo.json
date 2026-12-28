@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizado": "2026-12-27",
+ "atualizado": "2026-12-28",
  "naruto": [
   {
    "num": 1,
@@ -387,6 +387,18 @@
    "download": {
     "file": "obsidiana-ep13.mp4",
     "sizeMB": "25,6"
+   },
+   "introEnd": 0
+  },
+  {
+   "num": 14,
+   "id": "AgtjWhejnfc",
+   "titulo": "Episódio 14 — O Laço de Sangue e Cinzas",
+   "sinopse": "Agora sou eu quem está caçando vocês!",
+   "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep14.jpg",
+   "download": {
+    "file": "obsidiana-ep14.mp4",
+    "sizeMB": "18,7"
    },
    "introEnd": 0
   }
