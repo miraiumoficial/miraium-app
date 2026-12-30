@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-29",
+  "atualizado": "2026-12-30",
   "naruto": [
     {
       "num": 1,
@@ -411,6 +411,18 @@
       "download": {
         "file": "obsidiana-ep15.mp4",
         "sizeMB": "7,7"
+      },
+      "introEnd": 0
+    },
+    {
+      "num": 16,
+      "id": "Nag_nWRSgRE",
+      "titulo": "Episódio 16 Parte 1 — O Cerco ao Distrito Superior",
+      "sinopse": "O cerco ao Distrito Superior começou!",
+      "capa": "https://miraiumoficial.github.io/miraium-app/assets/obsidiana-ep16-parte1.jpg",
+      "download": {
+        "file": "obsidiana-ep16-parte1.mp4",
+        "sizeMB": "16,5"
       },
       "introEnd": 0
     }
